@@ -11,7 +11,7 @@ import { ThemeProvider } from './contexts/ThemeContext';
 import SEOHead from './components/SEOHead';
 import AlgorithmMonitor from './components/AlgorithmMonitor';
 import { COMPANY_SOCIALS } from './constants/company';
-import { HOME_FAQS, HOME_TITLE, HOME_DESCRIPTION } from './constants/home';
+import { HOME_FAQS, HOME_TITLE, HOME_DESCRIPTION, HOME_SERVICE_SCHEMAS } from './constants/home';
 import { useAlgorithmIntelligence } from './hooks/useAlgorithmIntelligence';
 import {
   buildOrganizationSchema,
@@ -24,7 +24,6 @@ import {
   faqSchema,
   SEO_CONFIG,
   ALL_KEYWORDS,
-  KEYWORD_CLUSTERS,
 } from './utils/seo';
 import { getTrendKeywords } from './utils/seoTrends';
 
@@ -190,23 +189,13 @@ function getSEOProps(pathname: string) {
         buildLocalBusinessSchema(),
         buildWebSiteSchema(),
         buildServiceItemListSchema(),
-        buildServiceSchema({
-          name: 'BPO & Business Process Outsourcing',
-          description: 'Canada-based BPO services including offshore software development, IT outsourcing, talent staffing, and managed remote operations across 6 time zones.',
-          keywords: [...KEYWORD_CLUSTERS.bpo, ...KEYWORD_CLUSTERS.outsourcing],
-        }),
-        buildServiceSchema({
-          name: 'Offshore Software Development',
-          description: 'Dedicated offshore software development teams sourced from elite global talent hubs Philippines, Sri Lanka, Vietnam, Turkey, South Africa, and Costa Rica.',
-          keywords: [...KEYWORD_CLUSTERS.offshore, ...KEYWORD_CLUSTERS.softwareDev],
-          serviceType: 'Software Development',
-        }),
-        buildServiceSchema({
-          name: 'Bespoke Software Development & IT Outsourcing',
-          description: 'Bespoke software development for startups and enterprises, including custom applications, internal tools, and systems integrations scoped around the client’s requirements.',
-          keywords: [...KEYWORD_CLUSTERS.bespokeSoftware, ...KEYWORD_CLUSTERS.outsourcing],
-          serviceType: 'IT Outsourcing',
-        }),
+        // One Service per homepage card, in the order Kevin set (Dec 2026).
+        ...HOME_SERVICE_SCHEMAS.map(service => buildServiceSchema({
+          ...service,
+          url: `${SEO_CONFIG.siteUrl}${service.path}`,
+          areaServed: ['Australia', 'New Zealand', 'United Kingdom', 'Canada', 'Europe'],
+          offerDescription: `${service.name} from TrivianEdge. Written monthly or project quote after a free 15-minute call.`,
+        })),
         faqSchema(HOME_FAQS),
       ],
     };

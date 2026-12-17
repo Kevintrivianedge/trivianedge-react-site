@@ -260,26 +260,26 @@ export const ROLES: RoleCategory[] = [
 export const STEPS: Step[] = [
   {
     number: "01",
-    title: "A 15-minute call",
-    description: "Tell us what's slowing you down. We ask a lot of questions and skip the pitch. If we're not the right fit, we'll tell you.",
+    title: "Tell us the role",
+    description: "A 15-minute call or a short form. What the person will do, the hours, the software they’ll use.",
     icon: <Search className="w-6 h-6 text-cyan-400" />
   },
   {
     number: "02",
-    title: "A plan you can read",
-    description: "You get a written plan in plain English: what you need, where it happens, what it costs and how long it takes. No commitment until you say yes.",
+    title: "We shortlist",
+    description: "We search, screen and test candidates, and send you the strongest few.",
     icon: <Globe className="w-6 h-6 text-cyan-400" />
   },
   {
     number: "03",
-    title: "We hire, build or migrate",
-    description: "We run the search, the build or the move. For offshore teams that covers sourcing, screening, contracts, payroll and onboarding, typically in around 30 days.",
+    title: "You interview and choose",
+    description: "You talk to them yourself. Nothing is agreed until you pick someone.",
     icon: <Zap className="w-6 h-6 text-cyan-400" />
   },
   {
     number: "04",
-    title: "We stay accountable",
-    description: "One point of contact, regular check-ins, and fast fixes when something isn't working. As you grow, the team or the system grows with you.",
+    title: "We handle the rest and stay on it",
+    description: "Contract, payroll, equipment and onboarding. You get one point of contact and regular check-ins.",
     icon: <TrendingUp className="w-6 h-6 text-cyan-400" />
   }
 ];

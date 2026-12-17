@@ -37,6 +37,17 @@ export const INQUIRY_SERVICES = {
   'bespoke-software': 'Develop bespoke software',
 } as const;
 
+/** Other choices in the "What do you need?" list, after the three above. Cloud stays near the end. */
+export const INQUIRY_EXTRA_NEEDS = [
+  'Outsource a job or team',
+  'Talent sourcing',
+  'AI development',
+  'Mobile app',
+  'Website',
+  'Microsoft or Google cloud services',
+  'Something else',
+] as const;
+
 const BRIEF_PROMPTS: Record<string, { label: string; placeholder: string }> = {
   [INQUIRY_SERVICES['staff-augmentation']]: { label: 'Which role do you need?', placeholder: 'Role, skills, and when you’d like someone to start' },
   [INQUIRY_SERVICES['dedicated-teams']]: { label: 'What should the team take on?', placeholder: 'Function, approximate team size, and coverage hours' },
@@ -184,7 +195,7 @@ const InquiryForm: React.FC<{ service?: string; source?: string }> = ({ service,
       </div>
 
       <div>
-        <label htmlFor="inquiry-need" className="block text-xs font-bold uppercase tracking-widest text-muted mb-2">Primary need</label>
+        <label htmlFor="inquiry-need" className="block text-xs font-bold uppercase tracking-widest text-muted mb-2">What do you need?</label>
         <div className="relative">
           <select
             id="inquiry-need"
@@ -194,11 +205,7 @@ const InquiryForm: React.FC<{ service?: string; source?: string }> = ({ service,
           >
             <option value="">Not sure yet</option>
             {Object.values(INQUIRY_SERVICES).map(label => <option key={label}>{label}</option>)}
-            <option>Microsoft or Google Cloud</option>
-            <option>Outsource IT</option>
-            <option>Hire RPO support</option>
-            <option>Explore AI services</option>
-            <option>Talk through a market entry plan</option>
+            {INQUIRY_EXTRA_NEEDS.map(label => <option key={label}>{label}</option>)}
           </select>
           <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" />
         </div>
