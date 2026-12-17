@@ -1852,7 +1852,7 @@ async function handleInquiry(request: Request, env: Env, corsHeaders: Record<str
     'Outsource a job or team', 'Talent sourcing', 'AI development', 'Mobile app', 'Website',
     'Microsoft or Google cloud services', 'Something else'];
   const sources = ['/', '/contact', '/proof', '/proof#story-capricorn-college', '/proof#story-trivianknot',
-    '/services/staff-augmentation', '/services/dedicated-offshore-teams', '/services/it-outsourcing',
+    '/services/staff-augmentation', '/services/dedicated-offshore-teams', '/services/it-outsourcing', '/offshore-bookkeepers-australia', '/offshore-accounting-staff-us-canada',
     '/#need-team', '/#need-software', DEDICATED_TEAM_GUIDE_PATH];
   const sourcePath = source.split('#')[0];
   const analyticsSource = sources.includes(source) ? source : sources.includes(sourcePath) ? sourcePath : 'other';
