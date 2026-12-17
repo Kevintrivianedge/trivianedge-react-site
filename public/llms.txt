@@ -1,12 +1,16 @@
 # TrivianEdge
 
-> TrivianEdge is a Toronto-based offshore outsourcing company specializing in talent outsourcing, resource augmentation, and bespoke software development.
+> TrivianEdge provides offshore staff, outsourcing, talent sourcing, and bespoke software, AI, mobile app and website development for growing businesses in Australia, New Zealand, the UK, Canada and Europe.
 
-TrivianEdge sources offshore professionals based on each client’s requirements. Clients can add specialists, such as software developers and QA engineers, to an existing team through IT staff augmentation or build a dedicated offshore team. We also provide business process outsourcing (BPO) and recruitment process outsourcing (RPO).
+Offshore staffing: we find, hire and manage experienced people, such as bookkeepers, admin assistants, customer support agents and developers, who work as part of the client's team and in the client's business hours. Clients can start with one person, and there is no minimum.
 
-We recruit, employ and manage dedicated staff in the Philippines, Vietnam, Sri Lanka, Turkey, South Africa and Costa Rica, for technical and non-technical roles, working through in-country employer-of-record and payroll partners. Teams are typically working in around 30 days, usually at up to 40% less than hiring locally in Canada, the US or the UK.
+Outsourcing: clients can hand over a whole job, such as bookkeeping, IT helpdesk, back-office admin or digital media, and we manage the people and the results. We also provide business process outsourcing (BPO).
 
-Our bespoke software development services cover custom web applications, systems integration, and AI-powered automation. Clients own the code.
+Development: we design and build bespoke software, AI tools, mobile apps and websites. Clients see progress every week and own all of the code.
+
+Talent sourcing: we source, screen and shortlist candidates, offshore or in the client's own country, and the client makes the final hire. This is our recruitment process outsourcing (RPO) service.
+
+Our people are in the Philippines, Vietnam, Sri Lanka, Turkey, South Africa and Costa Rica, for technical and non-technical roles, working through in-country employer-of-record and payroll partners, so clients need no overseas company. A new team member is typically working in around 30 days.
 
 We also plan, migrate, secure and manage Microsoft 365, Copilot, Azure, Google Workspace and Google Cloud. TrivianEdge is a member of the Microsoft AI Cloud Partner Program (Partner ID 7154428). It is also a member of the Google Partner Network (Partner ID eullM5rLyn). It is not a Microsoft CSP or Solutions Partner, and it holds no Google partner tier or resale authorization.
 

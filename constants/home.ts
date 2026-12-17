@@ -6,10 +6,10 @@
 // constants/googlePartner.ts (Partner Network member, no tier or resale).
 
 export const HOME_TITLE =
-  'Offshore Software Development & IT Staffing | TrivianEdge';
+  'Offshore Staff, Outsourcing & Software Teams | TrivianEdge';
 
 export const HOME_DESCRIPTION =
-  'TrivianEdge provides offshore outsourcing, bespoke software development, talent outsourcing, and IT staff augmentation for companies that need to scale.';
+  'Offshore staff, outsourcing, talent sourcing and bespoke software, AI, app and web development for growing businesses in Australia, the UK, Canada and Europe.';
 
 export interface Pillar {
   id: string;
@@ -22,100 +22,114 @@ export interface Pillar {
   cta: string;
 }
 
+// Order set by Kevin (Dec 2026): offshore staffing, outsourcing, development,
+// talent sourcing. Cloud is shown last, in its own section on the page.
 export const PILLARS: Pillar[] = [
   {
-    id: 'staff-augmentation',
-    kicker: '01 · Staff augmentation',
-    title: 'Add an offshore specialist',
-    answer: 'We source offshore professionals to fill skills gaps on your existing team.',
-    items: ['Software developers', 'QA engineers', 'Technical and operations specialists'],
+    id: 'offshore-staffing',
+    kicker: '01 · Offshore staffing',
+    title: 'Add one experienced person to your team',
+    answer: 'A bookkeeper, an admin assistant, a support agent or a developer, hired for you and working as part of your team. We handle the contract, payroll and local rules.',
+    items: ['Bookkeepers and accounts staff', 'Virtual assistants and admin', 'Customer support', 'Developers and QA'],
     href: '/services/staff-augmentation',
-    cta: 'Explore staff augmentation',
+    cta: 'See offshore staffing',
   },
   {
-    id: 'dedicated-teams',
-    kicker: '02 · Talent outsourcing',
-    title: 'Build a dedicated offshore team',
-    answer: 'We recruit, onboard and support an offshore team for ongoing engineering, customer support or back-office work.',
-    items: ['Dedicated engineering teams', 'Customer support and back-office teams', 'Payroll and local compliance support'],
-    href: '/services/dedicated-offshore-teams',
-    cta: 'Explore dedicated teams',
+    id: 'outsourcing',
+    kicker: '02 · Outsourcing',
+    title: 'Hand over a whole job, not just a person',
+    answer: 'We run the work for you: bookkeeping, helpdesk, back-office admin or digital media. You agree what gets done and when, and we manage the people who do it.',
+    items: ['Bookkeeping and accounting support', 'IT helpdesk', 'Back office and data entry', 'Digital media and content'],
+    href: '/services/bpo',
+    cta: 'See outsourcing services',
   },
   {
-    id: 'bespoke-software',
-    kicker: '03 · Software development',
-    title: 'Develop bespoke software',
-    answer: 'We scope and build custom software around your requirements. You own the code.',
-    items: ['Web applications and internal tools', 'Systems integration', 'AI development and automation'],
+    id: 'development',
+    kicker: '03 · Development',
+    title: 'Bespoke software, AI, mobile apps and websites',
+    answer: 'We design and build what your business runs on, from a new website or mobile app to an internal system or an AI tool that takes repetitive work off your team. You see progress every week, and you own all of the code.',
+    items: ['Bespoke software', 'AI development', 'Mobile app development', 'Website development'],
     href: '/services/it-outsourcing',
-    cta: 'Explore bespoke software',
+    cta: 'See software development',
+  },
+  {
+    id: 'talent-sourcing',
+    kicker: '04 · Talent sourcing',
+    title: 'We find the people, you hire them',
+    answer: 'Need to hire, but don’t have the time to search? We source, screen and shortlist candidates for you, offshore or in your own country, and you make the final call.',
+    items: ['One-off searches', 'Ongoing hiring support', 'Screening and shortlists'],
+    href: '/services/rpo',
+    cta: 'See talent sourcing',
   },
 ];
 
-/** Plain facts shown under the hero. Each must be verifiable. The 40% figure
- * is substantiated by the methodology note on /proof. The Microsoft Partner ID
- * lives in the hero badge, FAQ and schema instead. */
+/** Plain facts shown on the page. Each must be verifiable. */
 export const HERO_FACTS = [
-  { k: 'Headquarters', v: 'Toronto, Canada' },
-  { k: 'Talent hubs', v: '6 countries' },
-  { k: 'Typical team deployment', v: 'Around 30 days' },
-  { k: 'Vs. hiring locally', v: 'Up to 40% less' },
+  { k: 'Founder-led', v: '20+ years running offshore teams' },
+  { k: 'Typical start', v: 'Around 30 days' },
+  { k: 'Hours', v: 'Your time zone, wherever you are' },
+  { k: 'Minimum', v: 'One person' },
 ];
 
 export const HOME_FAQS = [
   {
-    question: 'What happens on the 15-minute call?',
-    answer:
-      "You tell us what you're trying to fix or build, and we ask questions. If we can help, we follow up with a written plan and a rough estimate. If we can't, we'll say so. The call is free and there is no obligation.",
-  },
-  {
     question: 'What does TrivianEdge do?',
     answer:
-      'TrivianEdge is a Toronto-based offshore outsourcing company. We source specialists for existing teams, build dedicated offshore teams, and develop bespoke software. We also provide Microsoft and Google cloud services.',
+      'We provide offshore staff, outsourcing, talent sourcing, and bespoke software, AI, mobile app and website development for growing businesses. Our founder, Kevin Vaz, has more than 20 years in outsourcing, and our people are in six countries including the Philippines, Sri Lanka and Turkey.',
   },
   {
-    question: 'Is TrivianEdge a Microsoft partner?',
+    question: 'What is the difference between offshore staffing and outsourcing?',
     answer:
-      'Yes. TrivianEdge is a member of the Microsoft AI Cloud Partner Program (Partner ID 7154428) and a Microsoft Commercial Marketplace publisher. We deliver Microsoft 365, Copilot, and Azure migration, security, and managed services.',
+      'With offshore staffing, the person works as part of your team and you direct their day. With outsourcing, you hand us a whole job, such as bookkeeping or helpdesk, and we manage the people and the results.',
   },
   {
-    question: 'Does TrivianEdge work with Google Workspace and Google Cloud?',
+    question: 'How much does an offshore staff member cost?',
     answer:
-      'Yes. TrivianEdge is a member of the Google Partner Network. We plan and run Google Workspace migrations and administration, and design and manage workloads on Google Cloud. Many clients run both Microsoft and Google, and we manage the two side by side.',
+      'It depends on the role, experience and hours. After a 15-minute call we send you a written monthly price per role that includes salary, payroll, equipment and our fee.',
   },
   {
-    question: 'Can TrivianEdge migrate us from Google Workspace to Microsoft 365, or the other way?',
-    answer:
-      'Yes. We migrate mail, calendars, files, and identities in either direction, in phases, so staff keep working during the move. Every migration starts with an inventory and a cut-over plan agreed before any data moves.',
+    question: 'Is there a minimum?',
+    answer: 'No. You can start with one person or one small project.',
   },
   {
-    question: 'Can TrivianEdge build AI and software for my business?',
+    question: 'Do I need a company overseas to hire through you?',
     answer:
-      'Yes. We build custom applications, internal tools, and AI features such as LLM integrations, agents, and automations, on top of your existing systems or from scratch. You own 100% of the code.',
+      'No. We work with local employer-of-record and payroll partners, so you get one invoice from us and no foreign company to set up.',
   },
   {
-    question: 'Where is TrivianEdge based, and where are its teams?',
+    question: 'Will the person work my hours?',
     answer:
-      'TrivianEdge is headquartered in Toronto, Ontario, Canada, and serves clients across North America, the UK, Australia, and the Middle East. Our talent operations span six countries: the Philippines, Vietnam, Sri Lanka, Turkey, South Africa, and Costa Rica.',
+      'Yes. We match people to your time zone, whether that’s Australia, New Zealand, the UK, Canada or Europe.',
   },
   {
-    question: 'How quickly can TrivianEdge deploy an offshore team?',
+    question: 'How quickly can someone start?',
     answer:
-      'Typically around 30 days, covering sourcing, screening, contracts, payroll setup, and onboarding. Specialised roles can take longer, and simpler ones can move faster.',
+      'Usually around 30 days from the first call, covering the search, interviews, contract and onboarding. Some roles move faster.',
   },
   {
-    question: 'How much does it cost to work with TrivianEdge?',
-    answer:
-      'It depends on scope. Offshore teams usually cost up to 40% less than hiring locally in Canada, the US, or the UK. Cloud and software projects are quoted after a free scoping call, where we give you a written estimate.',
+    question: 'Who owns the code you write?',
+    answer: 'You do, all of it.',
   },
   {
-    question: 'Do I need a legal entity abroad to hire through TrivianEdge?',
+    question: 'Where is TrivianEdge based?',
     answer:
-      'No. TrivianEdge works with in-country employer-of-record and payroll partners, so you can hire in any of our six countries without setting up a foreign entity. You receive one invoice from us.',
+      'TrivianEdge Inc. is a Canadian company headquartered in Toronto, with people in the Philippines, Vietnam, Sri Lanka, Turkey, South Africa and Costa Rica.',
   },
   {
-    question: 'Is there a minimum contract size?',
+    question: 'Do you also provide Microsoft and Google cloud services?',
     answer:
-      'No. You can start with one person or one project. Many clients begin with a scoped project and move to an ongoing arrangement once they have seen results.',
+      'Yes. We set up, move and look after Microsoft 365, Azure, Google Workspace and Google Cloud. TrivianEdge is a member of the Microsoft AI Cloud Partner Program (Partner ID 7154428) and the Google Partner Network.',
   },
+];
+
+/** Service schema entries for the homepage, one per service, cloud last. */
+export const HOME_SERVICE_SCHEMAS = [
+  { name: 'Offshore Staffing', path: '/services/staff-augmentation', serviceType: 'Offshore Staffing', description: 'Experienced offshore staff, such as bookkeepers, admin assistants, support agents and developers, hired and managed for small and mid-sized businesses and working their business hours.' },
+  { name: 'Outsourcing', path: '/services/bpo', serviceType: 'Business Process Outsourcing', description: 'Managed outsourcing of whole jobs such as bookkeeping, IT helpdesk, back-office admin and digital media.' },
+  { name: 'Bespoke Software Development', path: '/services/it-outsourcing', serviceType: 'Software Development', description: 'Custom web applications, internal tools and system integrations. The client owns all of the code.' },
+  { name: 'AI Development', path: '/services/ai-development', serviceType: 'AI Development', description: 'Chatbots, document automation and AI features built into existing products and systems.' },
+  { name: 'Mobile App Development', path: '/proof#websites', serviceType: 'Mobile App Development', description: 'Mobile apps for iPhone and Android, designed and built for growing businesses.' },
+  { name: 'Website Development', path: '/proof#websites', serviceType: 'Website Development', description: 'Company websites, online stores and landing pages.' },
+  { name: 'Talent Sourcing', path: '/services/rpo', serviceType: 'Recruitment Process Outsourcing', description: 'Sourcing, screening and shortlisting candidates, offshore or in the client’s own country, with the client making the final hire.' },
+  { name: 'Microsoft and Google Cloud Services', path: '/services/cloud', serviceType: 'Cloud Services', description: 'Set-up, migration and management of Microsoft 365, Azure, Google Workspace and Google Cloud.' },
 ];

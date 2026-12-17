@@ -1848,7 +1848,9 @@ async function handleInquiry(request: Request, env: Env, corsHeaders: Record<str
     ctx.waitUntil(sendMetaLead(request, env, { eventId: metaEventId, email, name }));
   }
 
-  const services = ['Add an offshore specialist', 'Build a dedicated offshore team', 'Develop bespoke software'];
+  const services = ['Add an offshore specialist', 'Build a dedicated offshore team', 'Develop bespoke software',
+    'Outsource a job or team', 'Talent sourcing', 'AI development', 'Mobile app', 'Website',
+    'Microsoft or Google cloud services', 'Something else'];
   const sources = ['/', '/contact', '/proof', '/proof#story-capricorn-college', '/proof#story-trivianknot',
     '/services/staff-augmentation', '/services/dedicated-offshore-teams', '/services/it-outsourcing',
     '/#need-team', '/#need-software', DEDICATED_TEAM_GUIDE_PATH];

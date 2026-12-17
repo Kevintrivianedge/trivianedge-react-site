@@ -9,14 +9,30 @@ import RelatedLinks from '../components/RelatedLinks';
 import PremiumCloudShowcase from '../components/PremiumCloudShowcase';
 import { MICROSOFT_PARTNER } from '../constants/microsoftPartner';
 import { breadcrumbSchema } from '../utils/seo';
-import { PILLARS } from '../constants/home';
 import { COMPANY_SHORT } from '../constants/company';
 import { COMPARISONS } from '../constants/comparisons';
 import { INDUSTRIES } from '../constants/industries';
 import { BOOKING_URL } from '../constants';
 
+// The two talent engagements this page has always led with. The homepage now
+// has its own card set (constants/home.ts), so these live here.
+const TALENT_ENGAGEMENTS = [
+  {
+    title: 'Add an offshore specialist',
+    answer: 'We source offshore professionals to fill skills gaps on your existing team.',
+    items: ['Software developers', 'QA engineers', 'Technical and operations specialists'],
+    href: '/services/staff-augmentation',
+  },
+  {
+    title: 'Build a dedicated offshore team',
+    answer: 'We recruit, onboard and support an offshore team for ongoing engineering, customer support or back-office work.',
+    items: ['Dedicated engineering teams', 'Customer support and back-office teams', 'Payroll and local compliance support'],
+    href: '/services/dedicated-offshore-teams',
+  },
+];
+
 const SERVICES_HUB = [
-  ...PILLARS.slice(0, 2).map((service, index) => ({
+  ...TALENT_ENGAGEMENTS.map((service, index) => ({
     title: service.title,
     shortName: index === 0 ? 'Staff Augmentation' : 'Dedicated Teams',
     href: service.href,

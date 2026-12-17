@@ -213,7 +213,15 @@ export function buildWebSiteSchema(): object {
 }
 
 /** Schema.org Service for individual service offerings */
-export function buildServiceSchema(service: { name: string; description: string; keywords?: string[]; serviceType?: string }): object {
+export function buildServiceSchema(service: {
+  name: string;
+  description: string;
+  keywords?: string[];
+  serviceType?: string;
+  url?: string;
+  areaServed?: string[];
+  offerDescription?: string;
+}): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -226,11 +234,12 @@ export function buildServiceSchema(service: { name: string; description: string;
       '@id': `${SEO_CONFIG.siteUrl}/#organization`,
       name: 'TrivianEdge',
     },
-    areaServed: 'Worldwide',
+    ...(service.url ? { url: service.url } : {}),
+    areaServed: service.areaServed?.map(name => ({ '@type': 'Place', name })) ?? 'Worldwide',
     serviceType: service.serviceType ?? 'Business Process Outsourcing',
     offers: {
       '@type': 'Offer',
-      description: `TrivianEdge ${service.name} contact us for a custom quote with up to 40% cost savings.`,
+      description: service.offerDescription ?? `TrivianEdge ${service.name} contact us for a custom quote with up to 40% cost savings.`,
       availability: 'https://schema.org/InStock',
     },
   };
