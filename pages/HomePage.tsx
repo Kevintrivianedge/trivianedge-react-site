@@ -235,6 +235,11 @@ const HomePage: React.FC<{ setSelectedHub: (hub: TalentHub | null) => void }> = 
               <li key={who} className="rounded-3xl border border-border bg-background p-5">
                 <h3 className="text-lg font-semibold text-text">{who}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{what}</p>
+                {who === 'Accounting and bookkeeping practices' && (
+                  <Link to="/offshore-bookkeepers-australia" className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-cyan-700 hover:underline dark:text-cyan-400">
+                    For Australian practices <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

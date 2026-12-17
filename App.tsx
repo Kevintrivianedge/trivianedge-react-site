@@ -65,6 +65,7 @@ const AIAutomationPage        = lazy(() => import('./pages/services/ai-developme
 const AIChatbotDevelopmentPage = lazy(() => import('./pages/services/ai-development/AIChatbotDevelopmentPage'));
 const MLOpsPage               = lazy(() => import('./pages/services/ai-development/MLOpsPage'));
 const ITOutsourcingPage       = lazy(() => import('./pages/services/ITOutsourcingPage'));
+const AuAccountingPage        = lazy(() => import('./pages/AuAccountingPage'));
 const CloudServicesPage       = lazy(() => import('./pages/services/CloudServicesPage'));
 const VentureStudioPage       = lazy(() => import('./pages/VentureStudioPage'));
 const AriaOSPage               = lazy(() => import('./pages/AriaOSPage'));
@@ -308,6 +309,7 @@ export default function App() {
                   <Route path="/services/ai-development/ai-chatbot-development" element={<AIChatbotDevelopmentPage />} />
                   <Route path="/services/ai-development/mlops" element={<MLOpsPage />} />
                   <Route path="/services/it-outsourcing" element={<ITOutsourcingPage />} />
+                  <Route path="/offshore-bookkeepers-australia" element={<AuAccountingPage />} />
                   <Route path="/compare/:slug" element={<ComparisonPage />} />
                   <Route path="/industries" element={<IndustriesIndexPage />} />
                   <Route path="/industries/:slug" element={<IndustryPage />} />
@@ -366,6 +368,7 @@ export default function App() {
                 <ul className="space-y-3">
                   <li><Link to="/services" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">All Services</Link></li>
                   <li><Link to="/services/bpo" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">BPO</Link></li>
+                  <li><Link to="/offshore-bookkeepers-australia" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Bookkeepers for Australian Practices</Link></li>
                   <li><Link to="/services/rpo" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">RPO</Link></li>
                   <li><Link to="/services/ai-development" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">AI Development</Link></li>
                   <li><Link to="/services/it-outsourcing" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Bespoke Software Development</Link></li>
