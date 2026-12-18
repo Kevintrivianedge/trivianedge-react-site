@@ -66,6 +66,7 @@ const AIChatbotDevelopmentPage = lazy(() => import('./pages/services/ai-developm
 const MLOpsPage               = lazy(() => import('./pages/services/ai-development/MLOpsPage'));
 const ITOutsourcingPage       = lazy(() => import('./pages/services/ITOutsourcingPage'));
 const AuAccountingPage        = lazy(() => import('./pages/AuAccountingPage'));
+const AuClinicsPage           = lazy(() => import('./pages/AuClinicsPage'));
 const AccountingFirmsPage     = lazy(() => import('./pages/AccountingFirmsPage'));
 const CloudServicesPage       = lazy(() => import('./pages/services/CloudServicesPage'));
 const VentureStudioPage       = lazy(() => import('./pages/VentureStudioPage'));
@@ -312,6 +313,7 @@ export default function App() {
                   <Route path="/services/it-outsourcing" element={<ITOutsourcingPage />} />
                   <Route path="/offshore-bookkeepers-australia" element={<AuAccountingPage />} />
                   <Route path="/offshore-accounting-staff-us-canada" element={<AccountingFirmsPage />} />
+                  <Route path="/dental-skin-clinic-staff-australia" element={<AuClinicsPage />} />
                   <Route path="/compare/:slug" element={<ComparisonPage />} />
                   <Route path="/industries" element={<IndustriesIndexPage />} />
                   <Route path="/industries/:slug" element={<IndustryPage />} />
@@ -372,6 +374,7 @@ export default function App() {
                   <li><Link to="/services/bpo" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">BPO</Link></li>
                   <li><Link to="/offshore-bookkeepers-australia" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Bookkeepers for Australian Practices</Link></li>
                   <li><Link to="/offshore-accounting-staff-us-canada" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Accounting Staff for US & Canadian Firms</Link></li>
+                  <li><Link to="/dental-skin-clinic-staff-australia" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Staff for Australian Dental & Skin Clinics</Link></li>
                   <li><Link to="/services/rpo" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">RPO</Link></li>
                   <li><Link to="/services/ai-development" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">AI Development</Link></li>
                   <li><Link to="/services/it-outsourcing" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Bespoke Software Development</Link></li>
