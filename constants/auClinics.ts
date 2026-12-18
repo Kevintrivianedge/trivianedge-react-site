@@ -1,14 +1,14 @@
 // Copy for /dental-skin-clinic-staff-australia, the page for Australian dental
-// and skin clinics (clinic campaign, Dec 2026). DRAFT: not linked from the
-// home page until Kevin approves the copy.
+// and skin clinics (clinic campaign, Dec 2026). Approved by Kevin on Dec 18;
+// not linked from the home page.
 //
 // Claims policy: only what TrivianEdge has confirmed. No client names, quotes,
 // prices, savings percentages, certifications or partner badges. The patient
 // data section describes how access is set up; it does not claim any
 // compliance certification. Kevin confirmed (Dec 18): USB disabled, police
 // clearance shared with the client, healthcare experience listed below,
-// around 30 days to start. The other controls in CLINIC_CONTROLS are standard
-// ones he still has to confirm.
+// around 30 days to start. He approved the page with the rest of
+// CLINIC_CONTROLS on Dec 18.
 
 export const CLINIC_PATH = '/dental-skin-clinic-staff-australia';
 
