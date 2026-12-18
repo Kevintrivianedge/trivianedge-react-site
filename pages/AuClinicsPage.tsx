@@ -7,12 +7,19 @@ import {
   CalendarClock,
   Check,
   ClipboardList,
+  FileX,
+  HeartPulse,
+  KeyRound,
+  Laptop,
   Lock,
   MessageSquare,
   Phone,
+  Printer,
   Receipt,
   Smile,
   Sparkles,
+  Usb,
+  UserX,
   X,
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
@@ -28,7 +35,9 @@ import {
   CLINIC_TYPES,
   CLINIC_HOURS,
   CLINIC_ACCESS,
+  CLINIC_CONTROLS,
   CLINIC_DATA_POINTS,
+  CLINIC_EXPERIENCE,
   CLINIC_STEPS,
   CLINIC_FAQS,
 } from '../constants/auClinics';
@@ -38,6 +47,7 @@ const PAGE_URL = `${SEO_CONFIG.siteUrl}${CLINIC_PATH}`;
 
 const ROLE_ICONS = [Phone, MessageSquare, CalendarClock, ClipboardList, Receipt, Calculator];
 const TYPE_ICONS = [Smile, Sparkles];
+const CONTROL_ICONS = { login: KeyRound, usb: Usb, print: Printer, save: FileX, laptop: Laptop, off: UserX } as const;
 
 const SectionHead: React.FC<{ label: string; title: string; intro?: string; id?: string }> = ({ label, title, intro, id }) => (
   <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 mb-10 md:mb-14">
@@ -265,8 +275,22 @@ const AuClinicsPage: React.FC = () => (
           id="data-heading"
           label="Patient data"
           title="Patient information stays under your control"
-          intro="Under the Australian Privacy Act your clinic stays responsible for patient information, even when someone overseas handles it for you. So before anyone starts, we agree with you in writing how they will reach your systems and what they can see."
+          intro="Under the Australian Privacy Act your clinic stays responsible for patient information, even when someone overseas handles it for you. So before anyone starts, we agree with you in writing how they will reach your systems and what they can see. This is how their work computer and access are set up."
         />
+        <ul className="mb-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {CLINIC_CONTROLS.map(control => {
+            const Icon = CONTROL_ICONS[control.icon];
+            return (
+              <li key={control.title} className="rounded-2xl border border-border bg-background p-5">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-700 dark:text-cyan-400">
+                  <Icon className="h-5 w-5" aria-hidden />
+                </span>
+                <h3 className="mt-4 text-base font-semibold text-text">{control.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{control.text}</p>
+              </li>
+            );
+          })}
+        </ul>
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <AccessCard />
@@ -315,6 +339,17 @@ const AuClinicsPage: React.FC = () => (
           title="A small firm that takes one role seriously"
           intro="TrivianEdge is founder-led. Kevin Vaz has spent more than 20 years building and running offshore teams in banking, insurance, healthcare and tech. We work with small and mid-sized clinics, we take on one role at a time, and you deal with the person who runs the company."
         />
+        <div className="mb-10 lg:ml-[25%]">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted">Healthcare work we’ve done</p>
+          <ul className="mt-4 flex flex-wrap gap-2.5">
+            {CLINIC_EXPERIENCE.map(item => (
+              <li key={item} className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold text-text">
+                <HeartPulse className="h-4 w-4 text-cyan-700 dark:text-cyan-400" aria-hidden />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
         <Link to="/about" className="inline-flex items-center gap-2 font-bold text-cyan-700 hover:underline dark:text-cyan-400 lg:ml-[25%]">
           About TrivianEdge <ArrowUpRight className="h-4 w-4" aria-hidden />
         </Link>

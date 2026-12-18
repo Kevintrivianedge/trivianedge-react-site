@@ -5,7 +5,10 @@
 // Claims policy: only what TrivianEdge has confirmed. No client names, quotes,
 // prices, savings percentages, certifications or partner badges. The patient
 // data section describes how access is set up; it does not claim any
-// compliance certification.
+// compliance certification. Kevin confirmed (Dec 18): USB disabled, police
+// clearance shared with the client, healthcare experience listed below,
+// around 30 days to start. The other controls in CLINIC_CONTROLS are standard
+// ones he still has to confirm.
 
 export const CLINIC_PATH = '/dental-skin-clinic-staff-australia';
 
@@ -64,7 +67,7 @@ export const CLINIC_TYPES: { title: string; points: string[] }[] = [
       'Most enquiries arrive by message and web form, often in the evening',
       'Consultations booked first wherever your booking rules say so',
       'Review and aftercare reminders sent from templates your clinicians approved',
-      'Posts and replies drafted for you to approve before anything goes out',
+      'Deposit and cancellation rules explained when a consultation is booked',
     ],
   },
 ];
@@ -85,27 +88,68 @@ export const CLINIC_ACCESS: { item: string; level: 'yes' | 'ask' | 'no'; note: s
   { item: 'Downloads, printing or local copies', level: 'no', note: 'No' },
 ];
 
-export const CLINIC_DATA_POINTS: { title: string; text: string }[] = [
+// How the work computer and access are set up. Icons are matched by `icon`
+// in the page component.
+export const CLINIC_CONTROLS: { icon: 'login' | 'usb' | 'print' | 'save' | 'laptop' | 'off'; title: string; text: string }[] = [
   {
-    title: 'Your systems, their own login.',
-    text: 'They work in your practice software and inbox with a named account and two-step sign-in. You choose what that account can see, and you can switch it off at any time.',
+    icon: 'login',
+    title: 'Their own login',
+    text: 'Each person signs in to your practice software and inbox with a named account and two-step sign-in, never a shared one.',
   },
+  {
+    icon: 'usb',
+    title: 'USB ports turned off',
+    text: 'USB ports are disabled on their work computer, so files can’t be copied to a memory stick or an external drive.',
+  },
+  {
+    icon: 'print',
+    title: 'Printing turned off',
+    text: 'Their work computer has no printer set up, so patient details can’t end up on paper.',
+  },
+  {
+    icon: 'save',
+    title: 'Nothing saved locally',
+    text: 'Patient files stay in your systems. Downloading and saving them to the computer are blocked.',
+  },
+  {
+    icon: 'laptop',
+    title: 'A managed, encrypted laptop',
+    text: 'We supply and manage the laptop. Its drive is encrypted and the screen locks itself when it’s left alone.',
+  },
+  {
+    icon: 'off',
+    title: 'Access off the same day',
+    text: 'If someone leaves, or you ask, their access is switched off that day. You can also turn off their account in your own software at any time.',
+  },
+];
+
+export const CLINIC_DATA_POINTS: { title: string; text: string }[] = [
   {
     title: 'Only what the job needs.',
     text: 'Reception and recalls need the appointment book, contact details and accounts. Most clinics keep clinical notes and images out of view, and that’s a setting in your software.',
   },
   {
-    title: 'Nothing kept on their computer.',
-    text: 'Patient files are not downloaded, printed or saved locally.',
+    title: 'A written agreement.',
+    text: 'Every clinic gets a written agreement that sets out how patient information is used and protected.',
   },
   {
-    title: 'A written agreement.',
-    text: 'Our agreement with your clinic sets out what the staff member may use patient information for, how it’s kept secure, how quickly you’re told about any breach, and what happens to the information when the arrangement ends. These are the reasonable steps Australian Privacy Principle 8 expects before personal information goes overseas.',
+    title: 'A police clearance you can see.',
+    text: 'Before someone starts, we share their police clearance certificate with you.',
   },
   {
     title: 'Your privacy policy.',
     text: 'The Australian Privacy Principles expect your privacy policy to say whether patient information is likely to go overseas and, where practical, to which countries. We give you a short paragraph you can adapt.',
   },
+];
+
+// Healthcare work TrivianEdge teams have done (confirmed by Kevin, Dec 18).
+// No client names.
+export const CLINIC_EXPERIENCE = [
+  'Revenue cycle management',
+  'Medical prescription processing',
+  'Insurance work',
+  'Day-to-day clinic management',
+  'Appointment setting for clinics',
 ];
 
 export const CLINIC_STEPS = [
@@ -122,7 +166,7 @@ export const CLINIC_STEPS = [
   {
     number: '03',
     title: 'You interview and choose',
-    description: 'You talk to them yourself. Nothing is agreed and nothing is signed until you pick someone.',
+    description: 'You talk to them yourself, and we share the police clearance certificate of the person you pick. Nothing is agreed and nothing is signed until you choose.',
   },
   {
     number: '04',
@@ -158,9 +202,14 @@ export const CLINIC_FAQS = [
       'Your privacy policy should say whether patient information is likely to go overseas and, where practical, to which countries. Many clinics also add a line to their new patient form. We give you wording you can adapt.',
   },
   {
-    question: 'Can they look after our social media and Google reviews?',
+    question: 'How do you stop patient files being copied?',
     answer:
-      'Yes, as drafts you approve. Health services have advertising rules in Australia: Ahpra’s guidelines limit testimonials about clinical care, and the TGA restricts how cosmetic injections are advertised. Your staff member drafts posts and replies, and you or your practice manager approve each one before it goes out.',
+      'Their work computer has USB ports and printing turned off, and downloading or saving patient files is blocked, so the files stay in your systems. Each person has their own login with two-step sign-in, and their access is switched off the day they leave or the day you ask.',
+  },
+  {
+    question: 'Do you check the people you place?',
+    answer:
+      'Yes. Before someone starts, we share their police clearance certificate with you, so you can see it for yourself.',
   },
   {
     question: 'Can they take payments?',
