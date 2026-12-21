@@ -85,9 +85,9 @@ function applyHead(template, helmet) {
   if (/rel="alternate"/.test(link)) html = html.replace(/<link\s+rel="alternate"\s+hreflang[^>]*>\s*/g, '');
 
   html = html.replace('</head>', `${title}${meta}${link}${script}</head>`);
-  // Template comments and indentation in <head> are bytes crawlers download
-  // on every page and count against the text-to-HTML ratio.
-  return html.replace(/<head>[\s\S]*?<\/head>/, head => head.replace(/<!--[\s\S]*?-->/g, '').replace(/>\s+</g, '><'));
+  // Indentation in <head> is bytes crawlers download on every page and count
+  // against the text-to-HTML ratio (index.html keeps no comments in <head>).
+  return html.replace(/<head>[\s\S]*?<\/head>/, head => head.replace(/>\s+</g, '><'));
 }
 
 async function main() {
