@@ -96,6 +96,12 @@ TrivianEdge was founded in 2025 by Kevin Vaz, who has spent more than 20 years i
   - [What LLM Integration Actually Costs in 2026](https://www.trivianedge.com/blog/llm-integration-cost-2026): Cost breakdown of API usage, engineering time, and maintenance for LLM features.
   - [In-House AI Team vs. Outsourced AI Development](https://www.trivianedge.com/blog/in-house-vs-outsourced-ai-team): How to decide between building AI capability in-house or outsourcing it.
   - [What Is Agentic AI Automation vs. RPA](https://www.trivianedge.com/blog/what-is-agentic-ai-automation): Definitional explainer distinguishing agentic AI automation from traditional RPA.
+  - [What Is a Dedicated Software Development Team?](https://www.trivianedge.com/blog/what-is-a-dedicated-software-development-team): Definition, who does what, pricing basis and when the model fits.
+  - [Hire a Dedicated Development Team: The Complete Guide](https://www.trivianedge.com/blog/hire-a-dedicated-development-team-the-complete-guide): Step-by-step hiring process, cost models and red flags.
+  - [How to Choose a Dedicated Development Team](https://www.trivianedge.com/blog/how-to-choose-a-dedicated-development-team): Questions to ask providers before signing.
+  - [Starting a Dedicated Offshore Development Team With One Developer](https://www.trivianedge.com/blog/start-a-dedicated-offshore-development-team-with-one-developer): How a small business starts with one offshore developer.
+  - [Do You Need a Dedicated Team for Your App or Website?](https://www.trivianedge.com/blog/do-you-need-a-dedicated-team-for-your-app-or-website): When an app or website needs a team versus a one-off project.
+  - All blog articles: https://www.trivianedge.com/blog/sitemap.xml
 - [Privacy Policy](https://www.trivianedge.com/privacy)
 - [Terms of Engagement](https://www.trivianedge.com/terms)
 - [Cookie Policy](https://www.trivianedge.com/cookie-policy)

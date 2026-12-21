@@ -1,11 +1,12 @@
 import MarkdownIt from 'markdown-it';
 import markdownItAttrs from 'markdown-it-attrs';
-import { createBunzyApi, type BunzyEnv, type Post, type PostSummary } from './bunzyApi';
+import { createArticleStore, type Post, type PostSummary } from './articleStore';
 
 const markdown = new MarkdownIt({ html: false, linkify: true })
   .use(markdownItAttrs, { allowedAttributes: ['id'] });
 
 const pageSize = 12;
+export const BLOG_CACHE = 'public, max-age=600';
 export const DEDICATED_TEAM_GUIDE_PATH = '/blog/hire-a-dedicated-development-team-the-complete-guide';
 
 const teamInquiryPath = `/contact?${new URLSearchParams({
@@ -63,7 +64,7 @@ ${options.head ?? ''}</head>
 <main id="main-content">${body}</main>
 </body></html>`, {
     status: options.status ?? 200,
-    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': BLOG_CACHE },
   });
 }
 
@@ -76,7 +77,7 @@ function renderTeamGuide(source: string) {
   const tokens = markdown.parse(source, env);
   const pricing = tokens.findIndex((token, index) =>
     token.type === 'heading_open' && token.tag === 'h2' && token.level === 0 &&
-    tokens[index + 1]?.content === 'Engagement Models and How Pricing Typically Works',
+    tokens[index + 1]?.content === 'How much does a dedicated development team cost?',
   );
   const nextSection = tokens.findIndex((token, index) =>
     index > pricing && token.type === 'heading_open' && token.tag === 'h2' && token.level === 0,
@@ -139,8 +140,8 @@ function decodeSegment(value: string) {
   }
 }
 
-export async function serveBunzyBlog(url: URL, env: BunzyEnv, siteOrigin: string) {
-  const api = createBunzyApi(env);
+export async function serveArticleBlog(url: URL, siteOrigin: string) {
+  const api = createArticleStore();
   const segments = url.pathname.split('/').slice(2);
   const notFound = () => message(404, 'Page not found', 'This blog page could not be found.');
 
@@ -160,7 +161,7 @@ export async function serveBunzyBlog(url: URL, env: BunzyEnv, siteOrigin: string
         }
       } while (page <= totalPages);
       return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...urls.values()].join('\n')}\n</urlset>`, {
-        headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-store' },
+        headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': BLOG_CACHE },
       });
     }
 
