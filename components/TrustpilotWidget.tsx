@@ -56,9 +56,9 @@ const TrustpilotWidget: React.FC = () => {
       data-style-width="100%"
       data-token="d103694b-0edb-4849-be3e-4a44c1ace87c"
     >
-      <a href="https://www.trustpilot.com/review/trivianedge.com" target="_blank" rel="noopener noreferrer">
-        Trustpilot
-      </a>
+      {/* No fallback link: Trustpilot refuses automated checks (403), which
+          audit tools report as a broken outside link. The widget script
+          renders the reviews and its own link. */}
     </div>
   );
 };
