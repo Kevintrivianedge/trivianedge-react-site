@@ -3,6 +3,145 @@ import type { Post } from './articleStore';
 
 export const ARTICLES: Post[] = [
   {
+    "slug": "client-consent-for-offshore-bookkeeping",
+    "title": "Client Consent for Offshore Bookkeeping: Australia, the US and Canada",
+    "excerpt": "Do your clients need to consent before an offshore bookkeeper sees their data? What the rules say in Australia, the US and Canada.",
+    "tags": [
+      "offshore bookkeeping",
+      "accounting practices",
+      "privacy"
+    ],
+    "readingMinutes": 4,
+    "author": {
+      "name": "TrivianEdge",
+      "link": "https://www.trivianedge.com/about"
+    },
+    "publishedAt": "2026-12-21T00:00:00.000Z",
+    "updatedAt": "2026-12-21T00:00:00.000Z",
+    "markdown": "In Australia and the US, an accounting practice needs its clients' consent before their information goes to an offshore bookkeeper or preparer. In Canada, extra consent is generally not needed, but clients must be told their information may be processed outside the country, and Quebec has stricter rules. Most practices handle all of this with a line in the engagement letter and the privacy notice.\n\nThat is the short version. Below is what each country's rules say, what to put in place before an offshore staff member starts, and what stays with your practice either way. This is a plain guide, not legal advice, so have your own adviser or insurer look over your wording.\n\n## Do Australian clients need to consent to offshore bookkeeping?\n\nYes. The Tax Practitioners Board's Code of Professional Conduct expects a client's consent before their information goes to a third party, and an offshore provider counts as a third party. Most practices cover this with a line in their engagement letter.\n\nTwo things do not change when you add offshore help:\n\n- **You remain responsible** for the work done on your behalf.\n- **Lodging stays with you.** Your registered tax or BAS agent reviews the work and lodges it. An offshore bookkeeper prepares workpapers; they do not lodge.\n\nThe same applies to New Zealand practices, with GST returns in place of BAS.\n\n## Do US clients need to consent to their tax information going offshore?\n\nYes. Treasury Regulation 301.7216-3 requires taxpayer consent before a US preparer discloses return information to a preparer outside the United States. Social Security numbers on individual returns must also be masked unless stricter safeguards are in place. Most firms add the consent to their engagement process at the start of the season.\n\nAs in Australia, signing and filing stay with your firm. An offshore tax preparation assistant prepares return workpapers for your preparer to review, sign and file.\n\n## What about Canadian clients?\n\nCanada's federal privacy regulator takes the position that extra consent is not needed to send personal information abroad for processing, but clients must be told that it may be processed outside Canada. Quebec has stricter rules. Most firms cover this in their privacy notice and engagement letter.\n\n## What should you put in place before an offshore bookkeeper starts?\n\n| Step | Why it matters |\n| --- | --- |\n| Add the consent or notice line to your engagement letter | Covers your clients before any data is shared |\n| Update your privacy notice | Tells clients their information may be handled offshore |\n| Agree how the person reaches your systems | Lets you explain the setup to clients and your insurer |\n| Decide what the person can and cannot do | For example, prepare workpapers but never lodge, sign or file |\n| Supervise them like a junior in your office | Keeps review and sign-off where it already sits |\n\nAt TrivianEdge we review how staff will access your systems before they start, so you can explain the arrangement to clients and your insurer.\n\n## What stays with your practice?\n\n- Lodging BAS and tax returns in Australia and New Zealand, through your registered agent.\n- Signing and filing returns in the US and Canada, through your preparer.\n- Final review of the work, and responsibility for it.\n- The client relationship.\n\nAn offshore staff member works under your supervision, the way a junior in your office does.\n\n## Frequently asked questions\n\n### Can an offshore bookkeeper lodge BAS or tax returns?\n\nNo. In Australia lodging stays with your registered tax or BAS agent. In the US and Canada your firm's preparer signs and files.\n\n### How do most practices get client consent?\n\nWith a line in the engagement letter, plus an updated privacy notice that says information may be handled offshore.\n\n### Do US firms need to mask Social Security numbers?\n\nOn individual returns, yes, unless stricter safeguards are in place, under the same IRS rules that require taxpayer consent.\n\n### Does a Canadian firm need extra consent to use offshore staff?\n\nGenerally no, but clients must be told their information may be processed outside Canada, and Quebec has stricter rules.\n\n### Who is responsible for the work an offshore bookkeeper does?\n\nYour practice is. That is why the offshore staff member works under your supervision and your registered agent or preparer reviews the work.\n\n## About TrivianEdge\n\nTrivianEdge Inc. is a Canadian company headquartered in Toronto. It supplies offshore bookkeepers, payroll and tax preparation support to small and mid-sized accounting practices in Australia, New Zealand, the US and Canada, with staff in the Philippines and Sri Lanka. Its founder, Kevin Vaz, has more than 20 years building offshore teams. You can start with one person, and a new starter usually begins around 30 days from the first call.\n\nSee how it works for [Australian practices](https://www.trivianedge.com/offshore-bookkeepers-australia) or for [US and Canadian firms](https://www.trivianedge.com/offshore-accounting-staff-us-canada).\n",
+    "language": "en",
+    "keyTakeaways": [],
+    "faq": [],
+    "labels": {
+      "keyTakeaways": "Key takeaways",
+      "faq": "Frequently asked questions"
+    },
+    "seo": {
+      "metaTitle": "Client Consent for Offshore Bookkeeping: AU, US and Canada",
+      "metaDescription": "Do your clients need to consent before an offshore bookkeeper sees their data? What the rules say in Australia, the US and Canada.",
+      "canonicalUrl": "https://www.trivianedge.com/blog/client-consent-for-offshore-bookkeeping",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.trivianedge.com/blog/client-consent-for-offshore-bookkeeping#article",
+            "headline": "Client Consent for Offshore Bookkeeping: Australia, the US and Canada",
+            "description": "Do your clients need to consent before an offshore bookkeeper sees their data? What the rules say in Australia, the US and Canada.",
+            "datePublished": "2026-12-21",
+            "dateModified": "2026-12-21",
+            "inLanguage": "en",
+            "wordCount": 823,
+            "keywords": "offshore bookkeeping, accounting practices, privacy",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://www.trivianedge.com/blog/client-consent-for-offshore-bookkeeping"
+            },
+            "author": {
+              "@type": "Organization",
+              "@id": "https://www.trivianedge.com/#organization",
+              "name": "TrivianEdge",
+              "url": "https://www.trivianedge.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.trivianedge.com/og-image.png"
+              }
+            },
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://www.trivianedge.com/#organization",
+              "name": "TrivianEdge",
+              "url": "https://www.trivianedge.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.trivianedge.com/og-image.png"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.trivianedge.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://www.trivianedge.com/blog"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Client Consent for Offshore Bookkeeping: Australia, the US and Canada",
+                "item": "https://www.trivianedge.com/blog/client-consent-for-offshore-bookkeeping"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.trivianedge.com/blog/client-consent-for-offshore-bookkeeping#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can an offshore bookkeeper lodge BAS or tax returns?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. In Australia lodging stays with your registered tax or BAS agent. In the US and Canada your firm's preparer signs and files."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do most practices get client consent?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "With a line in the engagement letter, plus an updated privacy notice that says information may be handled offshore."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do US firms need to mask Social Security numbers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "On individual returns, yes, unless stricter safeguards are in place, under the same IRS rules that require taxpayer consent."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does a Canadian firm need extra consent to use offshore staff?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Generally no, but clients must be told their information may be processed outside Canada, and Quebec has stricter rules."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who is responsible for the work an offshore bookkeeper does?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your practice is. That is why the offshore staff member works under your supervision and your registered agent or preparer reviews the work."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "do-you-need-a-dedicated-team-for-your-app-or-website",
     "title": "Do You Need a Dedicated Team for Your App or Website?",
     "excerpt": "When a website or app needs a dedicated development team, when a one-off project is enough, and the middle option for growing businesses.",
@@ -394,6 +533,145 @@ export const ARTICLES: Post[] = [
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Usually around 30 days from the first call, including the search, interviews, contract and onboarding."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "virtual-receptionist-for-dental-clinics",
+    "title": "How a Virtual Receptionist Works for a Dental Clinic",
+    "excerpt": "What a virtual receptionist does for an Australian dental clinic: calls, bookings, recalls, hours from the Philippines, and patient data controls.",
+    "tags": [
+      "dental clinics",
+      "virtual receptionist",
+      "Australia"
+    ],
+    "readingMinutes": 4,
+    "author": {
+      "name": "TrivianEdge",
+      "link": "https://www.trivianedge.com/about"
+    },
+    "publishedAt": "2026-12-21T00:00:00.000Z",
+    "updatedAt": "2026-12-21T00:00:00.000Z",
+    "markdown": "A virtual receptionist for a dental clinic is a remote staff member who answers calls when your front desk is busy, books and confirms appointments in your practice software, runs recalls and follows up unbooked treatment plans. They work during your clinic's hours, follow your scripts, and pass anything clinical straight to your dentists. Payments at the counter stay with your front desk.\n\nFor most clinics the aim is not to replace the front desk. It is to stop missed calls and empty chairs on the days the desk is flat out. Here is what a virtual receptionist does, what they never do, and how patient data stays protected.\n\n## What does a dental virtual receptionist do each day?\n\n- **Answers overflow calls:** picks up when the desk is busy or at lunch, and takes messages for clinicians.\n- **Books, moves and confirms appointments** in your practice software.\n- **Runs recalls:** sends check-up and hygiene reminders, usually every six months, calls overdue patients and fills gaps from the cancellation list.\n- **Replies to new patient enquiries** from your website, email, Facebook and Instagram, using answers you approve, and books the first visit.\n- **Follows up treatment plans:** chases unbooked plans or quotes for crowns, implants and aligners, and sends forms and pre-visit instructions.\n- **Handles accounts admin:** outstanding accounts, payment plan reminders, end-of-day reconciliation and supplier invoices.\n\nUrgent calls are handled with your own triage script. Fee questions are answered from your fee list, and health fund rebate questions go to the front desk.\n\n## What does a virtual receptionist not do?\n\n- **Give clinical advice.** They follow the script you give them, and anything clinical goes straight to your clinicians.\n- **Take payments at the counter.** Payments on the day stay with your front desk and terminal.\n- **Copy patient files.** Downloading, printing, saving local copies and USB drives are all blocked.\n- **See clinical notes and images,** unless your clinic chooses to allow it. Most clinics keep them out of view with a setting in their software.\n\n## What hours do they work from the Philippines?\n\nTrivianEdge sources clinic reception staff in the Philippines, so they can cover a normal clinic day without night shifts.\n\n| Your clinic | Clinic day 8 AM to 6 PM | Hours in Manila |\n| --- | --- | --- |\n| Sydney or Melbourne, daylight saving | 8 AM to 6 PM | 5 AM to 3 PM |\n| Sydney or Melbourne, winter | 8 AM to 6 PM | 6 AM to 4 PM |\n| Perth | 8 AM to 6 PM | 8 AM to 6 PM |\n\nManila is two hours behind Brisbane all year. Work that does not need live phones, such as clinic bookkeeping, can also be done from Sri Lanka.\n\n## Which practice software can they use?\n\nTell us what you use, such as Dental4Windows, Exact, Praktika, Core Practice or Cliniko, and we look for people who have worked in it. If no shortlisted candidate knows your software, we tell you before the interviews, and the person learns it during onboarding.\n\n## How is patient information protected?\n\nUnder the Australian Privacy Act, your clinic stays responsible for patient information even when someone overseas handles it. These are the controls TrivianEdge puts in place:\n\n- **A written agreement** on how staff reach your systems and what they can see, signed before anyone starts.\n- **Named logins with two-step sign-in.** No shared logins.\n- **A managed, encrypted laptop** supplied by TrivianEdge that locks itself when left.\n- **USB ports disabled, no printer, and downloads blocked.** Files stay in your clinic's systems.\n- **Same-day access removal** when someone leaves or you ask. You can also switch the account off in your own software at any time.\n- **A police clearance certificate** for the person you choose, shared with you before they start.\n\nThe Australian Privacy Principles also expect your privacy policy to say whether patient information is likely to go overseas, and where practical, to which countries. We give you a short paragraph to adapt. We are not a law firm, so your own adviser or indemnity insurer should look over the arrangement.\n\n## Frequently asked questions\n\n### How much does a virtual receptionist for a dental clinic cost?\n\nAfter a 15-minute call, TrivianEdge sends a written monthly price for the role. It includes salary, payroll, equipment and our fee, with no extra costs on top.\n\n### Can a virtual receptionist give clinical advice?\n\nNo. They follow the script you give them, and anything clinical goes straight to your clinicians.\n\n### Can they take payments?\n\nNot at the counter. Payments on the day stay with your front desk and terminal.\n\n### Do you check the people you place?\n\nYes. Before someone starts, we share their police clearance certificate with you.\n\n### How quickly can a virtual receptionist start?\n\nUsually around 30 days from the first call, including the search, interviews, contract and onboarding. You can start with one person.\n\n## About TrivianEdge\n\nTrivianEdge Inc. is a Canadian company headquartered in Toronto. It supplies trained remote reception and admin staff to Australian dental and skin clinics, and offshore staff and software teams to small and mid-sized businesses. Its founder, Kevin Vaz, has more than 20 years building offshore teams in banking, insurance, healthcare and tech.\n\nSee how it works on our [dental and skin clinic page](https://www.trivianedge.com/dental-skin-clinic-staff-australia), or book a 15-minute call.\n",
+    "language": "en",
+    "keyTakeaways": [],
+    "faq": [],
+    "labels": {
+      "keyTakeaways": "Key takeaways",
+      "faq": "Frequently asked questions"
+    },
+    "seo": {
+      "metaTitle": "How a Virtual Receptionist Works for a Dental Clinic",
+      "metaDescription": "What a virtual receptionist does for an Australian dental clinic: calls, bookings, recalls, hours from the Philippines, and patient data controls.",
+      "canonicalUrl": "https://www.trivianedge.com/blog/virtual-receptionist-for-dental-clinics",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.trivianedge.com/blog/virtual-receptionist-for-dental-clinics#article",
+            "headline": "How a Virtual Receptionist Works for a Dental Clinic",
+            "description": "What a virtual receptionist does for an Australian dental clinic: calls, bookings, recalls, hours from the Philippines, and patient data controls.",
+            "datePublished": "2026-12-21",
+            "dateModified": "2026-12-21",
+            "inLanguage": "en",
+            "wordCount": 905,
+            "keywords": "dental clinics, virtual receptionist, Australia",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://www.trivianedge.com/blog/virtual-receptionist-for-dental-clinics"
+            },
+            "author": {
+              "@type": "Organization",
+              "@id": "https://www.trivianedge.com/#organization",
+              "name": "TrivianEdge",
+              "url": "https://www.trivianedge.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.trivianedge.com/og-image.png"
+              }
+            },
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://www.trivianedge.com/#organization",
+              "name": "TrivianEdge",
+              "url": "https://www.trivianedge.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.trivianedge.com/og-image.png"
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.trivianedge.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://www.trivianedge.com/blog"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "How a Virtual Receptionist Works for a Dental Clinic",
+                "item": "https://www.trivianedge.com/blog/virtual-receptionist-for-dental-clinics"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.trivianedge.com/blog/virtual-receptionist-for-dental-clinics#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How much does a virtual receptionist for a dental clinic cost?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "After a 15-minute call, TrivianEdge sends a written monthly price for the role. It includes salary, payroll, equipment and our fee, with no extra costs on top."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can a virtual receptionist give clinical advice?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. They follow the script you give them, and anything clinical goes straight to your clinicians."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can they take payments?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not at the counter. Payments on the day stay with your front desk and terminal."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you check the people you place?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Before someone starts, we share their police clearance certificate with you."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How quickly can a virtual receptionist start?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Usually around 30 days from the first call, including the search, interviews, contract and onboarding. You can start with one person."
                 }
               }
             ]

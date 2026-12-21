@@ -101,6 +101,8 @@ TrivianEdge was founded in 2025 by Kevin Vaz, who has spent more than 20 years i
   - [How to Choose a Dedicated Development Team](https://www.trivianedge.com/blog/how-to-choose-a-dedicated-development-team): Questions to ask providers before signing.
   - [Starting a Dedicated Offshore Development Team With One Developer](https://www.trivianedge.com/blog/start-a-dedicated-offshore-development-team-with-one-developer): How a small business starts with one offshore developer.
   - [Do You Need a Dedicated Team for Your App or Website?](https://www.trivianedge.com/blog/do-you-need-a-dedicated-team-for-your-app-or-website): When an app or website needs a team versus a one-off project.
+  - [Client Consent for Offshore Bookkeeping: Australia, the US and Canada](https://www.trivianedge.com/blog/client-consent-for-offshore-bookkeeping): What TPB, IRS and Canadian privacy rules expect before client data goes to offshore staff.
+  - [How a Virtual Receptionist Works for a Dental Clinic](https://www.trivianedge.com/blog/virtual-receptionist-for-dental-clinics): Tasks, hours from the Philippines and patient data controls for Australian dental clinics.
   - All blog articles: https://www.trivianedge.com/blog/sitemap.xml
 - [Privacy Policy](https://www.trivianedge.com/privacy)
 - [Terms of Engagement](https://www.trivianedge.com/terms)

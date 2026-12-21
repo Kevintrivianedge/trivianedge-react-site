@@ -185,6 +185,7 @@ const AuAccountingPage: React.FC = () => (
           <p className="mt-5 text-muted leading-relaxed">
             Want to see our other services? <Link to="/services/staff-augmentation" className="text-text underline underline-offset-4 hover:text-cyan-700">Offshore staffing</Link> and{' '}
             <Link to="/services/bpo" className="text-text underline underline-offset-4 hover:text-cyan-700">outsourcing</Link>.
+            {' '}Related reading: <a href="/blog/client-consent-for-offshore-bookkeeping" className="text-text underline underline-offset-4 hover:text-cyan-700">client consent for offshore bookkeeping</a>.
           </p>
         </div>
         <div className="lg:col-span-8">
