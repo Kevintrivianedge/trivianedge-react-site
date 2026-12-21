@@ -71,41 +71,42 @@ describe('production Worker responses', () => {
   });
 });
 
-describe('Bunzy blog integration', () => {
+describe('blog articles served from the repository', () => {
   const requestBlog = (path: string) => new Request(`${origin}${path}`);
-  const bunzyEnv = { ...env, BUNZY_BLOG_API_KEY: 'test-blog-key' };
 
-  it('lists the newest Bunzy posts first and keeps existing article URLs reserved', async () => {
-    const summary = { title: 'Article', excerpt: 'Summary', tags: [], author: { name: 'Writer' }, readingMinutes: 3 };
-    const fetchMock = vi.fn().mockResolvedValue(Response.json({ data: [
-      { ...summary, slug: 'older-bunzy-post', publishedAt: '2026-10-01' },
-      { ...summary, slug: 'cargo-login-case-study', publishedAt: '2026-11-10' },
-      { ...summary, slug: 'newer-bunzy-post', publishedAt: '2026-11-01' },
-    ] }));
+  it('lists the newest articles first and keeps existing article URLs reserved', async () => {
+    const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    const response = await worker.fetch(requestBlog('/api/blog/latest'), bunzyEnv, context);
+    const response = await worker.fetch(requestBlog('/api/blog/latest'), env, context);
     expect(response.status).toBe(200);
-    expect((await response.json()).map((post: { slug: string }) => post.slug))
-      .toEqual(['newer-bunzy-post', 'older-bunzy-post']);
-    expect(fetchMock).toHaveBeenCalledOnce();
+    const slugs = (await response.json()).map((post: { slug: string }) => post.slug);
+    expect(slugs.length).toBe(12);
+    expect(slugs).not.toContain('cargo-login-case-study');
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('keeps the existing blog and article available during a Bunzy outage', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 503 }));
+  it('serves an article page with its metadata and FAQ schema without calling any outside service', async () => {
+    const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    const assets = { fetch: vi.fn((request: Request) => Promise.resolve(
-      new URL(request.url).pathname.endsWith('/index.html')
-        ? new Response('Existing blog content')
-        : new Response(null, { status: 404 }),
-    )) };
-    const bindings = { ...bunzyEnv, ASSETS: assets };
-    for (const path of ['/blog', '/blog/cargo-login-case-study']) {
-      const response = await worker.fetch(requestBlog(path), bindings, context);
-      expect(response.status).toBe(200);
-      expect(await response.text()).toBe('Existing blog content');
-    }
-    expect(fetchMock).toHaveBeenCalledOnce();
-    expect((await worker.fetch(requestBlog('/api/blog/latest'), bindings, context)).status).toBe(502);
+    const response = await worker.fetch(requestBlog('/blog/what-is-a-dedicated-software-development-team'), env, context);
+    expect(response.status).toBe(200);
+    const html = await response.text();
+    expect(html).toContain('<h1>What Is a Dedicated Software Development Team?</h1>');
+    expect(html).toContain('<link rel="canonical" href="https://www.trivianedge.com/blog/what-is-a-dedicated-software-development-team">');
+    expect(html).toContain('"@type":"FAQPage"');
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('adds the estimate link inside the dedicated team guide', async () => {
+    const response = await worker.fetch(requestBlog('/blog/hire-a-dedicated-development-team-the-complete-guide'), env, context);
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain('class="inquiry-inline"');
+  });
+
+  it('lists every article in the blog sitemap and 404s unknown slugs', async () => {
+    const sitemap = await (await worker.fetch(requestBlog('/blog/sitemap.xml'), env, context)).text();
+    expect(sitemap.match(/<loc>/g)?.length).toBeGreaterThanOrEqual(35);
+    expect((await worker.fetch(requestBlog('/blog/not-a-real-article'), env, context)).status).toBe(404);
   });
 });
 

@@ -1,12 +1,12 @@
-import { DEDICATED_TEAM_GUIDE_PATH, escapeText, serveBunzyBlog } from './bunzyBlog';
-import { createBunzyApi, type BunzyEnv } from './bunzyApi';
+import { BLOG_CACHE, DEDICATED_TEAM_GUIDE_PATH, escapeText, serveArticleBlog } from './articleBlog';
+import { createArticleStore } from './articleStore';
 import { BLOG_POSTS } from '../constants/blogPosts';
 
 const existingBlogPaths = new Set(BLOG_POSTS.map(post => `/blog/${encodeURIComponent(post.slug ?? post.id)}`));
 
 import { buildChatInstructions } from './chat-instructions';
 
-export interface Env extends BunzyEnv {
+export interface Env {
   ANTHROPIC_API_KEY: string;
   // TODO: Set RESEND_API_KEY in Cloudflare Workers secrets (wrangler secret put RESEND_API_KEY)
   RESEND_API_KEY?: string;
@@ -1213,8 +1213,8 @@ function addSecurityHeaders(response: Response, pathname: string, statusOverride
   return new Response(response.body, { status: statusOverride ?? response.status, headers });
 }
 
-async function getLatestBunzyPosts(env: Env) {
-  const { data } = await createBunzyApi(env).getPosts(1, 12);
+async function getLatestArticles() {
+  const { data } = await createArticleStore().getPosts(1, 12);
   return data
     .filter(post => post.slug && !existingBlogPaths.has(`/blog/${encodeURIComponent(post.slug)}`))
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
@@ -1224,9 +1224,9 @@ async function getLatestBunzyPosts(env: Env) {
     }));
 }
 
-async function addBunzyDiscovery(response: Response, env: Env) {
+async function addArticleDiscovery(response: Response) {
   try {
-    const posts = await getLatestBunzyPosts(env);
+    const posts = await getLatestArticles();
     if (!posts.length) return response;
     const links = posts.map(post => `<li><a class="underline" href="/blog/${encodeURIComponent(post.slug)}">${escapeText(post.title)}</a></li>`).join('');
     return new HTMLRewriter().on('#bunzy-discovery', {
@@ -1271,23 +1271,22 @@ export default {
     }
 
     if (url.pathname === '/api/blog/latest' && request.method === 'GET') {
-      const headers = { 'Cache-Control': 'no-store' };
-      if (!env.BUNZY_BLOG_API_KEY) return Response.json([], { headers });
+      const headers = { 'Cache-Control': BLOG_CACHE };
 
       try {
-        return Response.json(await getLatestBunzyPosts(env), { headers });
+        return Response.json(await getLatestArticles(), { headers });
       } catch {
         return Response.json([], { headers, status: 502 });
       }
     }
 
-    if (env.BUNZY_BLOG_API_KEY && url.pathname.startsWith('/blog/') && !existingBlogPaths.has(url.pathname)) {
+    if (url.pathname.startsWith('/blog/') && !existingBlogPaths.has(url.pathname)) {
       if (request.method !== 'GET' && request.method !== 'HEAD') {
         return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
       }
-      const page = await serveBunzyBlog(url, env, ALLOWED_ORIGIN);
+      const page = await serveArticleBlog(url, ALLOWED_ORIGIN);
       const response = addSecurityHeaders(page, url.pathname);
-      response.headers.set('Cache-Control', 'no-store');
+      response.headers.set('Cache-Control', page.headers.get('Cache-Control') ?? BLOG_CACHE);
       if (request.method === 'HEAD') {
         await response.body?.cancel();
         return new Response(null, { status: response.status, headers: response.headers });
@@ -1444,8 +1443,8 @@ export default {
           new Request(new URL(snapshotPath, request.url).toString()),
         );
         if (snapshotResponse.status !== 404) {
-          const snapshot = request.method === 'GET' && url.pathname === '/blog' && env.BUNZY_BLOG_API_KEY
-            ? await addBunzyDiscovery(snapshotResponse, env)
+          const snapshot = request.method === 'GET' && url.pathname === '/blog'
+            ? await addArticleDiscovery(snapshotResponse)
             : snapshotResponse;
           return negotiateMarkdown(request, addSecurityHeaders(snapshot, url.pathname));
         }
