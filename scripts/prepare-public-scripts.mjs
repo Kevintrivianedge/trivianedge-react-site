@@ -17,3 +17,17 @@ await Promise.all(scripts.map(async script => {
   });
   await writeFile(file, code);
 }));
+
+// Same for the stylesheet the server-rendered /blog/* pages link to.
+const styles = ['bunzy-blog.css'];
+await Promise.all(styles.map(async style => {
+  const file = join('dist', style);
+  const source = await readFile(file, 'utf8');
+  const { code } = await transformWithEsbuild(source, file, {
+    loader: 'css',
+    minify: true,
+    legalComments: 'inline',
+    sourcemap: false,
+  });
+  await writeFile(file, code.trim());
+}));

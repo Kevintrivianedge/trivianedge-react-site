@@ -1,4 +1,5 @@
 import { COMPANY_SHORT, COMPANY_SOCIALS } from '../constants/company';
+import { HOME_SERVICE_SCHEMAS } from '../constants/home';
 /**
  * TrivianEdge SEO Configuration & Schema.org Utilities
  * Centralises all SEO constants, keyword clusters, and structured-data builders.
@@ -511,58 +512,26 @@ export function articleSchema(params: {
 
 /** Schema.org ItemList service catalogue for rich results */
 export function buildServiceItemListSchema(): object {
-  const services = [
-    {
-      name: 'BPO & Business Process Outsourcing',
-      description: 'Canada-based BPO services: offshore software development, IT outsourcing, talent staffing, and managed remote operations across 6 time zones.',
-      url: `${SEO_CONFIG.siteUrl}/#services`,
-    },
-    {
-      name: 'Offshore Software Development',
-      description: 'Dedicated offshore development teams sourced from elite global talent hubs Philippines, Sri Lanka, Vietnam, Turkey, South Africa, and Costa Rica.',
-      url: `${SEO_CONFIG.siteUrl}/#services`,
-    },
-    {
-      name: 'Bespoke Software Development & IT Outsourcing',
-      description: 'Bespoke software development and managed IT outsourcing for startups and enterprises, built by dedicated offshore engineering teams. Teams live in around 30 days, up to 40% cost savings.',
-      url: `${SEO_CONFIG.siteUrl}/#services`,
-    },
-    {
-      name: 'Aria OS',
-      description: 'The autonomous workforce operating system by TrivianEdge. Hiring, payroll, compliance, and performance run by one AI core. Free for the first 10 employees.',
-      url: `${SEO_CONFIG.siteUrl}/ai-ventures/aria`,
-    },
-    {
-      name: 'Managed IT Services',
-      description: 'Enterprise-grade cloud infrastructure management, cybersecurity-aware operations, and distributed delivery.',
-      url: `${SEO_CONFIG.siteUrl}/#services`,
-    },
-  ];
+  // Summary-style ItemList: one ListItem per real service page, each with its
+  // own URL. Nesting a Service under `item` next to `url`, or repeating the
+  // same URL, is what made this list fail Google's ItemList checks.
+  const seen = new Set<string>();
+  const services = HOME_SERVICE_SCHEMAS.filter(service => {
+    const path = service.path.split('#')[0];
+    if (seen.has(path)) return false;
+    seen.add(path);
+    return true;
+  });
 
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'TrivianEdge BPO & Outsourcing Services',
-    description: 'Complete catalogue of TrivianEdge global BPO, offshore software development, and IT outsourcing services.',
-    url: `${SEO_CONFIG.siteUrl}/#services`,
-    numberOfItems: services.length,
+    name: 'TrivianEdge services',
     itemListElement: services.map((service, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: service.name,
-      description: service.description,
-      url: service.url,
-      item: {
-        '@type': 'Service',
-        name: service.name,
-        description: service.description,
-        provider: {
-          '@type': 'Organization',
-          '@id': `${SEO_CONFIG.siteUrl}/#organization`,
-          name: 'TrivianEdge',
-        },
-        areaServed: 'Worldwide',
-      },
+      url: `${SEO_CONFIG.siteUrl}${service.path}`,
     })),
   };
 }

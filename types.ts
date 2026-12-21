@@ -115,6 +115,7 @@ export interface ComparisonRow {
 }
 
 export interface ComparisonPageData {
+  metaTitle?: string;
   slug: string;
   title: string;
   subtitle: string;

@@ -124,7 +124,7 @@ const RPOPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="RPO Services in Canada & Toronto | Recruitment Process Outsourcing | TrivianEdge"
+        title="RPO Services in Canada | Recruitment Outsourcing | TrivianEdge"
         description="Toronto-based RPO company for Canadian tech and engineering hiring. We embed into your HR team, source globally, and deliver vetted shortlists in around 30 days."
         keywords="RPO services Canada, recruitment process outsourcing Canada, embedded recruitment team, offshore hiring partner, global talent sourcing, RPO company Toronto, full-cycle recruitment outsourcing, TrivianEdge RPO"
         schema={[

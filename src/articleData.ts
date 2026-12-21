@@ -66,7 +66,8 @@ export const ARTICLES: Post[] = [
                 "@type": "ImageObject",
                 "url": "https://www.trivianedge.com/og-image.png"
               }
-            }
+            },
+            "image": "https://www.trivianedge.com/og-image.png"
           },
           {
             "@type": "BreadcrumbList",
@@ -166,7 +167,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Do You Need a Dedicated Team for Your App or Website?",
+      "metaTitle": "Do You Need a Dedicated Team for Your App or Website? | TrivianEdge",
       "metaDescription": "When a website or app needs a dedicated development team, when a one-off project is enough, and the middle option for growing businesses.",
       "canonicalUrl": "https://www.trivianedge.com/blog/do-you-need-a-dedicated-team-for-your-app-or-website",
       "jsonLd": {
@@ -205,7 +206,8 @@ export const ARTICLES: Post[] = [
                 "@type": "ImageObject",
                 "url": "https://www.trivianedge.com/og-image.png"
               }
-            }
+            },
+            "image": "https://www.trivianedge.com/og-image.png"
           },
           {
             "@type": "BreadcrumbList",
@@ -296,7 +298,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "How to Choose a Dedicated Development Team",
+      "metaTitle": "How to Choose a Dedicated Development Team | TrivianEdge",
       "metaDescription": "The questions to ask before you hire a dedicated development team: interviews, pricing, hours, code ownership, and answers that should worry you.",
       "canonicalUrl": "https://www.trivianedge.com/blog/how-to-choose-a-dedicated-development-team",
       "jsonLd": {
@@ -335,7 +337,8 @@ export const ARTICLES: Post[] = [
                 "@type": "ImageObject",
                 "url": "https://www.trivianedge.com/og-image.png"
               }
-            }
+            },
+            "image": "https://www.trivianedge.com/og-image.png"
           },
           {
             "@type": "BreadcrumbList",
@@ -427,7 +430,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Starting a Dedicated Offshore Development Team With One Developer",
+      "metaTitle": "Start an Offshore Development Team With One Developer | TrivianEdge",
       "metaDescription": "How a small business can start a dedicated offshore development team with one developer: first hire, setup, hours, cost and when to grow.",
       "canonicalUrl": "https://www.trivianedge.com/blog/start-a-dedicated-offshore-development-team-with-one-developer",
       "jsonLd": {
@@ -466,7 +469,8 @@ export const ARTICLES: Post[] = [
                 "@type": "ImageObject",
                 "url": "https://www.trivianedge.com/og-image.png"
               }
-            }
+            },
+            "image": "https://www.trivianedge.com/og-image.png"
           },
           {
             "@type": "BreadcrumbList",
@@ -566,7 +570,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "How a Virtual Receptionist Works for a Dental Clinic",
+      "metaTitle": "How a Virtual Receptionist Works for a Dental Clinic | TrivianEdge",
       "metaDescription": "What a virtual receptionist does for an Australian dental clinic: calls, bookings, recalls, hours from the Philippines, and patient data controls.",
       "canonicalUrl": "https://www.trivianedge.com/blog/virtual-receptionist-for-dental-clinics",
       "jsonLd": {
@@ -605,7 +609,8 @@ export const ARTICLES: Post[] = [
                 "@type": "ImageObject",
                 "url": "https://www.trivianedge.com/og-image.png"
               }
-            }
+            },
+            "image": "https://www.trivianedge.com/og-image.png"
           },
           {
             "@type": "BreadcrumbList",
@@ -704,7 +709,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "What Is a Dedicated Software Development Team?",
+      "metaTitle": "What Is a Dedicated Software Development Team? | TrivianEdge",
       "metaDescription": "A dedicated software development team works only on your product. Who does what, what you pay for, and when it fits a small business.",
       "canonicalUrl": "https://www.trivianedge.com/blog/what-is-a-dedicated-software-development-team",
       "jsonLd": {
@@ -743,7 +748,8 @@ export const ARTICLES: Post[] = [
                 "@type": "ImageObject",
                 "url": "https://www.trivianedge.com/og-image.png"
               }
-            }
+            },
+            "image": "https://www.trivianedge.com/og-image.png"
           },
           {
             "@type": "BreadcrumbList",
@@ -843,7 +849,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Cultural Fit in Offshore Development Partnerships",
+      "metaTitle": "Cultural Fit in Offshore Development Partnerships | TrivianEdge",
       "metaDescription": "A practical guide to cultural fit in offshore development: assessing work styles, bridging feedback gaps and building shared team rituals.",
       "canonicalUrl": "https://www.trivianedge.com/blog/cultural-fit-in-offshore-development-partnerships",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/5468b19d-375d-4630-a428-4edbf72d93e2.webp",
@@ -976,7 +982,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "How to Reduce Turnover in Augmented Dev Teams",
+      "metaTitle": "How to Reduce Turnover in Augmented Dev Teams | TrivianEdge",
       "metaDescription": "Learn how to reduce developer turnover in augmented teams with engagement, recognition, culture fit, career growth and partner practices.",
       "canonicalUrl": "https://www.trivianedge.com/blog/how-to-reduce-turnover-in-augmented-dev-teams",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/c390e53b-faf9-4fdf-98c5-889c1babe460.webp",
@@ -1207,7 +1213,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Offshore Bookkeeping for Australian Accounting Practices",
+      "metaTitle": "Offshore Bookkeeping for Australian Accounting Practices | TrivianEdge",
       "metaDescription": "How Australian practices hire offshore bookkeepers: roles to start with, hours, TPB client consent, and who lodges.",
       "canonicalUrl": "https://www.trivianedge.com/blog/offshore-bookkeeping-for-australian-accounting-practices-a-practical-guide",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/3e1c8607-f19f-4447-b08b-be9d16adaf32.webp",
@@ -1304,7 +1310,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Running Agile With Distributed Development Teams",
+      "metaTitle": "Running Agile With Distributed Development Teams | TrivianEdge",
       "metaDescription": "How to run agile distributed teams well: adapting Scrum and Kanban, timezone ceremonies, backlog health, and the pitfalls to avoid.",
       "canonicalUrl": "https://www.trivianedge.com/blog/running-agile-with-distributed-development-teams",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/d236b6bd-00d9-4cdd-9b1f-8a0b12a026f2.webp",
@@ -1437,7 +1443,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "How to Write a Scope of Work for Dev Projects",
+      "metaTitle": "How to Write a Scope of Work for Dev Projects | TrivianEdge",
       "metaDescription": "Learn how to write a scope of work for software projects, with the sections, deliverables, milestones and terms that prevent scope creep.",
       "canonicalUrl": "https://www.trivianedge.com/blog/how-to-write-a-scope-of-work-for-dev-projects",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/1e959c27-ed36-4b9b-9645-71bf9a5c1a18.webp",
@@ -1570,7 +1576,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Legal and Compliance Basics for Offshore Outsourcing",
+      "metaTitle": "Legal and Compliance Basics for Offshore Outsourcing | TrivianEdge",
       "metaDescription": "A plain guide to offshore outsourcing compliance: contracts, data protection, cross-border tax and labor, and liability.",
       "canonicalUrl": "https://www.trivianedge.com/blog/legal-and-compliance-basics-for-offshore-outsourcing",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/855c8ed8-6d7f-419c-9c59-c6496ec9ca4c.webp",
@@ -1704,7 +1710,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Offshore Software Development Trends 2026",
+      "metaTitle": "Offshore Software Development Trends 2026 | TrivianEdge",
       "metaDescription": "The offshore software development trends shaping 2026: AI-assisted delivery, outcome-based contracts, senior talent, and tighter security.",
       "canonicalUrl": "https://www.trivianedge.com/blog/offshore-software-development-trends-2026",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/ca597000-b3a7-45d5-87d0-29e950975697.webp",
@@ -1837,7 +1843,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "How to Measure Offshore Team Productivity",
+      "metaTitle": "How to Measure Offshore Team Productivity | TrivianEdge",
       "metaDescription": "Learn how to measure offshore team productivity with the right metrics: velocity, quality, and cycle time, not misleading vanity numbers.",
       "canonicalUrl": "https://www.trivianedge.com/blog/how-to-measure-offshore-team-productivity",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/60766318-4284-4d34-848d-acd750b49fd4.webp",
@@ -1978,7 +1984,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Why Startups Choose Offshore Software Development",
+      "metaTitle": "Why Startups Choose Offshore Software Development | TrivianEdge",
       "metaDescription": "A plain guide to offshore development for startups: how it stretches runway, unlocks scarce skills, and the fears founders should plan for.",
       "canonicalUrl": "https://www.trivianedge.com/blog/why-startups-choose-offshore-software-development",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/89869529-c328-435a-82eb-f4b5df51fabb.webp",
@@ -2113,7 +2119,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Communication Best Practices for Offshore Teams",
+      "metaTitle": "Communication Best Practices for Offshore Teams | TrivianEdge",
       "metaDescription": "Offshore team communication needs clear channels, response norms, and docs. Here are the practices that keep distributed teams aligned.",
       "canonicalUrl": "https://www.trivianedge.com/blog/communication-best-practices-for-offshore-teams",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/289bc424-a66f-45a8-930c-9b5bb7f49e74.webp",
@@ -2246,7 +2252,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "How to Build an MVP With an Offshore Team",
+      "metaTitle": "How to Build an MVP With an Offshore Team | TrivianEdge",
       "metaDescription": "A practical guide to build an MVP offshore team: scope, structure, sprints, quality trade-offs, and planning for post-MVP scaling.",
       "canonicalUrl": "https://www.trivianedge.com/blog/how-to-build-an-mvp-with-an-offshore-team",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/ced81837-1459-4c6e-b725-80a0fbbb2f0d.webp",
@@ -2379,7 +2385,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Software Outsourcing Engagement Models Explained",
+      "metaTitle": "Software Outsourcing Engagement Models Explained | TrivianEdge",
       "metaDescription": "Compare dedicated team, fixed-price, and T&M software outsourcing engagement models by scope, risk, budget, and project maturity.",
       "canonicalUrl": "https://www.trivianedge.com/blog/software-outsourcing-engagement-models-explained",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/39209644-7b9f-4108-94fa-c9417a2a3fc4.webp",
@@ -2512,7 +2518,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "The Hidden Costs of In-House Engineering Hiring",
+      "metaTitle": "The Hidden Costs of In-House Engineering Hiring | TrivianEdge",
       "metaDescription": "The cost of in-house hiring goes far beyond salary. See the recruiting, benefits, ramp-up and turnover expenses that quietly add up.",
       "canonicalUrl": "https://www.trivianedge.com/blog/the-hidden-costs-of-in-house-engineering-hiring",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/8385ca2c-613e-441f-937f-6a2c9591cf46.webp",
@@ -2645,7 +2651,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "BPO vs KPO: What's the Difference?",
+      "metaTitle": "BPO vs KPO: What's the Difference? | TrivianEdge",
       "metaDescription": "BPO vs KPO compared: how skill level, functions, cost and value differ, and how to pick the right outsourcing model for your business.",
       "canonicalUrl": "https://www.trivianedge.com/blog/bpo-vs-kpo-whats-the-difference",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/ffd1d1a0-81a5-4c8e-b128-2fb36286c12f.webp",
@@ -2780,7 +2786,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "How to Vet Offshore Developers Before You Hire",
+      "metaTitle": "How to Vet Offshore Developers Before You Hire | TrivianEdge",
       "metaDescription": "Learn how to vet offshore developers using skills tests, code reviews, communication checks, references and paid trial periods.",
       "canonicalUrl": "https://www.trivianedge.com/blog/how-to-vet-offshore-developers-before-you-hire",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/c16653ed-53ff-48a3-a8bc-caaf347941f1.webp",
@@ -2913,7 +2919,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Staff Augmentation vs Managed Services Explained",
+      "metaTitle": "Staff Augmentation vs Managed Services Explained | TrivianEdge",
       "metaDescription": "Compare staff augmentation vs managed services on control, ownership, cost, and scalability so you can pick the right engagement model.",
       "canonicalUrl": "https://www.trivianedge.com/blog/staff-augmentation-vs-managed-services-explained",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/1bf96ff3-7c4e-4fd5-b11c-0e25690174f4.webp",
@@ -3046,7 +3052,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "How to Protect Your IP When Outsourcing Software",
+      "metaTitle": "How to Protect Your IP When Outsourcing Software | TrivianEdge",
       "metaDescription": "Learn how to protect IP when outsourcing software with the right contract clauses, technical safeguards, and jurisdiction checks.",
       "canonicalUrl": "https://www.trivianedge.com/blog/how-to-protect-your-ip-when-outsourcing-software",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/21ad5f7a-5b85-43a3-baa6-e3ee60332271.webp",
@@ -3187,7 +3193,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Nearshore vs Offshore vs Onshore Development",
+      "metaTitle": "Nearshore vs Offshore vs Onshore Development | TrivianEdge",
       "metaDescription": "Compare nearshore vs offshore development on cost, time zones, communication and talent, with a framework to pick the right mix.",
       "canonicalUrl": "https://www.trivianedge.com/blog/nearshore-vs-offshore-vs-onshore-development",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/500222b5-0c69-46e2-9604-f1ea91317471.webp",
@@ -3320,7 +3326,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Onboarding Offshore Developers: A Practical Checklist",
+      "metaTitle": "Onboarding Offshore Developers: A Practical Checklist | TrivianEdge",
       "metaDescription": "A practical checklist to onboard offshore developers: pre-boarding access, first-week goals, mentorship, and 30/60/90 metrics.",
       "canonicalUrl": "https://www.trivianedge.com/blog/onboarding-offshore-developers-a-practical-checklist",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/f18d1372-e21e-4e1c-9dc5-a7464d258ff5.webp",
@@ -3453,7 +3459,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Time Zone Management for Distributed Dev Teams",
+      "metaTitle": "Time Zone Management for Distributed Dev Teams | TrivianEdge",
       "metaDescription": "Time zone management for distributed teams: overlap windows, async handoffs, smart standups, and tools that keep engineers productive.",
       "canonicalUrl": "https://www.trivianedge.com/blog/time-zone-management-for-distributed-dev-teams",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/56b2a3d0-d1ef-4390-bcc8-42ed310b6037.webp",
@@ -3586,7 +3592,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "7 Signs Your Company Needs Staff Augmentation",
+      "metaTitle": "7 Signs Your Company Needs Staff Augmentation | TrivianEdge",
       "metaDescription": "Learn when to use staff augmentation with 7 clear signs, from missed deadlines to niche skill gaps, plus how it fixes each hiring problem.",
       "canonicalUrl": "https://www.trivianedge.com/blog/7-signs-your-company-needs-staff-augmentation",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/24dda9f6-7eee-4c99-9315-d22fb527b8af.webp",
@@ -3719,7 +3725,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "How to Manage a Remote Offshore Development Team",
+      "metaTitle": "How to Manage a Remote Offshore Development Team | TrivianEdge",
       "metaDescription": "Learn to manage an offshore development team with clear cadence, the right tools, trust, and metrics that keep morale high.",
       "canonicalUrl": "https://www.trivianedge.com/blog/how-to-manage-a-remote-offshore-development-team",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/b38f9a14-56b3-4159-b208-f4e8d5f17b3e.webp",
@@ -3852,7 +3858,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Offshore Software Development Rates in 2026",
+      "metaTitle": "Offshore Software Development Rates in 2026 | TrivianEdge",
       "metaDescription": "Offshore software development rates vary widely by region and seniority. Here is how pricing works and what you actually pay in 2026.",
       "canonicalUrl": "https://www.trivianedge.com/blog/offshore-software-development-rates-in-2026",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/aab5fd60-8f56-49bd-8a39-07015ea08f18.webp",
@@ -3994,7 +4000,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Dedicated Team vs Fixed-Price Model: Pros and Cons",
+      "metaTitle": "Dedicated Team vs Fixed-Price Model: Pros and Cons | TrivianEdge",
       "metaDescription": "Compare the dedicated team vs fixed price model on cost, risk, scope and quality to pick the right engagement model for your product stage.",
       "canonicalUrl": "https://www.trivianedge.com/blog/dedicated-team-vs-fixed-price-model-pros-and-cons",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/738a31b5-f74b-4e44-94d3-96d2bda7e918.webp",
@@ -4128,7 +4134,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "What Is Business Process Outsourcing? A Clear Guide",
+      "metaTitle": "What Is Business Process Outsourcing? A Clear Guide | TrivianEdge",
       "metaDescription": "What is business process outsourcing? A clear guide to how BPO works, front vs back office, functions to outsource, and the real costs.",
       "canonicalUrl": "https://www.trivianedge.com/blog/what-is-business-process-outsourcing-a-clear-guide",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/c3ed1493-1af6-494f-a768-c8c204e5ebc0.webp",
@@ -4269,7 +4275,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Best Countries for Offshore Software Development",
+      "metaTitle": "Best Countries for Offshore Software Development | TrivianEdge",
       "metaDescription": "Compare the best countries for offshore software development by talent, cost, time zone, English and IP protection to find your fit.",
       "canonicalUrl": "https://www.trivianedge.com/blog/best-countries-for-offshore-software-development-2026",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/44dc2733-7370-414d-b3a0-b9baf098410c.webp",
@@ -4402,7 +4408,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "How to Scale Your Engineering Team Fast Without Chaos",
+      "metaTitle": "How to Scale Your Engineering Team Fast Without Chaos | TrivianEdge",
       "metaDescription": "Scale your engineering team fast without losing code quality or culture. A practical framework for skill gaps, augmentation, and metrics.",
       "canonicalUrl": "https://www.trivianedge.com/blog/how-to-scale-your-engineering-team-fast-without-chaos",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/760cd720-92e8-4b38-b4c1-d3f073194bea.webp",
@@ -4535,7 +4541,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "IT Staff Augmentation vs Outsourcing: Which Fits You?",
+      "metaTitle": "IT Staff Augmentation vs Outsourcing: Which Fits You? | TrivianEdge",
       "metaDescription": "IT staff augmentation vs outsourcing: compare control, cost, and accountability to pick the right model for your team.",
       "canonicalUrl": "https://www.trivianedge.com/blog/it-staff-augmentation-vs-outsourcing-which-fits-you",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/e09f7c82-c530-4dc3-996e-00960dd1950c.webp",
@@ -4669,7 +4675,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "How to Choose an Offshore Software Development Company",
+      "metaTitle": "How to Choose an Offshore Software Development Company | TrivianEdge",
       "metaDescription": "Evaluate an offshore software development company on technical skill, communication, security, and retention before committing.",
       "canonicalUrl": "https://www.trivianedge.com/blog/how-to-choose-an-offshore-software-development-company",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/cb9cfcb1-047f-4435-957e-5983d6d508ed.webp",
@@ -4802,7 +4808,7 @@ export const ARTICLES: Post[] = [
       "faq": "Frequently asked questions"
     },
     "seo": {
-      "metaTitle": "Hire a Dedicated Development Team: The Complete Guide",
+      "metaTitle": "Hire a Dedicated Development Team: The Complete Guide | TrivianEdge",
       "metaDescription": "How to hire a dedicated development team: define roles, compare providers, interview developers, agree monthly pricing and avoid the red flags.",
       "canonicalUrl": "https://www.trivianedge.com/blog/hire-a-dedicated-development-team-the-complete-guide",
       "ogImage": "https://cdn.bunzy.io/media/thumbnails/6b01846c55b724cb72e20f02/6b8083ca-3100-460f-a0f0-e24f2a1ad69b.webp",

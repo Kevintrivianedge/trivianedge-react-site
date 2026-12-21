@@ -70,6 +70,7 @@ export const COMPARISONS: ComparisonPageData[] = [
   {
     slug: 'eor-vs-foreign-entity',
     title: 'Employer-of-Record Partners vs. Setting Up a Foreign Entity',
+    metaTitle: 'EOR vs Setting Up a Foreign Entity | TrivianEdge',
     subtitle: 'Both let you legally employ people in another country. They differ enormously in setup time, cost, and how much ongoing legal overhead you carry.',
     optionA: {
       name: 'EOR / payroll partner model',

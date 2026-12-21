@@ -12,7 +12,7 @@
 
 export const CLINIC_PATH = '/dental-skin-clinic-staff-australia';
 
-export const CLINIC_TITLE = 'Reception and Admin Staff for Australian Dental and Skin Clinics | TrivianEdge';
+export const CLINIC_TITLE = 'Dental and Skin Clinic Admin Staff in Australia | TrivianEdge';
 
 export const CLINIC_DESCRIPTION =
   'Offshore reception and admin staff for Australian dental and skin clinics: calls, bookings, recalls and accounts, during your clinic hours. Start with one person.';

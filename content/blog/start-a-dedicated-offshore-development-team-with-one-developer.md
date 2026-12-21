@@ -4,7 +4,7 @@
   "title": "Starting a Dedicated Offshore Development Team With One Developer",
   "published": "2026-12-21",
   "updated": "2026-12-21",
-  "metaTitle": "Starting a Dedicated Offshore Development Team With One Developer",
+  "metaTitle": "Start an Offshore Development Team With One Developer",
   "metaDescription": "How a small business can start a dedicated offshore development team with one developer: first hire, setup, hours, cost and when to grow.",
   "tags": ["dedicated development team", "offshore development", "small business"],
   "cover": ""

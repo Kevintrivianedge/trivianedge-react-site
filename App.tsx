@@ -182,11 +182,6 @@ function getSEOProps(pathname: string) {
       description: HOME_DESCRIPTION,
       keywords: `${ALL_KEYWORDS}, ${trendKeywords}`,
       canonical: baseUrl,
-      hreflangs: {
-        'en': baseUrl,
-        'en-CA': baseUrl,
-        'x-default': baseUrl,
-      },
       structuredData: [
         buildOrganizationSchema(),
         buildLocalBusinessSchema(),

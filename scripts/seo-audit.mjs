@@ -119,6 +119,7 @@ const pages = [];
 const assets = new Map();
 const redirects = [];
 const incoming = new Map();
+const externalAssets = new Set();
 const external = new Map();
 const broken = [];
 
@@ -162,6 +163,7 @@ while (queue.length && pages.length < maxPages) {
   for (const m of html.matchAll(/<(?:script[^>]+src|link[^>]+rel="(?:stylesheet|preload|modulepreload)"[^>]+href|link[^>]+href)="([^"]+\.(?:css|m?js))(?:\?[^"]*)?"/gi)) {
     const a = localUrl(m[1], url);
     if (a && !assets.has(a.pathname)) assets.set(a.pathname, a);
+    if (!a && /^https?:/.test(m[1])) externalAssets.add(m[1]);
   }
   for (const m of html.matchAll(/<a\b[^>]*href="([^"]+)"/gi)) {
     const raw = decode(m[1]);
@@ -175,13 +177,31 @@ while (queue.length && pages.length < maxPages) {
     ratio: Buffer.byteLength(text) / Math.max(1, Buffer.byteLength(html)),
     noindex: /noindex/i.test(robots), canonical, hreflangs, hreflangProblems, schemaTypes, schemaProblems,
     inlineStyleBytes: [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].reduce((n, m) => n + m[1].length, 0),
+    svgBytes: [...html.matchAll(/<svg\b[\s\S]*?<\/svg>/gi)].reduce((n, m) => n + m[0].length, 0),
+    headBytes: (html.match(/<head\b[\s\S]*?<\/head>/i)?.[0] ?? '').length,
+    classBytes: [...html.matchAll(/\sclass(?:Name)?="[^"]*"/g)].reduce((n, m) => n + m[0].length, 0),
     inlineScriptBytes: [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].reduce((n, m) => n + m[1].length, 0),
   });
 }
 
+let esbuild = null;
+try { esbuild = await import('esbuild'); } catch { /* not installed: heuristic only */ }
 const assetResults = [];
 for (const a of assets.values()) {
-  try { const r = await get(a); if (r.status === 200) assetResults.push(minifyCheck(a.pathname, r.body)); } catch { /* skip */ }
+  try {
+    const r = await get(a);
+    if (r.status !== 200) continue;
+    const result = minifyCheck(a.pathname, r.body);
+    if (esbuild) {
+      try {
+        const loader = a.pathname.endsWith('.css') ? 'css' : 'js';
+        const { code } = await esbuild.transform(r.body, { loader, minify: true, legalComments: 'none', format: loader === 'js' && /\b(import|export)\b/.test(r.body) ? 'esm' : undefined });
+        result.saving = 1 - code.length / r.body.length;
+        result.unminified = result.saving > 0.1;
+      } catch (e) { result.saving = `esbuild: ${e.message.split('\n')[0]}`; }
+    }
+    assetResults.push(result);
+  } catch { /* skip */ }
 }
 
 const externalResults = [];
@@ -201,7 +221,7 @@ const indexable = pages.filter(p => !p.noindex);
 const sameTitleH1 = indexable.filter(p => p.h1s.some(h => h.toLowerCase() === p.title.toLowerCase()));
 const nearTitleH1 = indexable.filter(p => !sameTitleH1.includes(p) && p.h1s.some(h => h.toLowerCase() === p.title.replace(/\s*[|·–-]\s*TrivianEdge.*$/i, '').toLowerCase()));
 const checks = {
-  'Low text-HTML ratio (<=10%)': indexable.filter(p => p.ratio <= LIMITS.textRatio).map(p => `${p.path} ${(p.ratio * 100).toFixed(1)}% (${p.bytes}B, style ${p.inlineStyleBytes}B, script ${p.inlineScriptBytes}B)`),
+  'Low text-HTML ratio (<=10%)': indexable.filter(p => p.ratio <= LIMITS.textRatio).map(p => `${p.path} ${(p.ratio * 100).toFixed(1)}% (${p.bytes}B, head ${p.headBytes}B, style ${p.inlineStyleBytes}B, script ${p.inlineScriptBytes}B, svg ${p.svgBytes}B, class ${p.classBytes}B)`),
   'Low word count (<200)': indexable.filter(p => p.words < LIMITS.minWords).map(p => `${p.path} ${p.words} words`),
   'Title over 70 chars': indexable.filter(p => p.titleLen > LIMITS.maxTitle).map(p => `${p.path} ${p.titleLen}: ${p.title}`),
   'Title equals H1': sameTitleH1.map(p => `${p.path}: ${p.title}`),
@@ -230,7 +250,9 @@ for (const [name, list] of Object.entries(checks)) {
 console.log(`\n## Redirects seen: ${redirects.length}`);
 for (const r of redirects.slice(0, 40)) console.log(`  - ${r}`);
 console.log('\n## All CSS/JS files');
-for (const a of assetResults) console.log(`  - ${a.url} ${a.bytes}B lines=${a.lines} ws=${a.ws} indented=${a.indented} comments=${a.comments}${a.unminified ? ' UNMINIFIED' : ''}`);
+for (const a of assetResults) console.log(`  - ${a.url} ${a.bytes}B lines=${a.lines} ws=${a.ws} indented=${a.indented} comments=${a.comments} saving=${typeof a.saving === 'number' ? (a.saving * 100).toFixed(1) + '%' : a.saving}${a.unminified ? ' UNMINIFIED' : ''}`);
+console.log(`\n## External CSS/JS referenced: ${externalAssets.size}`);
+for (const a of externalAssets) console.log(`  - ${a}`);
 console.log('\n## Pages');
 for (const p of pages) console.log(`  - ${p.path} | ${(p.ratio * 100).toFixed(1)}% | ${p.words}w | t${p.titleLen} | ${p.noindex ? 'NOINDEX | ' : ''}${p.title} || H1: ${p.h1s.join(' / ')} || ld: ${p.schemaTypes.join(',')}`);
 console.log('===== END SEO AUDIT =====\n');

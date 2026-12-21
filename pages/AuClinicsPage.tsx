@@ -130,7 +130,6 @@ const AuClinicsPage: React.FC = () => (
       title={CLINIC_TITLE}
       description={CLINIC_DESCRIPTION}
       canonical={PAGE_URL}
-      hreflangs={{ en: PAGE_URL, 'en-AU': PAGE_URL, 'x-default': PAGE_URL }}
       schema={[
         buildServiceSchema({
           name: 'Reception and admin staff for Australian dental and skin clinics',

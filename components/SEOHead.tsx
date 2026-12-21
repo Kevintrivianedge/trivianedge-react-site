@@ -48,13 +48,10 @@ const SEOHead: React.FC<SEOHeadProps> = ({
       : `${title} | ${SEO_CONFIG.siteName}`;
   const canonicalUrl =
     canonical ?? `${SEO_CONFIG.siteUrl}${location.pathname}`;
-  // Site is single-language (en-CA); self-reference so every page carries a
-  // consistent hreflang signal instead of only the homepage having one.
-  const resolvedHreflangs = hreflangs ?? {
-    en: canonicalUrl,
-    'en-CA': canonicalUrl,
-    'x-default': canonicalUrl,
-  };
+  // The site has one English version of each page, so no hreflang by default:
+  // listing the same URL under en, en-CA and x-default is what audit tools
+  // report as conflicting hreflang. Only pass hreflangs for real translations.
+  const resolvedHreflangs = hreflangs ?? {};
   const robotsContent = noIndex
     ? 'noindex, nofollow'
     : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
@@ -108,7 +105,7 @@ const SEOHead: React.FC<SEOHeadProps> = ({
       {/* JSON-LD Structured Data */}
       {schemaScripts.map((item, i) => (
         <script key={i} type="application/ld+json">
-          {JSON.stringify(item, null, 2)}
+          {JSON.stringify(item)}
         </script>
       ))}
     </Helmet>
