@@ -365,6 +365,7 @@ const AuClinicsPage: React.FC = () => (
           <p className="mt-5 text-muted leading-relaxed">
             Want to see our other services? <Link to="/services/staff-augmentation" className="text-text underline underline-offset-4 hover:text-cyan-700">Offshore staffing</Link> and{' '}
             <Link to="/services/bpo" className="text-text underline underline-offset-4 hover:text-cyan-700">outsourcing</Link>.
+            {' '}Related reading: <a href="/blog/virtual-receptionist-for-dental-clinics" className="text-text underline underline-offset-4 hover:text-cyan-700">how a virtual receptionist works for a dental clinic</a>.
           </p>
         </div>
         <div className="lg:col-span-8">
