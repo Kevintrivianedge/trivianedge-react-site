@@ -37,7 +37,7 @@ const BlogView: React.FC = () => {
         imageGradient: 'from-cyan-500/45 to-cyan-700/25',
         href: `/blog/${encodeURIComponent(post.slug)}`,
       })),
-      ...BLOG_POSTS.map(post => ({ ...post, href: undefined })),
+      ...BLOG_POSTS.map(post => ({ ...post, href: `/blog/${encodeURIComponent(post.slug ?? post.id)}` })),
     ];
     const q = searchQuery.toLowerCase().trim();
     if (!q) return posts;

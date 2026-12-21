@@ -5,6 +5,7 @@ import SEOHead from '../components/SEOHead';
 import Accordion from '../components/Accordion';
 import RelatedLinks from '../components/RelatedLinks';
 import { TALENT_HUBS } from '../constants';
+import { SERVICE_COUNTRY_COMBOS } from '../constants/serviceCountryCombos';
 import { CASE_STUDIES } from '../constants/proof';
 import { breadcrumbSchema, faqSchema, SEO_CONFIG } from '../utils/seo';
 import { slugifyCountry, inCountry } from '../utils/talent';
@@ -205,8 +206,13 @@ const TalentHubPage: React.FC = () => {
           </div>
 
           <RelatedLinks
-            title="Other talent hubs"
+            title="Services and other talent hubs"
             links={[
+              ...SERVICE_COUNTRY_COMBOS.filter(c => c.hubId === hub.id).map(c => ({
+                label: `${c.serviceName} in ${hub.country}`,
+                desc: c.typicalRoles.slice(0, 3).join(', '),
+                to: `/services/${c.service}/${c.countrySlug}`,
+              })),
               ...otherHubs.map(h => ({ label: h.country, desc: h.specialty, to: `/talent/${slugifyCountry(h.country)}` })),
               { label: 'BPO services', desc: 'Turn this talent into a fully managed offshore team.', to: '/services/bpo' },
             ]}

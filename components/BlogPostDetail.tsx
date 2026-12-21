@@ -141,6 +141,22 @@ const BlogPostDetail: React.FC = () => {
             </section>
           ) : null}
 
+          <nav aria-labelledby="post-more" className="mt-20 border-t border-border pt-12">
+            <h2 id="post-more" className="text-2xl md:text-3xl font-bold text-text mb-6">More articles</h2>
+            <ul className="space-y-3 text-lg">
+              {[1, 2, 3, 4]
+                // The next four posts in the list, wrapping around, so every
+                // post is linked from four others.
+                .map(step => BLOG_POSTS[(BLOG_POSTS.indexOf(post) + step) % BLOG_POSTS.length])
+                .filter(other => other.id !== post.id)
+                .map(other => (
+                  <li key={other.id}>
+                    <Link to={`/blog/${other.slug ?? other.id}`} className="text-cyan-600 hover:underline">{other.title}</Link>
+                  </li>
+                ))}
+            </ul>
+          </nav>
+
           <div className="mt-24 p-12 glass border-border rounded-[3rem] text-center">
             <h3 className="text-2xl font-bold mb-6 text-text">Want the same kind of operating clarity?</h3>
             <p className="text-muted mb-10 max-w-md mx-auto">Tell us what you are trying to build and we will show you the simplest path to get there.</p>

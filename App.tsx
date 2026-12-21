@@ -383,6 +383,7 @@ export default function App() {
                   <li><Link to="/trust" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Trust</Link></li>
                   <li><Link to="/venture-studio" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Venture Studio</Link></li>
                   <li><Link to="/blog" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Blog</Link></li>
+                  <li><Link to="/industries" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Industries</Link></li>
                 </ul>
               </div>
               <div>

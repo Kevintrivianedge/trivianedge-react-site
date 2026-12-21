@@ -69,13 +69,10 @@ const SEOHead: React.FC<SEOHeadProps> = ({
     <Helmet>
       <title>{pageTitle}</title>
       <meta name="description" content={description} />
-      <meta name="keywords" content={keywords} />
       <link rel="canonical" href={canonicalUrl} />
 
       {/* Robots directives */}
       <meta name="robots" content={robotsContent} />
-      <meta name="googlebot" content="index, follow" />
-      <meta name="bingbot" content="index, follow" />
 
       {/* Open Graph */}
       <meta property="og:title" content={pageTitle} />

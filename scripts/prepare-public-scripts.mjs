@@ -12,6 +12,7 @@ await Promise.all(scripts.map(async script => {
     loader: 'js',
     minifyWhitespace: true,
     minifySyntax: true,
+    minifyIdentifiers: true,
     legalComments: 'inline',
     sourcemap: false,
   });

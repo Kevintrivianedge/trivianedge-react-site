@@ -1213,8 +1213,8 @@ function addSecurityHeaders(response: Response, pathname: string, statusOverride
   return new Response(response.body, { status: statusOverride ?? response.status, headers });
 }
 
-async function getLatestArticles() {
-  const { data } = await createArticleStore().getPosts(1, 12);
+async function getLatestArticles(limit = 12) {
+  const { data } = await createArticleStore().getPosts(1, limit);
   return data
     .filter(post => post.slug && !existingBlogPaths.has(`/blog/${encodeURIComponent(post.slug)}`))
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
@@ -1226,12 +1226,17 @@ async function getLatestArticles() {
 
 async function addArticleDiscovery(response: Response) {
   try {
-    const posts = await getLatestArticles();
+    // Every article, so crawlers that don't run JavaScript (and only see the
+    // first page of cards) still reach each one from /blog.
+    const posts = [
+      ...(await getLatestArticles(1000)),
+      ...BLOG_POSTS.map(post => ({ slug: post.slug ?? post.id, title: post.title })),
+    ];
     if (!posts.length) return response;
     const links = posts.map(post => `<li><a class="underline" href="/blog/${encodeURIComponent(post.slug)}">${escapeText(post.title)}</a></li>`).join('');
     return new HTMLRewriter().on('#bunzy-discovery', {
       element(element) {
-        element.setInnerContent(`<h2 class="text-xl font-semibold">Latest articles</h2><ul>${links}</ul>`, { html: true });
+        element.setInnerContent(`<h2 class="text-xl font-semibold">All articles</h2><ul>${links}</ul>`, { html: true });
       },
     }).transform(response);
   } catch {

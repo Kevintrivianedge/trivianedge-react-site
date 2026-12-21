@@ -14,6 +14,12 @@ export default defineConfig({
     },
   },
   plugins: [react()],
+  // Collect license comments once at the end of each chunk instead of
+  // repeating one per module (lucide-react adds one per icon), which left the
+  // icon chunk ~40% comments and flagged as unminified by audit tools.
+  esbuild: {
+    legalComments: 'eof',
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),

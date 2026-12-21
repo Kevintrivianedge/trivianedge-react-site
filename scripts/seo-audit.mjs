@@ -136,6 +136,8 @@ while (queue.length && pages.length < maxPages) {
   const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => clean(m[1]));
   const text = visibleText(html);
   const words = text ? text.split(/\s+/).length : 0;
+  const mainText = visibleText(html.replace(/<(header|nav|footer)\b[\s\S]*?<\/\1>/gi, ' '));
+  const mainWords = mainText ? mainText.split(/\s+/).length : 0;
   const robots = attr(html.match(/<meta[^>]+name="robots"[^>]*>/i)?.[0] ?? '', 'content') ?? '';
   const canonical = attr(html.match(/<link[^>]+rel="canonical"[^>]*>/i)?.[0] ?? '', 'href');
   const hreflangs = [...html.matchAll(/<link[^>]+hreflang[^>]*>/gi)].map(m => [attr(m[0], 'hreflang'), attr(m[0], 'href')]);
@@ -173,7 +175,7 @@ while (queue.length && pages.length < maxPages) {
     if (link && !/\.(png|jpe?g|webp|svg|pdf|xml|txt|json|md|ico)$/i.test(link.pathname) && !link.pathname.startsWith('/api/')) enqueue(link);
   }
   pages.push({
-    path, bytes: Buffer.byteLength(html), title, titleLen: title.length, h1s, words,
+    path, bytes: Buffer.byteLength(html), title, titleLen: title.length, h1s, words, mainWords,
     ratio: Buffer.byteLength(text) / Math.max(1, Buffer.byteLength(html)),
     noindex: /noindex/i.test(robots), canonical, hreflangs, hreflangProblems, schemaTypes, schemaProblems,
     inlineStyleBytes: [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].reduce((n, m) => n + m[1].length, 0),
@@ -223,6 +225,7 @@ const nearTitleH1 = indexable.filter(p => !sameTitleH1.includes(p) && p.h1s.some
 const checks = {
   'Low text-HTML ratio (<=10%)': indexable.filter(p => p.ratio <= LIMITS.textRatio).map(p => `${p.path} ${(p.ratio * 100).toFixed(1)}% (${p.bytes}B, head ${p.headBytes}B, style ${p.inlineStyleBytes}B, script ${p.inlineScriptBytes}B, svg ${p.svgBytes}B, class ${p.classBytes}B)`),
   'Low word count (<200)': indexable.filter(p => p.words < LIMITS.minWords).map(p => `${p.path} ${p.words} words`),
+  'Low word count without header/nav/footer (<200, info)': indexable.filter(p => p.mainWords < LIMITS.minWords).map(p => `${p.path} ${p.mainWords} words (${p.words} with header/footer)`),
   'Title over 70 chars': indexable.filter(p => p.titleLen > LIMITS.maxTitle).map(p => `${p.path} ${p.titleLen}: ${p.title}`),
   'Title equals H1': sameTitleH1.map(p => `${p.path}: ${p.title}`),
   'Title equals H1 once brand removed': nearTitleH1.map(p => `${p.path}: ${p.title}`),
