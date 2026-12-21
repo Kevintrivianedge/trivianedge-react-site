@@ -231,6 +231,21 @@ const ServicesPage: React.FC = () => {
         ))}
 
         <RelatedLinks
+          title="Specialist recruitment and AI services"
+          links={[
+            { label: 'Full-cycle RPO', desc: 'A complete hiring function embedded in your team: sourcing, screening, interviews and onboarding.', to: '/services/rpo/full-cycle-rpo' },
+            { label: 'Project-based RPO', desc: 'Time-boxed hiring sprints for a launch, funding round or seasonal peak.', to: '/services/rpo/project-based-rpo' },
+            { label: 'AI-powered recruitment', desc: 'AI-driven sourcing and screening with human recruiters making the decisions.', to: '/services/rpo/ai-powered-recruitment' },
+            { label: 'Generative AI', desc: 'RAG systems, AI copilots and content generation tools.', to: '/services/ai-development/generative-ai' },
+            { label: 'LLM integration', desc: 'LLMs integrated and fine-tuned into your product.', to: '/services/ai-development/llm-integration' },
+            { label: 'AI chatbots', desc: 'Support, sales and internal assistants grounded in your own data.', to: '/services/ai-development/ai-chatbot-development' },
+            { label: 'AI automation', desc: 'Document intelligence, agentic workflows and system integrations.', to: '/services/ai-development/ai-automation' },
+            { label: 'Machine learning', desc: 'Predictive models, forecasting and recommendation engines.', to: '/services/ai-development/machine-learning' },
+            { label: 'MLOps', desc: 'Deployment, drift monitoring and cost control for production models.', to: '/services/ai-development/mlops' },
+          ]}
+        />
+
+        <RelatedLinks
           title="Compare your options"
           links={COMPARISONS.map(c => ({ label: c.title, desc: c.subtitle, to: `/compare/${c.slug}` }))}
         />

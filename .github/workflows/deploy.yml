@@ -60,6 +60,7 @@ jobs:
           npx wrangler dev --port 8787 --ip 127.0.0.1 > /tmp/wrangler.log 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://127.0.0.1:8787/ && break; sleep 2; done
           node scripts/seo-audit.mjs http://127.0.0.1:8787 --max=200 || { tail -50 /tmp/wrangler.log; exit 1; }
+          node scripts/hydration-check.mjs http://127.0.0.1:8787
 
       - name: Check current main before deploying
         id: release
