@@ -53,7 +53,7 @@ const SEOHead: React.FC<SEOHeadProps> = ({
   // report as conflicting hreflang. Only pass hreflangs for real translations.
   const resolvedHreflangs = hreflangs ?? {};
   const robotsContent = noIndex
-    ? 'noindex, nofollow'
+    ? 'noindex, follow'
     : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
   // Merge legacy structuredData and new schema into one list

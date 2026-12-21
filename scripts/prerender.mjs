@@ -29,16 +29,35 @@ const ssrEntry = join(rootDir, 'dist-ssr', 'entry-server.js');
 // Prerendered so src/worker.ts has a dedicated 404 snapshot (NotFoundPage sets
 // noIndex) to serve for unmatched paths instead of the homepage's.
 const NOT_FOUND_ROUTE = '/__404-snapshot';
+// Real pages kept out of sitemap.xml because they are noindex.
+const UNLISTED_ROUTES = ['/privacy', '/cookie-policy'];
 
 // No inlined critical CSS. Inlining ~30 KB of CSS into every page made the
 // HTML mostly code (audit tools flag a text-to-HTML ratio under 10%), and the
 // shared stylesheet is cached after the first page anyway, so pages link the
 // main stylesheet directly (kept render-blocking by scripts/defer-css.mjs).
 
+// lucide-react writes the same seven attributes on every icon. Where an icon
+// uses exactly the defaults, drop them and add the lucide-d class, whose rule
+// in src/tailwind.css restores them. Hydration keeps server attributes, and
+// icons rendered later in the browser still get the full attributes.
+const LUCIDE_DEFAULTS = [
+  ' xmlns="http://www.w3.org/2000/svg"', ' fill="none"', ' stroke="currentColor"',
+  ' stroke-width="2"', ' stroke-linecap="round"', ' stroke-linejoin="round"',
+];
+function slimIcons(html) {
+  return html.replace(/<svg\b[^>]*\bclass="lucide\b[^"]*"[^>]*>/g, tag => {
+    if (!LUCIDE_DEFAULTS.every(attr => tag.includes(attr))) return tag;
+    let slim = tag;
+    for (const attr of LUCIDE_DEFAULTS) slim = slim.replace(attr, '');
+    return slim.replace('class="lucide', 'class="lucide-d lucide');
+  });
+}
+
 function getRoutePaths() {
   const sitemap = readFileSync(join(rootDir, 'public/sitemap.xml'), 'utf-8');
   const matches = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)];
-  return [...new Set(matches.map(([, url]) => new URL(url).pathname)), NOT_FOUND_ROUTE];
+  return [...new Set(matches.map(([, url]) => new URL(url).pathname)), ...UNLISTED_ROUTES, NOT_FOUND_ROUTE];
 }
 
 /**
@@ -87,7 +106,7 @@ async function main() {
     try {
       const { html, helmet } = await render(routePath);
       if (html.length < 2000) throw new Error(`suspiciously short output (${html.length} chars)`);
-      const page = applyHead(template, helmet).replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+      const page = applyHead(template, helmet).replace('<div id="root"></div>', `<div id="root">${slimIcons(html)}</div>`);
       outputs.push([routePath, page]);
     } catch (err) {
       failures.push(`${routePath}: ${err.message}`);

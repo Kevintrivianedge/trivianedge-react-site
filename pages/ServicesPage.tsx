@@ -8,7 +8,8 @@ import ServiceVideo from '../components/ServiceVideo';
 import RelatedLinks from '../components/RelatedLinks';
 import PremiumCloudShowcase from '../components/PremiumCloudShowcase';
 import { MICROSOFT_PARTNER } from '../constants/microsoftPartner';
-import { breadcrumbSchema } from '../utils/seo';
+import { breadcrumbSchema, faqSchema } from '../utils/seo';
+import { HOME_FAQS } from '../constants/home';
 import { COMPANY_SHORT } from '../constants/company';
 import { COMPARISONS } from '../constants/comparisons';
 import { INDUSTRIES } from '../constants/industries';
@@ -263,6 +264,7 @@ const ServicesPage: React.FC = () => {
 const TALENT_SERVICES = {
   'staff-augmentation': {
     heading: 'Offshore staff augmentation',
+    title: 'Offshore Staff Augmentation Services | TrivianEdge',
     action: 'Tell us the role',
     description: 'Add a TrivianEdge-sourced offshore professional to your existing team. You define the role and direct their day-to-day work.',
     fitHeading: 'Keep your team. Fill the skills gap.',
@@ -280,6 +282,7 @@ const TALENT_SERVICES = {
   },
   'dedicated-teams': {
     heading: 'Dedicated offshore teams',
+    title: 'Dedicated Offshore Teams for Development and Support | TrivianEdge',
     action: 'Scope your offshore team',
     description: 'Build a dedicated offshore team for ongoing engineering, customer support or back-office work. TrivianEdge recruits, onboards and supports the team.',
     fitHeading: 'Build capacity for a function that needs ongoing support.',
@@ -297,6 +300,18 @@ const TALENT_SERVICES = {
   },
 } as const;
 
+// The same answers as the homepage FAQ, shown on both talent pages so the
+// questions buyers ask about offshore staff are answered where they land.
+const TALENT_FAQ_QUESTIONS = [
+  'What is the difference between offshore staffing and outsourcing?',
+  'How much does an offshore staff member cost?',
+  'Is there a minimum?',
+  'Do I need a company overseas to hire through you?',
+  'Will the person work my hours?',
+  'How quickly can someone start?',
+];
+const TALENT_FAQS = HOME_FAQS.filter(faq => TALENT_FAQ_QUESTIONS.includes(faq.question));
+
 export function TalentServicePage() {
   const { pathname } = useLocation();
   const id = pathname === '/services/staff-augmentation' ? 'staff-augmentation' : 'dedicated-teams';
@@ -306,7 +321,7 @@ export function TalentServicePage() {
 
   return (
     <>
-      <SEOHead title={`${service.heading} | TrivianEdge`} description={service.description} canonical={canonical} />
+      <SEOHead title={service.title} description={service.description} canonical={canonical} schema={faqSchema(TALENT_FAQS)} />
       <section className="hero-dark bg-[#081415] px-4 pb-20 pt-32 text-white md:px-6">
         <div className="mx-auto max-w-7xl">
           <Link to="/services" className="text-sm font-semibold text-cyan-400 hover:underline">All services</Link>
@@ -386,6 +401,19 @@ export function TalentServicePage() {
             <Link to={service.alternative.href} className="font-bold text-cyan-700 hover:underline dark:text-cyan-400">{service.alternative.label}</Link>
             {id === 'dedicated-teams' && <Link to="/services/bpo" className="font-bold text-text hover:underline">Explore managed BPO</Link>}
             <Link to="/proof" className="font-bold text-text hover:underline">See client work</Link>
+          </div>
+        </div>
+      </section>
+      <section className="section-shell px-4 md:px-6" aria-labelledby="talent-faq-heading">
+        <div className="mx-auto max-w-4xl">
+          <h2 id="talent-faq-heading" className="display-section font-semibold text-text">Questions about offshore staff</h2>
+          <div className="mt-8 space-y-8">
+            {TALENT_FAQS.map(faq => (
+              <div key={faq.question}>
+                <h3 className="text-xl font-semibold text-text">{faq.question}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{faq.answer}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

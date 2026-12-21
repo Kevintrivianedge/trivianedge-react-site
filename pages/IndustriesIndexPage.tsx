@@ -42,7 +42,7 @@ const IndustriesIndexPage: React.FC = () => {
         </div>
 
         <RelatedLinks
-          links={INDUSTRIES.map(i => ({ label: i.name, desc: i.tagline, to: `/industries/${i.slug}` }))}
+          links={INDUSTRIES.map(i => ({ label: i.name, desc: i.description, to: `/industries/${i.slug}` }))}
         />
       </div>
     </>

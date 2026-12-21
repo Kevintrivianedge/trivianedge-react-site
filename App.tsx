@@ -113,7 +113,7 @@ function getSEOProps(pathname: string) {
       title: 'Privacy Protocol TrivianEdge BPO & Outsourcing Company',
       description: 'TrivianEdge Global privacy policy for BPO, outsourcing, and offshore services. Aligned with PIPEDA and GDPR principles where relevant.',
       canonical: privacyUrl,
-      noIndex: false,
+      noIndex: true,
       structuredData: [
         buildWebPageSchema({
           name: 'Privacy Policy TrivianEdge Global',
@@ -157,7 +157,7 @@ function getSEOProps(pathname: string) {
       title: 'Cookie Policy TrivianEdge BPO & Outsourcing Services',
       description: 'The cookies, local storage, and third-party analytics tools TrivianEdge uses on trivianedge.com, and the choices you have over them.',
       canonical: cookiePolicyUrl,
-      noIndex: false,
+      noIndex: true,
       structuredData: [
         buildWebPageSchema({
           name: 'Cookie Policy TrivianEdge Global',

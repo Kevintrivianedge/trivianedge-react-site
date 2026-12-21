@@ -1253,9 +1253,16 @@ export default {
     // to https://www in one hop, instead of relying on the zone's "Always
     // Use HTTPS" edge redirect + a second host redirect after it.
     if (url.hostname === 'trivianedge.com') {
+      const secure = url.protocol === 'https:';
       url.hostname = 'www.trivianedge.com';
       url.protocol = 'https:';
-      return Response.redirect(url.toString(), 301);
+      const redirect = new Response(null, { status: 301, headers: { Location: url.toString() } });
+      // HSTS for the bare domain too (audit: "subdomain doesn't support HSTS").
+      // No includeSubDomains here: it would force every other subdomain of
+      // trivianedge.com onto HTTPS, and that isn't checked. Browsers ignore
+      // the header over plain HTTP, so it's only sent on HTTPS.
+      if (secure) redirect.headers.set('Strict-Transport-Security', 'max-age=31536000');
+      return redirect;
     }
 
     const origin = request.headers.get('Origin');

@@ -135,7 +135,7 @@ export function buildFounderPersonSchema(): object {
     '@id': `${SEO_CONFIG.siteUrl}/about#founder`,
     name: 'Kevin Vaz',
     jobTitle: 'Founder',
-    worksFor: { '@type': 'Organization', '@id': `${SEO_CONFIG.siteUrl}/#organization` },
+    worksFor: { '@type': 'Organization', '@id': `${SEO_CONFIG.siteUrl}/#organization`, name: 'TrivianEdge' },
     url: `${SEO_CONFIG.siteUrl}/about`,
     image: `${SEO_CONFIG.siteUrl}/founder/kevin-vaz.webp`,
     sameAs: ['https://www.linkedin.com/in/kevin-v-0b714b30/'],
@@ -331,7 +331,7 @@ export function buildWebPageSchema(page: {
     url: page.url,
     inLanguage: 'en-CA',
     isPartOf: { '@type': 'WebSite', '@id': `${SEO_CONFIG.siteUrl}/#website` },
-    about: { '@type': 'Organization', '@id': `${SEO_CONFIG.siteUrl}/#organization` },
+    about: { '@type': 'Organization', '@id': `${SEO_CONFIG.siteUrl}/#organization`, name: 'TrivianEdge' },
     datePublished: page.datePublished,
     dateModified: page.dateModified,
     breadcrumb: page.breadcrumb
