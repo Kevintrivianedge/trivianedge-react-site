@@ -89,7 +89,33 @@ function renderTeamGuide(source: string) {
     markdown.renderer.render(tokens.slice(nextSection), markdown.options, env);
 }
 
-function renderPost(post: Post, siteOrigin: string) {
+/**
+ * Four other articles: the two sharing the most tags, then the next ones in
+ * the list (wrapping around), so every article is linked from several others.
+ */
+export function relatedPosts(post: PostSummary, all: PostSummary[], limit = 4) {
+  const others = all.filter(other => other.slug !== post.slug);
+  const shared = (other: PostSummary) => other.tags.filter(tag => post.tags.includes(tag)).length;
+  const picked = others
+    .filter(other => shared(other) > 0)
+    .sort((a, b) => shared(b) - shared(a) || b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, Math.min(2, limit));
+  const start = Math.max(0, all.findIndex(other => other.slug === post.slug));
+  for (let step = 1; picked.length < limit && step < all.length; step++) {
+    const next = all[(start + step) % all.length];
+    if (next.slug !== post.slug && !picked.includes(next)) picked.push(next);
+  }
+  return picked.slice(0, Math.min(limit, others.length));
+}
+
+function renderRelated(posts: PostSummary[]) {
+  if (!posts.length) return '';
+  return `<nav class="related" aria-label="More articles"><h2>More articles</h2><ul>${posts.map(item =>
+    `<li><a href="${escapeText(postPath(item.slug))}">${escapeText(item.title)}</a></li>`).join('')}</ul>
+<p><a href="/blog">All articles</a> <span aria-hidden="true">·</span> <a href="/services">Our services</a></p></nav>`;
+}
+
+function renderPost(post: Post, siteOrigin: string, related: PostSummary[] = []) {
   const isTeamGuide = postPath(post.slug) === DEDICATED_TEAM_GUIDE_PATH;
   const content = isTeamGuide ? renderTeamGuide(post.markdown) : markdown.render(post.markdown);
   const title = post.seo.metaTitle || post.title;
@@ -122,6 +148,7 @@ ${isTeamGuide ? `<section class="inquiry-panel" aria-label="Get a team estimate"
 ${teamInquiryLink}
 </section>
 <nav aria-label="Related resources"><h2>Related resources</h2><ul><li><a href="/services/dedicated-offshore-teams">Explore dedicated offshore teams</a></li><li><a href="/savings-calculator">Try the savings calculator</a></li></ul></nav>` : ''}
+${renderRelated(related)}
 </article>`, { head, lang: post.language });
 }
 
@@ -168,7 +195,9 @@ export async function serveArticleBlog(url: URL, siteOrigin: string) {
     if (segments.length === 1) {
       const slug = decodeSegment(segments[0]);
       const post = slug && await api.getPost(slug);
-      return post ? renderPost(post, siteOrigin) : notFound();
+      if (!post) return notFound();
+      const { data: all } = await api.getPosts(1, 1000);
+      return renderPost(post, siteOrigin, relatedPosts(post, all));
     }
 
     const tag = segments[0] === 'tag' && segments.length === 2 ? decodeSegment(segments[1]) : undefined;

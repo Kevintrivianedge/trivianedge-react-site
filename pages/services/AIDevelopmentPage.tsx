@@ -130,7 +130,7 @@ const AIDevelopmentPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title="AI Development Company in Canada | Offshore AI Developers | TrivianEdge"
+        title="AI Development Company in Canada | AI Developers | TrivianEdge"
         description="Toronto-based AI development company. Hire offshore AI/ML developers for generative AI, LLM integration, and machine learning, deployed in around 30 days."
         keywords="AI development company Canada, AI development services Canada, offshore AI development team, generative AI development, LLM integration services, machine learning development company, AI automation agency, hire AI developers, TrivianEdge AI development"
         schema={[

@@ -48,15 +48,12 @@ const SEOHead: React.FC<SEOHeadProps> = ({
       : `${title} | ${SEO_CONFIG.siteName}`;
   const canonicalUrl =
     canonical ?? `${SEO_CONFIG.siteUrl}${location.pathname}`;
-  // Site is single-language (en-CA); self-reference so every page carries a
-  // consistent hreflang signal instead of only the homepage having one.
-  const resolvedHreflangs = hreflangs ?? {
-    en: canonicalUrl,
-    'en-CA': canonicalUrl,
-    'x-default': canonicalUrl,
-  };
+  // The site has one English version of each page, so no hreflang by default:
+  // listing the same URL under en, en-CA and x-default is what audit tools
+  // report as conflicting hreflang. Only pass hreflangs for real translations.
+  const resolvedHreflangs = hreflangs ?? {};
   const robotsContent = noIndex
-    ? 'noindex, nofollow'
+    ? 'noindex, follow'
     : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
   // Merge legacy structuredData and new schema into one list
@@ -72,13 +69,10 @@ const SEOHead: React.FC<SEOHeadProps> = ({
     <Helmet>
       <title>{pageTitle}</title>
       <meta name="description" content={description} />
-      <meta name="keywords" content={keywords} />
       <link rel="canonical" href={canonicalUrl} />
 
       {/* Robots directives */}
       <meta name="robots" content={robotsContent} />
-      <meta name="googlebot" content="index, follow" />
-      <meta name="bingbot" content="index, follow" />
 
       {/* Open Graph */}
       <meta property="og:title" content={pageTitle} />
@@ -108,7 +102,7 @@ const SEOHead: React.FC<SEOHeadProps> = ({
       {/* JSON-LD Structured Data */}
       {schemaScripts.map((item, i) => (
         <script key={i} type="application/ld+json">
-          {JSON.stringify(item, null, 2)}
+          {JSON.stringify(item)}
         </script>
       ))}
     </Helmet>

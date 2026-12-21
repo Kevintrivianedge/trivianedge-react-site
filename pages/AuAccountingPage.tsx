@@ -34,7 +34,6 @@ const AuAccountingPage: React.FC = () => (
       title={AU_TITLE}
       description={AU_DESCRIPTION}
       canonical={PAGE_URL}
-      hreflangs={{ en: PAGE_URL, 'en-AU': PAGE_URL, 'x-default': PAGE_URL }}
       schema={[
         buildServiceSchema({
           name: 'Offshore bookkeepers for Australian practices',

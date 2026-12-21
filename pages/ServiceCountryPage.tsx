@@ -33,7 +33,12 @@ const ServiceCountryPage: React.FC = () => {
   }
 
   const pageUrl = `${SEO_CONFIG.siteUrl}/services/${combo.service}/${combo.countrySlug}`;
-  const otherCombos = SERVICE_COUNTRY_COMBOS.filter(c => !(c.service === combo.service && c.countrySlug === combo.countrySlug));
+  // Link the other services in this country, then this service in other
+  // countries, so every combination page gets links from its neighbours.
+  const otherCombos = [
+    ...SERVICE_COUNTRY_COMBOS.filter(c => c.countrySlug === combo.countrySlug && c.service !== combo.service),
+    ...SERVICE_COUNTRY_COMBOS.filter(c => c.service === combo.service && c.countrySlug !== combo.countrySlug),
+  ];
 
   return (
     <>
@@ -133,7 +138,7 @@ const ServiceCountryPage: React.FC = () => {
             links={[
               { label: `Full ${hub.country} profile`, desc: 'Infrastructure, communication, education, and tech stack for this hub.', to: `/talent/${slugifyCountry(hub.country)}` },
               { label: `${combo.serviceName} overview`, desc: `See the complete ${combo.serviceName} service page.`, to: combo.serviceHref },
-              ...otherCombos.slice(0, 2).map(c => ({ label: `${c.serviceName} in ${TALENT_HUBS.find(h => h.id === c.hubId)?.country ?? ''}`, desc: c.angle, to: `/services/${c.service}/${c.countrySlug}` })),
+              ...otherCombos.slice(0, 4).map(c => ({ label: `${c.serviceName} in ${TALENT_HUBS.find(h => h.id === c.hubId)?.country ?? ''}`, desc: c.angle, to: `/services/${c.service}/${c.countrySlug}` })),
             ]}
           />
 

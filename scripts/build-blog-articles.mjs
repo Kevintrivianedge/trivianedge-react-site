@@ -38,6 +38,15 @@ function faqFrom(body) {
   }).filter(item => item.question && item.answer);
 }
 
+const BRAND = ' | TrivianEdge';
+
+// The <title> carries the brand when it fits in 70 characters, so it never
+// repeats the article's H1 word for word (audit tools flag title = H1).
+export function pageTitle(meta) {
+  const title = `${meta.metaTitle}${BRAND}`.length <= 70 ? `${meta.metaTitle}${BRAND}` : meta.metaTitle;
+  return title;
+}
+
 export function parseArticle(source, fileName) {
   const match = source.match(/^---\n([\s\S]*?)\n---\n/);
   if (!match) throw new Error(`${fileName}: missing front matter`);
@@ -47,6 +56,9 @@ export function parseArticle(source, fileName) {
   }
   if (`${meta.slug}.md` !== fileName) throw new Error(`${fileName}: slug must match the file name`);
   if (meta.metaDescription.length > 160) throw new Error(`${fileName}: metaDescription is over 160 characters`);
+  const title = pageTitle(meta);
+  if (title.length > 70) throw new Error(`${fileName}: metaTitle is over 70 characters`);
+  if (title.toLowerCase() === meta.title.toLowerCase()) throw new Error(`${fileName}: page title must differ from the H1 (shorten metaTitle so the brand fits)`);
   const markdown = source.slice(match[0].length).trim() + '\n';
   const words = plain(markdown).split(' ').filter(Boolean).length;
   const url = `${SITE}/blog/${meta.slug}`;
@@ -65,7 +77,7 @@ export function parseArticle(source, fileName) {
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
       author: ORG,
       publisher: ORG,
-      ...(meta.cover ? { image: meta.cover } : {}),
+      image: meta.cover || `${SITE}/og-image.png`,
     },
     {
       '@type': 'BreadcrumbList',
@@ -103,7 +115,7 @@ export function parseArticle(source, fileName) {
     faq: [],
     labels: { keyTakeaways: 'Key takeaways', faq: 'Frequently asked questions' },
     seo: {
-      metaTitle: meta.metaTitle,
+      metaTitle: title,
       metaDescription: meta.metaDescription,
       canonicalUrl: url,
       ...(meta.cover ? { ogImage: meta.cover } : {}),

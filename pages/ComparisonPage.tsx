@@ -35,7 +35,7 @@ const ComparisonPage: React.FC = () => {
   return (
     <>
       <SEOHead
-        title={`${comparison.title} | TrivianEdge`}
+        title={comparison.metaTitle ?? `${comparison.title} | TrivianEdge`}
         description={comparison.subtitle}
         keywords={comparison.keywords}
         canonical={pageUrl}

@@ -6,7 +6,7 @@ import SEOHead from '../components/SEOHead';
 import RelatedLinks from '../components/RelatedLinks';
 import { CASE_STUDIES, TESTIMONIALS, WEBSITE_PROJECTS } from '../constants/proof';
 import { INDUSTRIES } from '../constants/industries';
-import { breadcrumbSchema, reviewSchema, SEO_CONFIG } from '../utils/seo';
+import { breadcrumbSchema, SEO_CONFIG } from '../utils/seo';
 
 // Same figures as the homepage stats showcase — kept in one place there would be
 // ideal, but these numbers are operating-model constants restated for a reader
@@ -87,7 +87,9 @@ const ProofPage: React.FC = () => {
             about: { '@type': 'Organization', name: 'TIMA International', url: 'https://www.timaevents.lk/' },
             inLanguage: 'en',
           },
-          ...TESTIMONIALS.map(reviewSchema),
+          // No Review markup: Google requires a reviewRating on every Review and
+          // treats reviews a business publishes about itself as ineligible.
+          // The quotes have no real score, so they stay as visible text only.
         ]}
       />
 

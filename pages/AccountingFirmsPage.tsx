@@ -34,7 +34,6 @@ const AccountingFirmsPage: React.FC = () => (
       title={FIRMS_TITLE}
       description={FIRMS_DESCRIPTION}
       canonical={PAGE_URL}
-      hreflangs={{ en: PAGE_URL, 'en-US': PAGE_URL, 'en-CA': PAGE_URL, 'x-default': PAGE_URL }}
       schema={[
         buildServiceSchema({
           name: 'Offshore accounting staff for US and Canadian firms',
