@@ -37,10 +37,10 @@ async function get(url) {
 
 function visibleText(html) {
   const body = html
-    .replace(/<script\b[\s\S]*?<\/script\s*>/gi, ' ')
-    .replace(/<style\b[\s\S]*?<\/style\s*>/gi, ' ')
-    .replace(/<noscript\b[\s\S]*?<\/noscript\s*>/gi, ' ')
-    .replace(/<template\b[\s\S]*?<\/template\s*>/gi, ' ')
+    .replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, ' ')
+    .replace(/<noscript\b[\s\S]*?<\/noscript\b[^>]*>/gi, ' ')
+    .replace(/<template\b[\s\S]*?<\/template\b[^>]*>/gi, ' ')
     .replace(/<head\b[\s\S]*?<\/head>/i, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ');
   return clean(body);
@@ -144,7 +144,7 @@ while (queue.length && pages.length < maxPages) {
   const hreflangs = [...html.matchAll(/<link[^>]+hreflang[^>]*>/gi)].map(m => [attr(m[0], 'hreflang'), attr(m[0], 'href')]);
   const schemaProblems = [];
   const schemaTypes = [];
-  for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script\s*>/gi)) {
+  for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)) {
     try {
       const data = JSON.parse(m[1]);
       const graph = data['@graph'] ?? data;
@@ -179,11 +179,11 @@ while (queue.length && pages.length < maxPages) {
     path, bytes: Buffer.byteLength(html), title, titleLen: title.length, h1s, words, mainWords,
     ratio: Buffer.byteLength(text) / Math.max(1, Buffer.byteLength(html)),
     noindex: /noindex/i.test(robots), canonical, hreflangs, hreflangProblems, schemaTypes, schemaProblems,
-    inlineStyleBytes: [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)].reduce((n, m) => n + m[1].length, 0),
+    inlineStyleBytes: [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\b[^>]*>/gi)].reduce((n, m) => n + m[1].length, 0),
     svgBytes: [...html.matchAll(/<svg\b[\s\S]*?<\/svg>/gi)].reduce((n, m) => n + m[0].length, 0),
     headBytes: (html.match(/<head\b[\s\S]*?<\/head>/i)?.[0] ?? '').length,
     classBytes: [...html.matchAll(/\sclass(?:Name)?="[^"]*"/g)].reduce((n, m) => n + m[0].length, 0),
-    inlineScriptBytes: [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script\s*>/gi)].reduce((n, m) => n + m[1].length, 0),
+    inlineScriptBytes: [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)].reduce((n, m) => n + m[1].length, 0),
   });
 }
 
