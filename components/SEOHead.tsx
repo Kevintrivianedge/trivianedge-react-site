@@ -88,11 +88,6 @@ const SEOHead: React.FC<SEOHeadProps> = ({
 
       {/* Twitter Cards */}
       <meta name="twitter:card" content={twitterCard} />
-      <meta name="twitter:site" content={SEO_CONFIG.twitterHandle} />
-      <meta name="twitter:creator" content={SEO_CONFIG.twitterHandle} />
-      <meta name="twitter:title" content={pageTitle} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={ogImage} />
 
       {/* Hreflang Tags for Multi-Language Support */}
       {Object.entries(resolvedHreflangs).map(([lang, url]) => (

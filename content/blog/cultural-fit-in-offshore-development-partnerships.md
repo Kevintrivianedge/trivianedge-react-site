@@ -20,7 +20,7 @@ Most companies screen offshore candidates on technical skill and rate, then disc
 
 ## Why Cultural Alignment Drives Project Success
 
-When an offshore partnership fails, the autopsy rarely points at raw ability. It points at the handoffs between people. The Project Management Institute's research on communications found that effective communication to all stakeholders is the most crucial success factor in projects, and that 56 percent of dollars spent on projects are at risk due to ineffective communications ([PMI, The Essential Role of Communications](https://www.pmi.org/learning/thought-leadership/pulse/essential-role-communications)). Distance and time zones do not cause this on their own. They magnify whatever communication habits already exist.
+When an offshore partnership fails, the autopsy rarely points at raw ability. It points at the handoffs between people. The Project Management Institute's research on communications found that effective communication to all stakeholders is the most crucial success factor in projects, and that 56 percent of dollars spent on projects are at risk due to ineffective communications (PMI, The Essential Role of Communications). Distance and time zones do not cause this on their own. They magnify whatever communication habits already exist.
 
 Cultural fit matters because it governs the parts of a project you cannot write into a contract. A scope document can say what to build. It cannot make a developer tell you, unprompted, that the requirement is ambiguous and will cost two extra days. That instinct to surface a problem early comes from shared expectations about how teams behave, and it is worth more over a twelve month engagement than a marginally lower hourly rate.
 

@@ -210,7 +210,7 @@ const TalentHubPage: React.FC = () => {
             links={[
               ...SERVICE_COUNTRY_COMBOS.filter(c => c.hubId === hub.id).map(c => ({
                 label: `${c.serviceName} in ${hub.country}`,
-                desc: c.typicalRoles.slice(0, 3).join(', '),
+                desc: c.angle,
                 to: `/services/${c.service}/${c.countrySlug}`,
               })),
               ...otherHubs.map(h => ({ label: h.country, desc: h.specialty, to: `/talent/${slugifyCountry(h.country)}` })),

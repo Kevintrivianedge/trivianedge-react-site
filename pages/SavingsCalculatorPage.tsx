@@ -13,6 +13,7 @@ import {
   Linkedin,
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import PlainFaqs from '../components/PlainFaqs';
 import { API_ENDPOINTS } from '../constants/api';
 import { metaLeadFields, trackMetaLead } from '../utils/metaPixel';
 import { getCsrfToken } from '../utils/csrf';
@@ -364,6 +365,10 @@ const SavingsCalculatorPage: React.FC = () => {
           </div>
         </section>
       </div>
+      <PlainFaqs
+        title="Questions about cost"
+        questions={['How much does an offshore staff member cost?', 'What is the difference between offshore staffing and outsourcing?', 'Is there a minimum?', 'Do I need a company overseas to hire through you?', 'Will the person work my hours?']}
+      />
     </>
   );
 };

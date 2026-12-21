@@ -2,7 +2,7 @@ import React, { useEffect, useState, useMemo, lazy, Suspense } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import ScrollProgressBar from './components/ScrollProgressBar';
 import ChatLauncher from './components/ChatLauncher';
-import { Facebook, Mail, Linkedin, Twitter, Youtube } from 'lucide-react';
+import { Facebook, Mail, Linkedin, Youtube } from 'lucide-react';
 import { Routes, Route, useLocation, useNavigate, Link } from 'react-router-dom';
 import { TalentHub } from './types';
 import { LanguageProvider } from './contexts/LanguageContext';
@@ -343,10 +343,6 @@ export default function App() {
                   <a href="https://www.linkedin.com/company/trivianedge/" target="_blank" rel="noopener noreferrer" aria-label="TrivianEdge on LinkedIn"
                     className="w-9 h-9 rounded-xl bg-white/6 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-200">
                     <Linkedin className="w-4 h-4" />
-                  </a>
-                  <a href="https://x.com/trivianedge" target="_blank" rel="noopener noreferrer" aria-label="TrivianEdge on X (Twitter)"
-                    className="w-9 h-9 rounded-xl bg-white/6 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-200">
-                    <Twitter className="w-4 h-4" />
                   </a>
                   <a href={COMPANY_SOCIALS.facebook} target="_blank" rel="noopener noreferrer" aria-label="TrivianEdge on Facebook"
                     className="w-9 h-9 rounded-xl bg-white/6 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-200">

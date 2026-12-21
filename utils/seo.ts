@@ -113,7 +113,6 @@ export function buildOrganizationSchema(): object {
     ],
     sameAs: [
       'https://www.linkedin.com/company/trivianedge/',
-      'https://x.com/trivianedge',
       ...Object.values(COMPANY_SOCIALS),
     ],
     knowsAbout: [
@@ -229,7 +228,6 @@ export function buildServiceSchema(service: {
     '@id': `${SEO_CONFIG.siteUrl}/#service-${service.name.toLowerCase().replace(/\s+/g, '-')}`,
     name: service.name,
     description: service.description,
-    keywords: service.keywords?.join(', ') ?? KEYWORD_CLUSTERS.bpo.slice(0, 5).join(', '),
     provider: {
       '@type': 'Organization',
       '@id': `${SEO_CONFIG.siteUrl}/#organization`,

@@ -138,7 +138,7 @@ const IndustryPage: React.FC = () => {
 
           <RelatedLinks
             title="Other industries"
-            links={otherIndustries.map(i => ({ label: i.name, desc: i.tagline, to: `/industries/${i.slug}` }))}
+            links={otherIndustries.map(i => ({ label: i.name, desc: i.metaDescription ?? i.tagline, to: `/industries/${i.slug}` }))}
           />
 
           <div className="glass p-8 md:p-10 rounded-[2rem] border-border flex flex-col md:flex-row md:items-center md:justify-between gap-6 mt-16 reveal">

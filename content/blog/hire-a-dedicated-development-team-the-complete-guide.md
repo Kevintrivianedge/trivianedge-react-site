@@ -65,7 +65,7 @@ Some providers bill **time and materials** instead, charging for hours worked. T
 
 When you compare quotes, make sure they cover the same things. Check whether management, equipment and software licences are included, how long you are committed for, and how much notice you need to change a role. A low headline rate with a long lock-in and extra fees can cost more than a higher price that includes everything.
 
-Demand for this kind of arrangement keeps growing. The global IT services outsourcing market was valued at USD 797.4 billion in 2025 and is projected to reach USD 1,498.2 billion by 2033, according to [Grand View Research](https://www.grandviewresearch.com/industry-analysis/it-services-outsourcing-market).
+Demand for this kind of arrangement keeps growing. The global IT services outsourcing market was valued at USD 797.4 billion in 2025 and is projected to reach USD 1,498.2 billion by 2033, according to Grand View Research.
 
 ## What are the red flags when choosing a provider?
 

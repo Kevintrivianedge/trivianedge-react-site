@@ -49,7 +49,6 @@ const LocalBusinessSchema: React.FC<LocalBusinessSchemaProps> = ({ city, url }) 
         sameAs: [
           'https://www.linkedin.com/company/trivianedge',
           ...Object.values(COMPANY_SOCIALS),
-          'https://twitter.com/trivianedge',
         ],
         geo: {
           '@type': 'GeoCoordinates',

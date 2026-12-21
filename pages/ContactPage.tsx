@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, CalendarDays, ClipboardList, MapPin } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import PlainFaqs from '../components/PlainFaqs';
 import InquiryForm, { INQUIRY_SERVICES } from '../components/InquiryForm';
 import { BOOKING_URL } from '../constants';
 import { buildLocalBusinessSchema, breadcrumbSchema, SEO_CONFIG } from '../utils/seo';
@@ -92,6 +93,10 @@ const ContactPage: React.FC = () => {
           </div>
         </div>
       </div>
+      <PlainFaqs
+        showSteps
+        questions={['How much does an offshore staff member cost?', 'Is there a minimum?', 'Do I need a company overseas to hire through you?', 'How quickly can someone start?', 'Where is TrivianEdge based?']}
+      />
     </>
   );
 };
