@@ -367,7 +367,7 @@ const SavingsCalculatorPage: React.FC = () => {
       </div>
       <PlainFaqs
         title="Questions about cost"
-        questions={['How much does an offshore staff member cost?', 'What is the difference between offshore staffing and outsourcing?', 'Is there a minimum?', 'Do I need a company overseas to hire through you?', 'Will the person work my hours?']}
+        questions={['How much does an offshore staff member cost?', 'What is the difference between offshore staffing and outsourcing?', 'Is there a minimum?', 'Do I need a company overseas to hire through you?', 'Will the person work my hours?', 'How quickly can someone start?', 'What does TrivianEdge do?', 'Where is TrivianEdge based?']}
       />
     </>
   );

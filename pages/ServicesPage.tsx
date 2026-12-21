@@ -324,6 +324,8 @@ const TALENT_FAQ_QUESTIONS = [
   'Do I need a company overseas to hire through you?',
   'Will the person work my hours?',
   'How quickly can someone start?',
+  'Who owns the code you write?',
+  'Where is TrivianEdge based?',
 ];
 const TALENT_FAQS = HOME_FAQS.filter(faq => TALENT_FAQ_QUESTIONS.includes(faq.question));
 

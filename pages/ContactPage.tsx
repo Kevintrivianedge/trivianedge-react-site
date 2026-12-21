@@ -95,7 +95,7 @@ const ContactPage: React.FC = () => {
       </div>
       <PlainFaqs
         showSteps
-        questions={['How much does an offshore staff member cost?', 'Is there a minimum?', 'Do I need a company overseas to hire through you?', 'How quickly can someone start?', 'Where is TrivianEdge based?']}
+        questions={['How much does an offshore staff member cost?', 'Is there a minimum?', 'Do I need a company overseas to hire through you?', 'How quickly can someone start?', 'Will the person work my hours?', 'What does TrivianEdge do?', 'Where is TrivianEdge based?']}
       />
     </>
   );

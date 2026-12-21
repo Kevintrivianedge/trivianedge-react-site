@@ -50,7 +50,14 @@ function slimIcons(html) {
     if (!LUCIDE_DEFAULTS.every(attr => tag.includes(attr))) return tag;
     let slim = tag;
     for (const attr of LUCIDE_DEFAULTS) slim = slim.replace(attr, '');
-    return slim.replace('class="lucide', 'class="lucide-d lucide');
+    // "lucide lucide-<name>" is only a hook for styles, and no stylesheet
+    // uses it; width/height="24" are overridden whenever size classes exist.
+    const value = slim.match(/\bclass="([^"]*)"/)[1];
+    const tokens = value.split(/\s+/).filter(token => token && token !== 'lucide' && !token.startsWith('lucide-'));
+    // Only unprefixed sizes count: md:w-6 leaves the base size to the attributes.
+    const sized = tokens.some(t => /^(?:size-|w-)/.test(t)) && tokens.some(t => /^(?:size-|h-)/.test(t));
+    if (sized) slim = slim.replace(' width="24"', '').replace(' height="24"', '');
+    return slim.replace(`class="${value}"`, `class="${['lucide-d', ...tokens].join(' ')}"`);
   });
 }
 
