@@ -10,6 +10,7 @@ import PremiumCloudShowcase from '../components/PremiumCloudShowcase';
 import { MICROSOFT_PARTNER } from '../constants/microsoftPartner';
 import { breadcrumbSchema, faqSchema } from '../utils/seo';
 import { HOME_FAQS } from '../constants/home';
+import PlainFaqs from '../components/PlainFaqs';
 import { COMPANY_SHORT } from '../constants/company';
 import { COMPARISONS } from '../constants/comparisons';
 import { INDUSTRIES } from '../constants/industries';
@@ -255,6 +256,11 @@ const ServicesPage: React.FC = () => {
         <RelatedLinks
           title="Industries we serve"
           links={INDUSTRIES.map(i => ({ label: i.name, desc: i.tagline, to: `/industries/${i.slug}` }))}
+        />
+
+        <PlainFaqs
+          title="Questions about our services"
+          questions={['What does TrivianEdge do?', 'What is the difference between offshore staffing and outsourcing?', 'How much does an offshore staff member cost?', 'Is there a minimum?', 'Who owns the code you write?']}
         />
 
         {/* Bottom CTA */}
