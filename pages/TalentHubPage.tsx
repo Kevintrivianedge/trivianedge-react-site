@@ -198,6 +198,16 @@ const TalentHubPage: React.FC = () => {
             </div>
           )}
 
+          {/* Roles already listed on this hub's service pages, as plain text. */}
+          <section className="mb-16" aria-labelledby="hub-roles-heading">
+            <h2 id="hub-roles-heading" className="text-3xl font-bold mb-6">Roles we fill from {inCountry(hub.country)}</h2>
+            {SERVICE_COUNTRY_COMBOS.filter(c => c.hubId === hub.id).map(c => (
+              <p key={c.service} className="text-muted leading-relaxed mb-3">
+                <strong className="text-text">{c.serviceName}:</strong> {c.typicalRoles.join(', ')}.
+              </p>
+            ))}
+          </section>
+
           {/* FAQ */}
           <div className="mb-16">
             <h2 className="text-3xl font-bold mb-4 text-center">Frequently asked questions</h2>
