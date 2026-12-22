@@ -40,7 +40,8 @@ const PrivacyPage: React.FC = () => {
         description="How TrivianEdge collects, uses, and protects personal data across its lead capture and service delivery model."
         canonical={`${SEO_CONFIG.siteUrl}/privacy`}
         // The policy text is loaded by CookieYes in the browser, so crawlers
-        // that don't run JavaScript see an empty page. Keep it out of search.
+        // that don't run JavaScript (and site-audit tools) see a near-empty
+        // page. A legal page has nothing to rank for; keep it out of search.
         noIndex
       />
     <div className="bg-background min-h-screen text-text px-4 md:px-6 py-16 md:py-32">
