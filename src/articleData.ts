@@ -3,6 +3,286 @@ import type { Post } from './articleStore';
 
 export const ARTICLES: Post[] = [
   {
+    "slug": "adding-an-offshore-qa-engineer",
+    "title": "Adding an Offshore QA Engineer to Your Product Team",
+    "excerpt": "When a small product team needs a QA engineer, what an offshore tester does, how to add one and what to have ready before they start.",
+    "tags": [
+      "QA testing",
+      "staff augmentation",
+      "software development"
+    ],
+    "readingMinutes": 3,
+    "author": {
+      "name": "TrivianEdge",
+      "link": "https://www.trivianedge.com/about"
+    },
+    "publishedAt": "2026-12-22T00:00:00.000Z",
+    "updatedAt": "2026-12-22T00:00:00.000Z",
+    "markdown": "Adding an offshore QA engineer makes sense when bugs keep reaching customers, releases slip because nobody has time to test, or your developers spend their week checking their own work. One QA engineer joins your team, works your hours, follows your tools and processes, and takes testing off your developers. You can start with just that one role.\n\nQA, short for quality assurance, is the work of testing software before it reaches users and catching problems early. For a small product team, it is often the first role worth adding after the developers. Here is when it pays off and how to set it up.\n\n## When does a product team need a QA engineer?\n\nCommon signs:\n\n- Customers find bugs before your team does.\n- Releases slip because testing waits until the last day.\n- Developers test their own code, so the same blind spots get through.\n- A busy release cycle leaves no time to check what already works.\n- You have no written test cases, so nobody knows what a release actually covered.\n\nIf two or more of these sound familiar, a dedicated tester will usually pay for themselves in time your developers get back.\n\n## What does an offshore QA engineer do?\n\n- **Expands test coverage:** writes and runs test cases for new features and for what already works.\n- **Supports releases:** tests each release before it goes out, so a busy cycle doesn't skip checks.\n- **Reports bugs clearly:** steps to reproduce, what was expected and what happened, so developers can fix them fast.\n- **Works inside your process:** uses your issue tracker, code review process, tooling and CI/CD pipeline, and follows your standards.\n\nYour team directs the work and sets the priorities. The QA engineer is part of your team, not a separate vendor.\n\n## How do you add an offshore QA engineer?\n\nWith TrivianEdge it takes three steps:\n\n1. **Define the role.** You tell us the skills, the working hours and what the person will be responsible for.\n2. **Review candidates.** We source and screen QA professionals, with technical assessments, communication checks and background checks. You interview the shortlist and choose.\n3. **Add them to your team.** We support onboarding and handle the contract, payroll and equipment, while your team directs the day-to-day work.\n\nA new starter usually begins around 30 days from the first call, and there is no minimum, so one QA engineer is a normal starting point.\n\n## What should you have ready before they start?\n\n- **Access on day one** to your product, test environments, issue tracker and code repository.\n- **One person who sets priorities** and answers questions about how features should behave.\n- **Your definition of done**, so the tester knows what a finished feature looks like.\n- **A first area to test**, such as the feature customers complain about most.\n\nOur [practical checklist for onboarding offshore developers](https://www.trivianedge.com/blog/onboarding-offshore-developers-a-practical-checklist) works just as well for a QA hire.\n\n## What does an offshore QA engineer cost?\n\nAfter a 15-minute call, TrivianEdge sends a written monthly price for the role. It includes salary, payroll, equipment and our fee, and there is no long contract up front. For typical ranges by country and seniority, see [Offshore Software Development Rates in 2026](https://www.trivianedge.com/blog/offshore-software-development-rates-in-2026).\n\n## Frequently asked questions\n\n### Can I hire just one offshore QA engineer?\n\nYes. TrivianEdge has no minimum, so you can start with one QA engineer and add more people later.\n\n### Will an offshore QA engineer use our tools?\n\nYes. They follow your code review process, tooling and CI/CD pipeline, and work within your compliance requirements.\n\n### Do I interview the QA engineer before they join?\n\nYes. You interview the shortlisted candidates yourself, and nothing is agreed until you choose.\n\n### Can I outsource only testing and keep development in-house?\n\nYes. You can add just a QA engineer to an in-house team, or outsource one part of your IT work, such as QA testing, DevOps or backend development.\n\n### How quickly can an offshore QA engineer start?\n\nUsually around 30 days from the first call, including the search, interviews, contract and onboarding.\n\n## About TrivianEdge\n\nTrivianEdge Inc. is a Canadian company headquartered in Toronto. It finds, hires and manages offshore staff and software teams for small and mid-sized businesses, with people in the Philippines, Vietnam, Sri Lanka, Turkey, South Africa and Costa Rica. Its founder, Kevin Vaz, has more than 20 years in outsourcing.\n\nSee how adding one person works on our [offshore staff augmentation page](https://www.trivianedge.com/services/staff-augmentation), or [tell us the role](https://www.trivianedge.com/contact).\n",
+    "language": "en",
+    "keyTakeaways": [],
+    "faq": [],
+    "labels": {
+      "keyTakeaways": "Key takeaways",
+      "faq": "Frequently asked questions"
+    },
+    "seo": {
+      "metaTitle": "Adding an Offshore QA Engineer to Your Product Team | TrivianEdge",
+      "metaDescription": "When a small product team needs a QA engineer, what an offshore tester does, how to add one and what to have ready before they start.",
+      "canonicalUrl": "https://www.trivianedge.com/blog/adding-an-offshore-qa-engineer",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.trivianedge.com/blog/adding-an-offshore-qa-engineer#article",
+            "headline": "Adding an Offshore QA Engineer to Your Product Team",
+            "description": "When a small product team needs a QA engineer, what an offshore tester does, how to add one and what to have ready before they start.",
+            "datePublished": "2026-12-22",
+            "dateModified": "2026-12-22",
+            "inLanguage": "en",
+            "wordCount": 752,
+            "keywords": "QA testing, staff augmentation, software development",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://www.trivianedge.com/blog/adding-an-offshore-qa-engineer"
+            },
+            "author": {
+              "@type": "Organization",
+              "@id": "https://www.trivianedge.com/#organization",
+              "name": "TrivianEdge",
+              "url": "https://www.trivianedge.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.trivianedge.com/og-image.png"
+              }
+            },
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://www.trivianedge.com/#organization",
+              "name": "TrivianEdge",
+              "url": "https://www.trivianedge.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.trivianedge.com/og-image.png"
+              }
+            },
+            "image": "https://www.trivianedge.com/og-image.png"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.trivianedge.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://www.trivianedge.com/blog"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Adding an Offshore QA Engineer to Your Product Team",
+                "item": "https://www.trivianedge.com/blog/adding-an-offshore-qa-engineer"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.trivianedge.com/blog/adding-an-offshore-qa-engineer#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I hire just one offshore QA engineer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. TrivianEdge has no minimum, so you can start with one QA engineer and add more people later."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will an offshore QA engineer use our tools?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. They follow your code review process, tooling and CI/CD pipeline, and work within your compliance requirements."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I interview the QA engineer before they join?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. You interview the shortlisted candidates yourself, and nothing is agreed until you choose."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I outsource only testing and keep development in-house?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. You can add just a QA engineer to an in-house team, or outsource one part of your IT work, such as QA testing, DevOps or backend development."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How quickly can an offshore QA engineer start?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Usually around 30 days from the first call, including the search, interviews, contract and onboarding."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "slug": "custom-software-or-off-the-shelf",
+    "title": "Custom Software or Off-the-Shelf? How Small Businesses Decide",
+    "excerpt": "When off-the-shelf software is enough, when custom software is worth building, what the process and cost look like, and how to decide.",
+    "tags": [
+      "bespoke software",
+      "software development",
+      "small business"
+    ],
+    "readingMinutes": 4,
+    "author": {
+      "name": "TrivianEdge",
+      "link": "https://www.trivianedge.com/about"
+    },
+    "publishedAt": "2026-12-22T00:00:00.000Z",
+    "updatedAt": "2026-12-22T00:00:00.000Z",
+    "markdown": "Buy off-the-shelf software when a common tool already does what you need and your process can bend to fit it. Build custom software when the way you work is what sets you apart, when you are paying for workarounds every week, or when nothing on the market connects the systems you rely on. Most small businesses end up with both: ready-made tools for the basics and one custom piece where it counts.\n\nCustom software, also called bespoke software, is an application, platform or internal tool built around how your business works, instead of a product you adapt yourself. Here is how to tell which you need.\n\n## When is off-the-shelf software the right choice?\n\nReady-made software usually wins when:\n\n- The job is standard, such as accounting, email, payroll or a simple online shop.\n- Plenty of businesses like yours already use the same tool without complaint.\n- You can change your process to fit the software without losing anything that matters.\n- You need it running this week, not in a few months.\n\nIn those cases, paying to build your own would cost more and give you nothing extra.\n\n## When is custom software worth building?\n\nCustom software is worth it when:\n\n- **Your process is your advantage.** The way you schedule, quote or deliver is what customers pay you for, and a generic tool would flatten it.\n- **You are paying for workarounds.** Staff copy data between systems, keep side spreadsheets or do the same manual step every day.\n- **Your systems don't talk to each other.** You need one tool that connects the ones you already use.\n- **You have outgrown the off-the-shelf option.** You keep hitting its limits, or adding seats and add-ons that cost more each year.\n\n## What does building custom software involve?\n\nAt TrivianEdge a custom software project runs in three steps:\n\n1. **Define the scope.** You describe who will use the software, what they need to do, and which systems it must work with.\n2. **Build and review.** You review the work at agreed milestones, so your team can give feedback before launch. You see progress every week.\n3. **Launch and hand over.** You receive the code and agree on documentation, training or ongoing support.\n\nYou own the code. If you already have software that someone else built, our team can review it, document it and take it over before continuing development.\n\n## How much does custom software cost?\n\nThe cost depends on the features, the integrations and the support you need after launch. The honest answer is that there is no fixed price until the scope is clear. Share your requirements with us and we will send an estimate. If the work will be ongoing rather than a one-off build, a dedicated team billed monthly can be simpler; see [Do You Need a Dedicated Team for Your App or Website?](https://www.trivianedge.com/blog/do-you-need-a-dedicated-team-for-your-app-or-website)\n\n## What does custom software look like in practice?\n\nTwo examples from our own work:\n\n- **Capricorn College:** a new public website with program information, a staff directory and a gallery, plus a secure faculty portal and GPS attendance verification, so teachers check in on campus in real time. It replaced an outdated website and manual attendance.\n- **TrivianKnot:** a platform for Sri Lankan marriage proposals, with profiles in English, Sinhala or Tamil, where people browse proposals and chat privately once interest is mutual.\n\nNeither would have fitted an off-the-shelf product without losing what made it useful. You can see more in our [portfolio](https://www.trivianedge.com/proof#websites).\n\n## How do you decide?\n\nAsk three questions:\n\n1. **Does a common tool already do 90% of what you need?** If yes, buy it.\n2. **Is the missing 10% something customers notice or pay for?** If yes, that part may be worth building.\n3. **Will you still be changing it a year from now?** If yes, plan for ongoing development, not just the first build.\n\n## Frequently asked questions\n\n### What is bespoke software?\n\nAn application, platform or internal tool built around how your business works, rather than an off-the-shelf product you adapt yourself.\n\n### Who owns custom software once it is built?\n\nWith TrivianEdge, you do. You receive the code at handover.\n\n### How long does a custom software project take?\n\nIt depends on the scope, the integrations and what launch needs. After a discovery call, we propose milestones.\n\n### Can you take over software another company built?\n\nYes. Our team can review, document and take over an existing codebase before continuing development.\n\n### Can custom software connect to the tools we already use?\n\nYes. Systems integration is part of what we build, so new software can work with the systems you already rely on.\n\n## About TrivianEdge\n\nTrivianEdge Inc. is a Canadian company headquartered in Toronto. It builds bespoke software, web and mobile apps and websites, and supplies offshore staff and software teams to small and mid-sized businesses. Its founder, Kevin Vaz, has more than 20 years in outsourcing.\n\nIf you have a process that no tool fits, [tell us about it](https://www.trivianedge.com/contact) or read more about our [bespoke software development](https://www.trivianedge.com/services/it-outsourcing).\n",
+    "language": "en",
+    "keyTakeaways": [],
+    "faq": [],
+    "labels": {
+      "keyTakeaways": "Key takeaways",
+      "faq": "Frequently asked questions"
+    },
+    "seo": {
+      "metaTitle": "Custom vs Off-the-Shelf Software for Small Businesses | TrivianEdge",
+      "metaDescription": "When off-the-shelf software is enough, when custom software is worth building, what the process and cost look like, and how to decide.",
+      "canonicalUrl": "https://www.trivianedge.com/blog/custom-software-or-off-the-shelf",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://www.trivianedge.com/blog/custom-software-or-off-the-shelf#article",
+            "headline": "Custom Software or Off-the-Shelf? How Small Businesses Decide",
+            "description": "When off-the-shelf software is enough, when custom software is worth building, what the process and cost look like, and how to decide.",
+            "datePublished": "2026-12-22",
+            "dateModified": "2026-12-22",
+            "inLanguage": "en",
+            "wordCount": 845,
+            "keywords": "bespoke software, software development, small business",
+            "mainEntityOfPage": {
+              "@type": "WebPage",
+              "@id": "https://www.trivianedge.com/blog/custom-software-or-off-the-shelf"
+            },
+            "author": {
+              "@type": "Organization",
+              "@id": "https://www.trivianedge.com/#organization",
+              "name": "TrivianEdge",
+              "url": "https://www.trivianedge.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.trivianedge.com/og-image.png"
+              }
+            },
+            "publisher": {
+              "@type": "Organization",
+              "@id": "https://www.trivianedge.com/#organization",
+              "name": "TrivianEdge",
+              "url": "https://www.trivianedge.com",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.trivianedge.com/og-image.png"
+              }
+            },
+            "image": "https://www.trivianedge.com/og-image.png"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://www.trivianedge.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://www.trivianedge.com/blog"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Custom Software or Off-the-Shelf? How Small Businesses Decide",
+                "item": "https://www.trivianedge.com/blog/custom-software-or-off-the-shelf"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.trivianedge.com/blog/custom-software-or-off-the-shelf#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is bespoke software?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "An application, platform or internal tool built around how your business works, rather than an off-the-shelf product you adapt yourself."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Who owns custom software once it is built?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "With TrivianEdge, you do. You receive the code at handover."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How long does a custom software project take?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It depends on the scope, the integrations and what launch needs. After a discovery call, we propose milestones."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can you take over software another company built?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Our team can review, document and take over an existing codebase before continuing development."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can custom software connect to the tools we already use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Systems integration is part of what we build, so new software can work with the systems you already rely on."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
     "slug": "client-consent-for-offshore-bookkeeping",
     "title": "Client Consent for Offshore Bookkeeping: Australia, the US and Canada",
     "excerpt": "Do your clients need to consent before an offshore bookkeeper sees their data? What the rules say in Australia, the US and Canada.",
