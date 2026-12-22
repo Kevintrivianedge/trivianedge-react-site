@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, Sparkles } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import PlainFaqs from '../components/PlainFaqs';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../utils/seo';
 import { getCsrfToken, addCsrfTokenToFormData } from '../utils/csrf';
 
@@ -797,6 +798,8 @@ const VentureStudioPage: React.FC = () => {
         </div>
       </div>
     </section>
+    {/* Visible copy of the FAQ that the page's FAQPage markup describes. */}
+    <PlainFaqs title="Venture Studio questions" items={VENTURE_FAQS} />
     </>
   );
 };

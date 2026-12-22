@@ -123,6 +123,15 @@ const ServiceCountryPage: React.FC = () => {
             </div>
           </div>
 
+          <section className="mb-16" aria-labelledby="hub-heading">
+            <h2 id="hub-heading" className="text-2xl font-bold mb-4">Why {hub.country} for {combo.serviceName}</h2>
+            <p className="text-muted leading-relaxed">{hub.description}</p>
+            <p className="text-muted leading-relaxed mt-4"><strong className="text-text">Communication:</strong> {hub.communication}</p>
+            <p className="text-muted leading-relaxed mt-4"><strong className="text-text">Education:</strong> {hub.educationFocus}</p>
+            <p className="text-muted leading-relaxed mt-4"><strong className="text-text">Infrastructure:</strong> {hub.infrastructure}</p>
+            <p className="mt-4"><Link to={`/talent/${slugifyCountry(hub.country)}`} className="text-cyan-600 hover:underline font-medium">See the full {hub.country} talent profile</Link></p>
+          </section>
+
           <div className="glass p-8 md:p-10 rounded-[2rem] border-border mb-16 reveal">
             <h2 className="text-2xl font-bold mb-4">How hiring works</h2>
             <p className="text-muted leading-relaxed">You never register a local company or open a foreign payroll account. TrivianEdge coordinates employment in {inCountry(hub.country)} through in-country employer-of-record and payroll partners, and manages that relationship end to end: one point of contact for you. Cost is scoped per role; <Link to="/savings-calculator" className="text-cyan-600 hover:underline font-medium">model it against your own roles on the savings calculator</Link> rather than a flat headline percentage.</p>

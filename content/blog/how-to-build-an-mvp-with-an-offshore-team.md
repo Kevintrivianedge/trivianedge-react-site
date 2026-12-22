@@ -16,7 +16,7 @@
 
 You build an MVP with an offshore team by narrowing scope to one core problem, setting success metrics up front, and running short sprints with a product owner who reviews working software every week. The hard part is rarely the code. It is keeping a distributed team pointed at the smallest version of the product that proves whether real users want it.
 
-An MVP exists to test an assumption cheaply. The most common reason young products fail is that they solve a problem few people actually have, which is exactly what a minimum viable product is designed to catch early. Offshore development lowers the cost of running that test, and the model is mainstream rather than experimental. The software development outsourcing market sits at [USD 564.22 billion in 2025 and is projected to reach USD 618.38 billion in 2026](https://www.mordorintelligence.com/industry-reports/software-development-outsourcing-market), growing at roughly a 9.6% annual rate. When you build an MVP offshore, team structure and process matter far more than headcount or hourly rate.
+An MVP exists to test an assumption cheaply. The most common reason young products fail is that they solve a problem few people actually have, which is exactly what a minimum viable product is designed to catch early. Offshore development lowers the cost of running that test, and the model is mainstream rather than experimental. The software development outsourcing market sits at USD 564.22 billion in 2025 and is projected to reach USD 618.38 billion in 2026, growing at roughly a 9.6% annual rate, according to Mordor Intelligence. When you build an MVP offshore, team structure and process matter far more than headcount or hourly rate.
 
 ## Scope a Lean MVP and Define Success Metrics
 

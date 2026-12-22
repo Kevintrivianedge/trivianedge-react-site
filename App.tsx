@@ -2,7 +2,7 @@ import React, { useEffect, useState, useMemo, lazy, Suspense } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import ScrollProgressBar from './components/ScrollProgressBar';
 import ChatLauncher from './components/ChatLauncher';
-import { Facebook, Mail, Linkedin, Twitter, Youtube } from 'lucide-react';
+import { Facebook, Mail, Linkedin, Youtube } from 'lucide-react';
 import { Routes, Route, useLocation, useNavigate, Link } from 'react-router-dom';
 import { TalentHub } from './types';
 import { LanguageProvider } from './contexts/LanguageContext';
@@ -341,23 +341,19 @@ export default function App() {
                 <p className="text-white/60 text-sm max-w-xs mb-8 leading-relaxed">Build offshore teams that run at full capacity. Hiring, payroll, compliance, and delivery, handled end to end.</p>
                 <div className="flex flex-wrap gap-3">
                   <a href="https://www.linkedin.com/company/trivianedge/" target="_blank" rel="noopener noreferrer" aria-label="TrivianEdge on LinkedIn"
-                    className="w-9 h-9 rounded-xl bg-white/6 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-200">
+                    className="footer-social bg-white/6">
                     <Linkedin className="w-4 h-4" />
                   </a>
-                  <a href="https://x.com/trivianedge" target="_blank" rel="noopener noreferrer" aria-label="TrivianEdge on X (Twitter)"
-                    className="w-9 h-9 rounded-xl bg-white/6 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-200">
-                    <Twitter className="w-4 h-4" />
-                  </a>
                   <a href={COMPANY_SOCIALS.facebook} target="_blank" rel="noopener noreferrer" aria-label="TrivianEdge on Facebook"
-                    className="w-9 h-9 rounded-xl bg-white/6 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-200">
+                    className="footer-social bg-white/6">
                     <Facebook className="w-4 h-4" aria-hidden />
                   </a>
                   <a href={COMPANY_SOCIALS.youtube} target="_blank" rel="noopener noreferrer" aria-label="TrivianEdge on YouTube"
-                    className="w-9 h-9 rounded-xl bg-white/6 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-200">
+                    className="footer-social bg-white/6">
                     <Youtube className="w-4 h-4" aria-hidden />
                   </a>
                   <a href="mailto:kevin.v@trivianedge.com" aria-label="Email TrivianEdge"
-                    className="w-9 h-9 rounded-xl bg-white/6 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all duration-200">
+                    className="footer-social bg-white/6">
                     <Mail className="w-4 h-4" />
                   </a>
                 </div>
@@ -365,36 +361,36 @@ export default function App() {
               <div>
                 <h3 className="font-bold text-white/55 mb-6 tracking-widest uppercase text-[10px]">Services</h3>
                 <ul className="space-y-3">
-                  <li><Link to="/services" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">All Services</Link></li>
-                  <li><Link to="/services/bpo" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">BPO</Link></li>
-                  <li><Link to="/offshore-bookkeepers-australia" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Bookkeepers for Australian Practices</Link></li>
-                  <li><Link to="/offshore-accounting-staff-us-canada" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Accounting Staff for US & Canadian Firms</Link></li>
-                  <li><Link to="/dental-skin-clinic-staff-australia" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Staff for Australian Dental & Skin Clinics</Link></li>
-                  <li><Link to="/services/rpo" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">RPO</Link></li>
-                  <li><Link to="/services/ai-development" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">AI Development</Link></li>
-                  <li><Link to="/services/it-outsourcing" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Bespoke Software Development</Link></li>
+                  <li><Link to="/services" className="footer-link">All Services</Link></li>
+                  <li><Link to="/services/bpo" className="footer-link">BPO</Link></li>
+                  <li><Link to="/offshore-bookkeepers-australia" className="footer-link">Bookkeepers for Australian Practices</Link></li>
+                  <li><Link to="/offshore-accounting-staff-us-canada" className="footer-link">Accounting Staff for US & Canadian Firms</Link></li>
+                  <li><Link to="/dental-skin-clinic-staff-australia" className="footer-link">Staff for Australian Dental & Skin Clinics</Link></li>
+                  <li><Link to="/services/rpo" className="footer-link">RPO</Link></li>
+                  <li><Link to="/services/ai-development" className="footer-link">AI Development</Link></li>
+                  <li><Link to="/services/it-outsourcing" className="footer-link">Bespoke Software Development</Link></li>
                 </ul>
               </div>
               <div>
                 <h3 className="font-bold text-white/55 mb-6 tracking-widest uppercase text-[10px]">Platform</h3>
                 <ul className="space-y-3">
-                  <li><Link to="/about" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">About</Link></li>
-                  <li><Link to="/proof" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Proof</Link></li>
-                  <li><Link to="/trust" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Trust</Link></li>
-                  <li><Link to="/venture-studio" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Venture Studio</Link></li>
-                  <li><Link to="/blog" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Blog</Link></li>
-                  <li><Link to="/industries" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Industries</Link></li>
+                  <li><Link to="/about" className="footer-link">About</Link></li>
+                  <li><Link to="/proof" className="footer-link">Proof</Link></li>
+                  <li><Link to="/trust" className="footer-link">Trust</Link></li>
+                  <li><Link to="/venture-studio" className="footer-link">Venture Studio</Link></li>
+                  <li><Link to="/blog" className="footer-link">Blog</Link></li>
+                  <li><Link to="/industries" className="footer-link">Industries</Link></li>
                 </ul>
               </div>
               <div>
                 <h3 className="font-bold text-white/55 mb-6 tracking-widest uppercase text-[10px]">Resources</h3>
                 <ul className="space-y-3">
-                  <li><Link to="/contact" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Contact</Link></li>
-                  <li><Link to="/savings-calculator" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Savings Calculator</Link></li>
-                  <li><Link to="/proof" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Case Studies</Link></li>
-                  <li><Link to="/venture-studio" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">MVP Qualification</Link></li>
-                  <li><Link to="/privacy" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Privacy Policy</Link></li>
-                  <li><Link to="/trust" className="inline-block text-white/55 hover:text-white hover:translate-x-1 text-sm transition-all duration-200">Security & Compliance</Link></li>
+                  <li><Link to="/contact" className="footer-link">Contact</Link></li>
+                  <li><Link to="/savings-calculator" className="footer-link">Savings Calculator</Link></li>
+                  <li><Link to="/proof" className="footer-link">Case Studies</Link></li>
+                  <li><Link to="/venture-studio" className="footer-link">MVP Qualification</Link></li>
+                  <li><Link to="/privacy" className="footer-link">Privacy Policy</Link></li>
+                  <li><Link to="/trust" className="footer-link">Security & Compliance</Link></li>
                 </ul>
               </div>
             </div>

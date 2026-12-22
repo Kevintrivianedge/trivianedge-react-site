@@ -93,7 +93,6 @@ export const organizationSchema = {
   description: "Canada's #1 BPO & offshore software development platform",
   sameAs: [
     'https://www.linkedin.com/company/trivianedge',
-    'https://twitter.com/trivianedge',
   ],
   contactPoint: {
     '@type': 'ContactPoint',

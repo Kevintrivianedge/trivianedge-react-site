@@ -86,3 +86,10 @@ jobs:
       - name: Notify IndexNow (Bing, Yandex, Naver, Seznam, Yep)
         if: steps.release.outputs.current == 'true'
         run: node scripts/indexnow-submit.mjs
+
+      - name: SEO audit of the live site after deploy (report only)
+        if: steps.release.outputs.current == 'true'
+        continue-on-error: true
+        run: |
+          sleep 30
+          node scripts/seo-audit.mjs https://www.trivianedge.com --max=200

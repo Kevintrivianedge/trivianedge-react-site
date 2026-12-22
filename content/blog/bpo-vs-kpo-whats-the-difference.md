@@ -58,7 +58,7 @@ Software work sits on both sides. Routine QA execution or first-line application
 
 ## Cost and talent considerations
 
-Scale and cost are where the two models look most different. The global BPO market reached USD 328.4 billion in 2025 and is projected to grow at a 9.9% compound annual rate, according to [Grand View Research](https://www.grandviewresearch.com/industry-analysis/business-process-outsourcing-bpo-market). BPO is the larger, more mature market, and its scale is part of why per-task costs stay low.
+Scale and cost are where the two models look most different. The global BPO market reached USD 328.4 billion in 2025 and is projected to grow at a 9.9% compound annual rate, according to Grand View Research. BPO is the larger, more mature market, and its scale is part of why per-task costs stay low.
 
 KPO is a smaller market but a faster-growing one. Mordor Intelligence puts the global KPO market at roughly USD 88 billion in 2025 and expects it to expand at a compound annual rate near 19%, close to double the BPO pace. The same research places the Asia-Pacific region at about 45% of KPO demand, reflecting how much specialized talent is concentrated in markets like India.
 
