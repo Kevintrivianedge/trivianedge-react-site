@@ -54,7 +54,7 @@ TrivianEdge was founded in 2025 by Kevin Vaz, who has spent more than 20 years i
 ## Industries
 
 - [Industries overview](https://www.trivianedge.com/industries): All industry pages in one place.
-- [Logistics & Supply Chain](https://www.trivianedge.com/industries/logistics): Cross-timezone operations, dispatch, and documentation coverage.
+- [Logistics & Freight Forwarding](https://www.trivianedge.com/industries/logistics): Cross-timezone documentation, dispatch, tracking and EDI coverage for freight forwarders and logistics companies, with the Cargo Login case study.
 - [SaaS & Growth-Stage Companies](https://www.trivianedge.com/industries/saas-growth): Offshore outbound, growth, and engineering teams for scaling SaaS companies.
 - [Healthcare & Medtech](https://www.trivianedge.com/industries/healthcare-medtech): Compliance-aware software delivery and market-entry support for medtech products.
 - [Education](https://www.trivianedge.com/industries/education): Public-facing software, faculty portals, and operational systems for schools.
@@ -105,6 +105,8 @@ TrivianEdge was founded in 2025 by Kevin Vaz, who has spent more than 20 years i
   - [How a Virtual Receptionist Works for a Dental Clinic](https://www.trivianedge.com/blog/virtual-receptionist-for-dental-clinics): Tasks, hours from the Philippines and patient data controls for Australian dental clinics.
   - [Custom Software or Off-the-Shelf? How Small Businesses Decide](https://www.trivianedge.com/blog/custom-software-or-off-the-shelf): When a small business should build its own software and when a ready-made tool is enough.
   - [Adding an Offshore QA Engineer to Your Product Team](https://www.trivianedge.com/blog/adding-an-offshore-qa-engineer): What an offshore QA engineer does and how one fits into an existing product team.
+  - [Overnight Documentation Cover for Freight Forwarders](https://www.trivianedge.com/blog/overnight-documentation-cover-for-freight-forwarders): How an offshore documentation specialist keeps shipment paperwork moving overnight.
+  - [Which Logistics Back-Office Work Can Be Done Offshore?](https://www.trivianedge.com/blog/logistics-back-office-work-offshore): Documentation, dispatch support, tracking and EDI work that fits offshore, and what stays local.
   - All blog articles: https://www.trivianedge.com/blog/sitemap.xml
 - [Privacy Policy](https://www.trivianedge.com/privacy)
 - [Terms of Engagement](https://www.trivianedge.com/terms)

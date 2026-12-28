@@ -29,6 +29,8 @@ export interface CaseStudy {
   timeline: string;
   outcome: string;
   highlights: string[];
+  /** Full write-up of this case study on the blog, when there is one. */
+  writeUpPath?: string;
 }
 
 export interface Testimonial {
@@ -52,6 +54,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     timeline: 'Live in around 30 days, TrivianEdge\'s typical deployment time.',
     outcome: 'Overnight backlog stopped compounding into the next day, handoffs between shifts became a defined process instead of an ad hoc scramble, and daily operations became predictable enough that the team stopped starting each morning already behind.',
     highlights: ['Cross-timezone execution', 'Workflow cleanup', 'Ops-first delivery'],
+    writeUpPath: '/blog/cargo-login-case-study',
   },
   {
     client: 'Keynotive',
@@ -62,6 +65,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     timeline: 'Live in around 30 days, TrivianEdge\'s typical deployment time.',
     outcome: 'Outbound activity scaled without Keynotive building an in-house management layer for it: the offshore teams ran as an embedded extension of the existing growth function rather than a separate vendor relationship to manage.',
     highlights: ['Outbound scaling', 'Parallel teams', 'Low-overhead growth'],
+    writeUpPath: '/blog/keynotive-case-study',
   },
   {
     client: 'Hub-Flx',
@@ -72,6 +76,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     timeline: 'Engagement scoped and phased around the founder\'s product roadmap rather than a fixed calendar deadline.',
     outcome: 'Hub-Flx had a clearer, lower-drag path into the Middle East market: the operational groundwork for GCC entry was handled alongside the founder rather than left for them to figure out solo.',
     highlights: ['GCC expansion', 'Software rollout', 'Founder-led execution'],
+    writeUpPath: '/blog/hub-flx-case-study',
   },
   {
     client: 'Capricorn College',
