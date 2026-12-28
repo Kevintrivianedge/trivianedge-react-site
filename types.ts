@@ -142,6 +142,8 @@ export interface IndustryPageData {
   challenges: string[];
   howWeHelp: { service: string; description: string; href: string }[];
   relatedCaseStudyClient?: string;
+  /** Label for the closing call-to-action button; defaults to "Start the conversation". */
+  ctaLabel?: string;
   /** Blog articles and write-ups shown under "Related reading" on the industry page. */
   relatedReading?: { label: string; desc: string; to: string }[];
   commonRoles: string[];

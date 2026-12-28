@@ -155,7 +155,7 @@ const IndustryPage: React.FC = () => {
               <p className="text-muted">We'll scope a plan based on what you actually need.</p>
             </div>
             <Link to="/contact" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl font-bold premium-button whitespace-nowrap">
-              Start the conversation <ArrowRight className="w-4 h-4" />
+              {industry.ctaLabel ?? 'Start the conversation'} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
