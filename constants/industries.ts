@@ -21,6 +21,7 @@ export const INDUSTRIES: IndustryPageData[] = [
     ],
     keywords: 'freight forwarding outsourcing, freight forwarder back office, logistics outsourcing, supply chain BPO, offshore logistics operations, freight dispatch outsourcing, logistics back-office support, 24/7 logistics coverage',
     relatedCaseStudyClient: 'Cargo Login',
+    ctaLabel: 'Get a custom quote',
     commonRoles: ['Documentation & compliance specialists', 'Dispatch coordinators', 'Trucking operations leads', 'Customer support for shipment tracking', 'Data entry & EDI processing'],
     relatedReading: [
       { label: 'Cargo Login case study', desc: 'How a two-person team in the Philippines and Canada cleared an overnight documentation backlog.', to: '/blog/cargo-login-case-study' },

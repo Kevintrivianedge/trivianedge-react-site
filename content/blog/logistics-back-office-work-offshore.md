@@ -86,4 +86,4 @@ TrivianEdge handles hiring, contracts, payroll, compliance and equipment through
 
 TrivianEdge Inc. is a Canadian company headquartered in Toronto. It finds, hires and manages offshore staff and software teams for small and mid-sized businesses, with people in the Philippines, Vietnam, Sri Lanka, Turkey, South Africa and Costa Rica. Its founder, Kevin Vaz, has more than 20 years in outsourcing.
 
-See the roles we place on our [logistics and supply chain page](https://www.trivianedge.com/industries/logistics), or [tell us about your operation](https://www.trivianedge.com/contact).
+See the roles we place on our [logistics and freight forwarding page](https://www.trivianedge.com/industries/logistics), or [get a custom quote](https://www.trivianedge.com/contact).
