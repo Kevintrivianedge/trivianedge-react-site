@@ -285,7 +285,7 @@ const ProofPage: React.FC = () => {
 
           <div className="grid md:grid-cols-2 gap-6 mb-16">
             {CASE_STUDIES.map((study, idx) => (
-              <article key={study.client} id={study.client === 'Capricorn College' ? 'capricorn-college' : undefined} style={{ transitionDelay: `${idx * 80}ms` }} className="glass p-6 sm:p-8 rounded-[2rem] border-border reveal flex flex-col scroll-mt-28">
+              <article key={study.client} id={study.client === 'Capricorn College' ? 'capricorn-college' : `case-study-${study.client.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} style={{ transitionDelay: `${idx * 80}ms` }} className="glass p-6 sm:p-8 rounded-[2rem] border-border reveal flex flex-col scroll-mt-28">
                 <p className="text-xs font-bold uppercase tracking-widest text-cyan-600 mb-3">{study.sector}</p>
                 <h2 className="text-2xl font-bold mb-4">{study.client}</h2>
                 <div className="space-y-4 text-muted leading-relaxed text-sm md:text-base">
@@ -304,6 +304,11 @@ const ProofPage: React.FC = () => {
                     </span>
                   ))}
                 </div>
+                {study.writeUpPath && (
+                  <Link to={study.writeUpPath} className="text-cyan-600 text-sm font-bold hover:underline mt-4 inline-flex items-center gap-1">
+                    Read the full {study.client} case study <ArrowRight className="w-3 h-3" />
+                  </Link>
+                )}
                 {(() => {
                   const industry = INDUSTRIES.find(i => i.relatedCaseStudyClient === study.client);
                   return industry ? (

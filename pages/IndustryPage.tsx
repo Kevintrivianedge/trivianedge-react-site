@@ -121,11 +121,15 @@ const IndustryPage: React.FC = () => {
 
           {caseStudy && (
             <div className="glass p-8 md:p-10 rounded-[2rem] border-border mb-16 reveal">
-              <p className="text-xs font-bold uppercase tracking-widest text-cyan-600 mb-3">Related case study</p>
-              <h2 className="text-2xl font-bold mb-3">{caseStudy.client}</h2>
-              <p className="text-muted leading-relaxed mb-4">{caseStudy.outcome}</p>
-              <Link to="/proof" className="inline-flex items-center gap-2 text-cyan-600 font-semibold hover:underline">
-                Read the full case study <ArrowRight className="w-4 h-4" />
+              <p className="text-xs font-bold uppercase tracking-widest text-cyan-600 mb-3">Client case study</p>
+              <h2 className="text-2xl font-bold mb-4">{caseStudy.client}</h2>
+              <div className="space-y-3 text-muted leading-relaxed mb-5">
+                <p><strong className="text-text">Challenge:</strong> {caseStudy.challenge}</p>
+                <p><strong className="text-text">Team:</strong> {caseStudy.team}</p>
+                <p><strong className="text-text">Result:</strong> {caseStudy.outcome}</p>
+              </div>
+              <Link to={caseStudy.writeUpPath ?? '/proof'} className="inline-flex items-center gap-2 text-cyan-600 font-semibold hover:underline">
+                Read the {caseStudy.client} case study <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           )}
@@ -135,6 +139,10 @@ const IndustryPage: React.FC = () => {
             <h2 className="text-3xl font-bold mb-10 text-center">Frequently asked questions</h2>
             <Accordion items={industry.faqs} />
           </div>
+
+          {industry.relatedReading && industry.relatedReading.length > 0 && (
+            <RelatedLinks title="Related reading" links={industry.relatedReading} />
+          )}
 
           <RelatedLinks
             title="Other industries"

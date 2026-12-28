@@ -142,6 +142,8 @@ export interface IndustryPageData {
   challenges: string[];
   howWeHelp: { service: string; description: string; href: string }[];
   relatedCaseStudyClient?: string;
+  /** Blog articles and write-ups shown under "Related reading" on the industry page. */
+  relatedReading?: { label: string; desc: string; to: string }[];
   commonRoles: string[];
   faqs: { question: string; answer: string }[];
   /** Meta keywords tag for this industry page. */

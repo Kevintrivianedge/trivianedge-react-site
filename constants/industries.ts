@@ -4,10 +4,10 @@ export const INDUSTRIES: IndustryPageData[] = [
   {
     slug: 'logistics',
     name: 'Logistics & Supply Chain',
-    metaTitle: 'Logistics & Supply Chain Outsourcing | TrivianEdge',
+    metaTitle: 'Logistics & Freight Forwarding Outsourcing | TrivianEdge',
     tagline: 'Coverage that follows the freight, not the office hours.',
-    metaDescription: 'Cross-timezone BPO, RPO, and bespoke software delivery for logistics and supply chain companies. Documentation, dispatch, and tracking coverage that keeps moving overnight.',
-    description: 'Logistics does not stop when your local team logs off. Documentation, dispatch, and exception handling keep moving overnight, and the businesses that handle that well are the ones that built cross-timezone coverage on purpose instead of hiring more people in the same timezone and hoping for the best.',
+    metaDescription: 'Offshore back-office teams for freight forwarders and logistics companies: documentation, dispatch, tracking and EDI coverage that keeps moving overnight.',
+    description: 'Logistics does not stop when your local team logs off. For freight forwarders, trucking operators and supply chain teams, documentation, dispatch, and exception handling keep moving overnight, and the businesses that handle that well are the ones that built cross-timezone coverage on purpose instead of hiring more people in the same timezone and hoping for the best.',
     challenges: [
       'Work queues up overnight when the home-market team goes offline',
       'Documentation and compliance paperwork falls behind shipment volume',
@@ -19,10 +19,16 @@ export const INDUSTRIES: IndustryPageData[] = [
       { service: 'RPO', description: 'Hire dedicated logistics coordinators and ops leads directly onto your team when a function needs to be a permanent hire, not an outsourced one.', href: '/services/rpo' },
       { service: 'IT Outsourcing', description: 'Custom dispatch, tracking, or EDI integration tooling built by an offshore engineering team that understands logistics workflows.', href: '/services/it-outsourcing' },
     ],
-    keywords: 'logistics outsourcing, supply chain BPO, offshore logistics operations, freight dispatch outsourcing, logistics back-office support, 24/7 logistics coverage',
+    keywords: 'freight forwarding outsourcing, freight forwarder back office, logistics outsourcing, supply chain BPO, offshore logistics operations, freight dispatch outsourcing, logistics back-office support, 24/7 logistics coverage',
     relatedCaseStudyClient: 'Cargo Login',
     commonRoles: ['Documentation & compliance specialists', 'Dispatch coordinators', 'Trucking operations leads', 'Customer support for shipment tracking', 'Data entry & EDI processing'],
+    relatedReading: [
+      { label: 'Cargo Login case study', desc: 'How a two-person team in the Philippines and Canada cleared an overnight documentation backlog.', to: '/blog/cargo-login-case-study' },
+      { label: 'Overnight documentation cover for freight forwarders', desc: 'What an overnight documentation specialist handles and how the morning handoff works.', to: '/blog/overnight-documentation-cover-for-freight-forwarders' },
+      { label: 'Which logistics back-office work can be done offshore?', desc: 'Documentation, dispatch support, tracking and EDI, and what stays with your local team.', to: '/blog/logistics-back-office-work-offshore' },
+    ],
     faqs: [
+      { question: 'Do you work with freight forwarders?', answer: 'Yes. We place documentation and compliance specialists, dispatch coordinators, shipment tracking support and EDI data entry staff for freight forwarders and other logistics companies. They work in your systems and report to your managers. Our Cargo Login engagement is an example: see the case study for how it worked.' },
       { question: 'Can TrivianEdge cover overnight logistics operations?', answer: 'Yes: this is one of our most common logistics engagements. We build blended coverage models, typically pairing an offshore specialist for overnight continuity with a home-market operator for handoffs, so work keeps moving instead of queuing up until the next shift.' },
       { question: 'Do you have experience with logistics-specific workflows?', answer: 'Yes. Our Cargo Login engagement involved documentation continuity and trucking-side workflow ownership across a cross-timezone team: see the full case study for what that looked like in practice.' },
       { question: 'Can you build custom logistics software, not just staff a team?', answer: 'Yes. Our IT outsourcing and bespoke software team builds dispatch, tracking, and integration tooling alongside the operations team, so the process and the software supporting it are built by people who understand both.' },
