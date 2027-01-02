@@ -17,6 +17,8 @@ import PlainFaqs from '../components/PlainFaqs';
 import { API_ENDPOINTS } from '../constants/api';
 import { metaLeadFields, trackMetaLead } from '../utils/metaPixel';
 import { getCsrfToken } from '../utils/csrf';
+import { useTurnstile } from '../hooks/useTurnstile';
+import HoneypotField, { HONEYPOT_NAME } from '../components/HoneypotField';
 import { BOOKING_URL } from '../constants';
 import { SEO_CONFIG, breadcrumbSchema, buildWebPageSchema } from '../utils/seo';
 
@@ -52,6 +54,10 @@ const SavingsCalculatorPage: React.FC = () => {
   const [leadSubmitting, setLeadSubmitting] = useState(false);
   const [leadSubmitted, setLeadSubmitted] = useState(false);
   const [leadError, setLeadError] = useState<string | null>(null);
+  const [trap, setTrap] = useState('');
+  // Cloudflare's script loads once the visitor starts on the form.
+  const [engaged, setEngaged] = useState(false);
+  const turnstile = useTurnstile('savings_calculator', engaged);
 
   const { annualCost, offshoreCost, annualSavings, threeYearSavings } = useMemo(() => {
     const totalLocalCost = Math.max(0, costPerHire) * Math.max(0, hireCount);
@@ -98,6 +104,7 @@ const SavingsCalculatorPage: React.FC = () => {
     const metaFields = metaLeadFields();
 
     try {
+      const turnstileToken = await turnstile.getToken();
       const response = await fetch(API_ENDPOINTS.INQUIRY, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -109,6 +116,8 @@ const SavingsCalculatorPage: React.FC = () => {
           timeline: '2-4 weeks',
           ...metaFields,
           csrf_token: getCsrfToken(),
+          turnstile_token: turnstileToken,
+          [HONEYPOT_NAME]: trap,
           message: `Savings calculator result, role: ${roleType}, hires: ${hireCount}, current annual cost per hire: ${formatCurrency(costPerHire)}. Estimated offshore cost: ${formatCurrency(offshoreCost)}/yr. Estimated savings: ${formatCurrency(annualSavings)}/yr (${formatCurrency(threeYearSavings)} over 3 years).`,
         }),
       });
@@ -125,6 +134,7 @@ const SavingsCalculatorPage: React.FC = () => {
       console.error('[SavingsCalculatorPage] submission error:', err);
       setLeadError('Unable to submit right now. Please try again or email kevin.v@trivianedge.com.');
     } finally {
+      turnstile.reset();
       setLeadSubmitting(false);
     }
   };
@@ -316,7 +326,7 @@ const SavingsCalculatorPage: React.FC = () => {
                     <h2 className="text-lg font-bold text-text">Get the full breakdown emailed to you</h2>
                   </div>
                   <p className="text-muted text-sm mb-6">No spam. Just this estimate, in writing, from a real person.</p>
-                  <form onSubmit={handleLeadSubmit} className="grid sm:grid-cols-3 gap-3">
+                  <form onSubmit={handleLeadSubmit} onFocus={() => setEngaged(true)} className="grid sm:grid-cols-3 gap-3">
                     <input
                       type="text"
                       required
@@ -344,6 +354,8 @@ const SavingsCalculatorPage: React.FC = () => {
                       aria-label="Email"
                       className="w-full bg-background border border-border rounded-2xl px-4 py-3 text-sm text-text placeholder:text-muted/70 focus:outline-none focus:border-cyan-500/40 transition-colors"
                     />
+                    <HoneypotField id="calc-company-website" value={trap} onChange={setTrap} />
+                    {turnstile.enabled && <div ref={turnstile.containerRef} className="sm:col-span-3 empty:hidden" />}
                     <button
                       type="submit"
                       disabled={leadSubmitting}

@@ -32,4 +32,5 @@ invocation_logs = true
 # wrangler secret put CRM_WEBHOOK_URL
 # wrangler secret put CRM_WEBHOOK_SIGNING_SECRET
 # wrangler secret put ADMIN_API_TOKEN
+# wrangler secret put TURNSTILE_SECRET_KEY   (bot check on forms and chat)
 # Then deploy: npm run build && wrangler deploy

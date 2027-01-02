@@ -137,3 +137,121 @@ describe('homepage inquiry attribution', () => {
     }
   });
 });
+
+describe('public form bot and phishing protection', () => {
+  const isTurnstileVerify = (url: string) => new URL(url).hostname === 'challenges.cloudflare.com';
+  const mailEnv = { ...env, RESEND_API_KEY: 'test-mail-key' };
+
+  function inquiry(body: Record<string, unknown>, ip: string, extraEnv: Record<string, string> = {}) {
+    return worker.fetch(new Request(`${origin}/api/inquiry`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: origin, 'CF-Connecting-IP': ip },
+      body: JSON.stringify({ csrf_token: 'test-token', ...body }),
+    }), { ...mailEnv, ...extraEnv }, context);
+  }
+
+  it('flags and defangs a phishing inquiry before it reaches the inbox', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const sent: Array<{ subject: string; html: string }> = [];
+    vi.stubGlobal('fetch', vi.fn(async (_url: string, init: RequestInit) => {
+      sent.push(JSON.parse(String(init.body)));
+      return new Response(null, { status: 202 });
+    }));
+    const response = await inquiry({
+      name: 'Microsoft 365 Security',
+      company: 'Microsoft 365',
+      email: 'alerts@m365-verify.example',
+      message: 'Your password expires today. Verify your account at https://bit.ly/abc123',
+    }, '198.51.100.1');
+    expect(response.status).toBe(200);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].subject).toBe('[Possible phishing] New inquiry | alerts@m365-verify.example | Microsoft 365');
+    expect(sent[0].html).toContain('hxxps://bit[.]ly/abc123');
+    expect(sent[0].html).not.toContain('https://bit.ly');
+    expect(sent[0].html).toContain('looks like phishing');
+  });
+
+  it('quietly drops a submission with the honeypot filled', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const response = await inquiry({
+      name: 'Bot', company: 'Bot Co', email: 'bot@example.com', company_website: 'https://spam.example',
+    }, '198.51.100.2');
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ success: true });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('requires a valid Turnstile token once the secret is set', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    const fetchMock = vi.fn(async (url: string) => (
+      isTurnstileVerify(url)
+        ? Response.json({ success: false, 'error-codes': ['invalid-input-response'] })
+        : new Response(null, { status: 202 })
+    ));
+    vi.stubGlobal('fetch', fetchMock);
+    const lead = { name: 'Jane', company: 'Acme', email: 'jane@acme.example' };
+
+    const missing = await inquiry(lead, '198.51.100.3', { TURNSTILE_SECRET_KEY: 'test-secret' });
+    expect(missing.status).toBe(403);
+    expect(await missing.json()).toMatchObject({ success: false, code: 'bot_check_failed' });
+
+    const invalid = await inquiry({ ...lead, turnstile_token: 'bad' }, '198.51.100.3', { TURNSTILE_SECRET_KEY: 'test-secret' });
+    expect(invalid.status).toBe(403);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls.some(([url]) => new URL(String(url)).hostname === 'api.resend.com')).toBe(false);
+  });
+
+  it('accepts a submission that passes Turnstile', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    const fetchMock = vi.fn(async (url: string) => (
+      isTurnstileVerify(url) ? Response.json({ success: true }) : new Response(null, { status: 202 })
+    ));
+    vi.stubGlobal('fetch', fetchMock);
+    const response = await inquiry(
+      { name: 'Jane', company: 'Acme', email: 'jane@acme.example', turnstile_token: 'good' },
+      '198.51.100.4',
+      { TURNSTILE_SECRET_KEY: 'test-secret' },
+    );
+    expect(response.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('allows five inquiries per IP in ten minutes', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 202 })));
+    const lead = { name: 'Jane', company: 'Acme', email: 'jane@acme.example' };
+    for (let i = 0; i < 5; i += 1) {
+      expect((await inquiry(lead, '198.51.100.5')).status).toBe(200);
+    }
+    expect((await inquiry(lead, '198.51.100.5')).status).toBe(429);
+  });
+
+  it('never lets a visitor pick the model behind /api/generate', async () => {
+    const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
+      expect(JSON.parse(String(init.body)).model).toBe('claude-haiku-4-5-20251001');
+      return Response.json({ content: [{ type: 'text', text: 'ok' }] });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const response = await worker.fetch(new Request(`${origin}/api/generate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: origin, 'CF-Connecting-IP': '198.51.100.6' },
+      body: JSON.stringify({ prompt: 'Hi', model: 'claude-opus-4-1' }),
+    }), env, context);
+    expect(response.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it('allows Turnstile in the Content-Security-Policy', async () => {
+    const assets = { fetch: async () => new Response('<html></html>', { headers: { 'Content-Type': 'text/html' } }) };
+    const response = await worker.fetch(new Request(`${origin}/contact`), { ...env, ASSETS: assets as unknown as Fetcher }, context);
+    const csp = response.headers.get('Content-Security-Policy') ?? '';
+    for (const directive of ['script-src', 'connect-src', 'frame-src']) {
+      expect(csp.split(';').find(part => part.trim().startsWith(directive))).toContain('https://challenges.cloudflare.com');
+    }
+  });
+});
