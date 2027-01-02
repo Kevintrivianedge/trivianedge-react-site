@@ -45,6 +45,10 @@ jobs:
         run: npm run test
 
       - name: Build
+        env:
+          # Public Turnstile site key (repository variable, not a secret).
+          # Empty until Kevin creates it; forms then work without the widget.
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
         run: npm run build
 
       - name: SEO audit of the live site (pull requests, report only)

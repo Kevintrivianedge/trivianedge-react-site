@@ -5,6 +5,16 @@ import { BLOG_POSTS } from '../constants/blogPosts';
 const existingBlogPaths = new Set(BLOG_POSTS.map(post => `/blog/${encodeURIComponent(post.slug ?? post.id)}`));
 
 import { buildChatInstructions } from './chat-instructions';
+import {
+  assessSubmission,
+  defangLinks,
+  isHoneypotTripped,
+  plainSubjectPart,
+  submissionWarningHtml,
+  turnstileErrorMessage,
+  verifyTurnstile,
+  type SubmissionAssessment,
+} from './formSafety';
 
 export interface Env {
   ANTHROPIC_API_KEY: string;
@@ -27,6 +37,9 @@ export interface Env {
   META_CAPI_TOKEN?: string;
   // Optional: Events Manager > Test events code, to verify CAPI before launch.
   META_CAPI_TEST_EVENT_CODE?: string;
+  // Cloudflare Turnstile secret (wrangler secret put TURNSTILE_SECRET_KEY).
+  // While unset, the bot check is skipped with a warning so forms keep working.
+  TURNSTILE_SECRET_KEY?: string;
 }
 
 import { negotiateMarkdown } from './markdown';
@@ -69,30 +82,37 @@ const RATE_LIMIT_WINDOW_MS = 60_000; // 1 minute
 const RATE_LIMIT_KV_PREFIX = 'rate_limit';
 const RATE_LIMIT_KV_TTL_SECONDS = Math.ceil(RATE_LIMIT_WINDOW_MS / 1000) + 60;
 
-// Endpoint-specific rate limit configurations: (requests per minute per IP)
-const ENDPOINT_RATE_LIMITS: Record<string, number> = {
-  '/api/chat': 5,                    // High resource cost (LLM inference)
-  '/api/generate': 5,                // High resource cost (LLM inference)
-  '/api/venture/submit': 5,          // High resource cost + CRM webhook
-  '/api/inquiry': 20,                // Standard: form submission
-  '/api/early-access': 20,           // Standard: form submission
-  '/api/analytics/events': 20,       // Standard: telemetry
-  '/api/admin/venture-stats': 10,    // Admin endpoint: moderate
-  'default': 20,                     // Catch-all for new endpoints
+// Endpoint-specific rate limits per IP. Forms that email Kevin get a long
+// window (5 per 10 minutes) so a bot can't flood the inbox.
+type RateLimit = { limit: number; windowMs: number };
+const FORM_WINDOW_MS = 10 * 60_000; // 10 minutes
+const ENDPOINT_RATE_LIMITS: Record<string, RateLimit> = {
+  '/api/chat': { limit: 5, windowMs: RATE_LIMIT_WINDOW_MS },               // High resource cost (LLM inference)
+  '/api/generate': { limit: 5, windowMs: RATE_LIMIT_WINDOW_MS },           // High resource cost (LLM inference)
+  '/api/venture/submit': { limit: 5, windowMs: FORM_WINDOW_MS },           // Emails Kevin + CRM webhook
+  '/api/inquiry': { limit: 5, windowMs: FORM_WINDOW_MS },                  // Emails Kevin
+  '/api/early-access': { limit: 5, windowMs: FORM_WINDOW_MS },             // Emails Kevin
+  '/api/analytics/events': { limit: 20, windowMs: RATE_LIMIT_WINDOW_MS },  // Standard: telemetry
+  '/api/admin/venture-stats': { limit: 10, windowMs: RATE_LIMIT_WINDOW_MS }, // Admin endpoint: moderate
+  'default': { limit: 20, windowMs: RATE_LIMIT_WINDOW_MS },                // Catch-all for new endpoints
 };
 
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+const RATE_LIMIT_MEMORY_MAX_KEYS = 5000;
 const textEncoder = new TextEncoder();
 
-function getEndpointLimit(pathname: string): number {
+function getEndpointLimit(pathname: string): RateLimit {
   return ENDPOINT_RATE_LIMITS[pathname] ?? ENDPOINT_RATE_LIMITS['default'];
 }
 
-function isRateLimitedInMemory(key: string, limit: number): boolean {
+function isRateLimitedInMemory(key: string, { limit, windowMs }: RateLimit): boolean {
   const now = Date.now();
+  if (rateLimitMap.size > RATE_LIMIT_MEMORY_MAX_KEYS) {
+    for (const [k, v] of rateLimitMap) if (now >= v.resetAt) rateLimitMap.delete(k);
+  }
   const entry = rateLimitMap.get(key);
   if (!entry || now >= entry.resetAt) {
-    rateLimitMap.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    rateLimitMap.set(key, { count: 1, resetAt: now + windowMs });
     return false;
   }
   entry.count += 1;
@@ -122,22 +142,24 @@ async function hashIdentifier(value: string): Promise<string> {
 }
 
 async function isRateLimited(ip: string, pathname: string, env: Env): Promise<boolean> {
-  const limit = getEndpointLimit(pathname);
+  const rule = getEndpointLimit(pathname);
 
   if (env.ANALYTICS_KV) {
-    const bucket = Math.floor(Date.now() / RATE_LIMIT_WINDOW_MS);
+    const bucket = Math.floor(Date.now() / rule.windowMs);
     const hashedIp = await hashIdentifier(ip || 'unknown');
     // Include endpoint in key for per-endpoint limiting
     const key = `${RATE_LIMIT_KV_PREFIX}:${bucket}:${pathname}:${hashedIp}`;
     const currentRaw = await env.ANALYTICS_KV.get(key);
     const current = currentRaw ? Number.parseInt(currentRaw, 10) : 0;
     const next = Number.isFinite(current) ? current + 1 : 1;
-    await env.ANALYTICS_KV.put(key, String(next), { expirationTtl: RATE_LIMIT_KV_TTL_SECONDS });
-    return next > limit;
+    await env.ANALYTICS_KV.put(key, String(next), {
+      expirationTtl: Math.max(RATE_LIMIT_KV_TTL_SECONDS, Math.ceil(rule.windowMs / 1000) + 60),
+    });
+    return next > rule.limit;
   }
 
   const memKey = `${pathname}:${ip}`;
-  return isRateLimitedInMemory(memKey, limit);
+  return isRateLimitedInMemory(memKey, rule);
 }
 
 async function parseJsonBody<T>(request: Request): Promise<{ ok: true; data: T } | { ok: false; error: string }> {
@@ -374,6 +396,46 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
+/** Visitor-typed text for an email body: links made unclickable, then HTML-escaped. */
+function safeCell(value: string): string {
+  return escapeHtml(defangLinks(value));
+}
+
+/**
+ * Runs the Turnstile bot check for a public endpoint. Returns a ready error
+ * Response when the visitor should be turned away, or null to carry on.
+ */
+async function rejectIfBot(
+  request: Request,
+  env: Env,
+  token: unknown,
+  headers: Record<string, string>,
+): Promise<Response | null> {
+  const result = await verifyTurnstile(token, env.TURNSTILE_SECRET_KEY, request.headers.get('CF-Connecting-IP'));
+  if (result.ok) return null;
+  return new Response(
+    JSON.stringify({ success: false, error: turnstileErrorMessage(result.reason), code: 'bot_check_failed' }),
+    {
+      status: result.reason === 'verify-unavailable' ? 503 : 403,
+      headers: { ...headers, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    },
+  );
+}
+
+/** A filled honeypot: answer like a success so the bot moves on, and drop the submission. */
+function honeypotResponse(endpoint: string, headers: Record<string, string>, extra: Record<string, unknown> = {}): Response {
+  console.warn({ event: 'honeypot_tripped', endpoint });
+  return new Response(JSON.stringify({ success: true, ...extra }), {
+    status: 200,
+    headers: { ...headers, 'Content-Type': 'application/json' },
+  });
+}
+
+/** Subject for an emailed submission: flag first, then who sent it, never trusting the company field alone. */
+function submissionSubject(assessment: SubmissionAssessment, label: string, email: string, company: string): string {
+  return `${assessment.subjectPrefix}${label} | ${plainSubjectPart(email, 100, false)} | ${plainSubjectPart(company, 60)}`;
+}
+
 // RFC 5321-compliant email validator, rejects consecutive dots, leading/trailing
 // dots in local part, and missing TLD while staying dependency-free.
 const EMAIL_RE = /^(?:[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*)@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/;
@@ -400,6 +462,8 @@ type VentureSubmissionBody = {
   locale?: string;
   timezone?: string;
   csrf_token?: string;
+  turnstile_token?: string;
+  company_website?: string;
 };
 
 type CrmWebhookPayload = {
@@ -457,13 +521,15 @@ async function sendVentureSubmissionEmail(env: Env, payload: {
     return { attempted: false, success: false, error: 'RESEND_API_KEY not configured' };
   }
 
-  const safeName = escapeHtml(payload.name);
+  const formJson = JSON.stringify(payload.form, null, 2);
+  const assessment = assessSubmission([payload.name, payload.company, payload.tier, payload.locale, payload.timezone, formJson]);
+  const safeName = safeCell(payload.name);
   const safeEmail = escapeHtml(payload.email);
-  const safeCompany = escapeHtml(payload.company);
-  const safeTier = escapeHtml(payload.tier);
-  const safeLocale = escapeHtml(payload.locale);
-  const safeTimezone = escapeHtml(payload.timezone);
-  const safeFormJson = escapeHtml(JSON.stringify(payload.form, null, 2));
+  const safeCompany = safeCell(payload.company);
+  const safeTier = safeCell(payload.tier);
+  const safeLocale = safeCell(payload.locale);
+  const safeTimezone = safeCell(payload.timezone);
+  const safeFormJson = safeCell(formJson);
   const safePrimaryUrl = escapeHtml(payload.booking.primaryUrl);
   const safeFallbackUrl = escapeHtml(payload.booking.fallbackUrl);
 
@@ -476,8 +542,9 @@ async function sendVentureSubmissionEmail(env: Env, payload: {
     body: JSON.stringify({
       from: 'TrivianEdge Venture Studio <venture@trivianedge.com>',
       to: ['kevin.v@trivianedge.com'],
-      subject: `New Venture Studio Submission | ${safeCompany}`,
+      subject: submissionSubject(assessment, 'New Venture Studio Submission', payload.email, payload.company),
       html: `
+        ${submissionWarningHtml(assessment)}
         <h2>New Venture Studio Submission</h2>
         <table cellpadding="8" style="border-collapse:collapse">
           <tr><td><strong>Founder</strong></td><td>${safeName}</td></tr>
@@ -498,11 +565,13 @@ async function sendVentureSubmissionEmail(env: Env, payload: {
   });
 
   if (!resendRes.ok) {
+    // Provider details stay in the logs; this result is returned to the browser.
+    console.error('[Trivian Worker] Venture email error:', resendRes.status);
     return {
       attempted: true,
       success: false,
       status: resendRes.status,
-      error: await resendRes.text(),
+      error: 'Email notification failed',
     };
   }
 
@@ -1124,6 +1193,7 @@ function buildBookingLinks(name: string, email: string, locale?: string, timezon
 //   - Microsoft Clarity (analytics + session replay)
 //   - Open-Meteo (weather)
 //   - Trustpilot (TrustBox review-collector widget on the Trust page)
+//   - Cloudflare Turnstile (bot check on the public forms and chat)
 //   - Anthropic API (proxied through the worker, never called from browser)
 // CookieYes was removed (see src/cookieConsent.ts) in favour of a self-hosted,
 // open-source consent banner (vanilla-cookieconsent) that ships as part of
@@ -1134,9 +1204,9 @@ function buildBookingLinks(name: string, email: string, locale?: string, timezon
 // ---------------------------------------------------------------------------
 const CSP_HEADER =
   "default-src 'self'; " +
-  "script-src 'self' https://www.googletagmanager.com https://connect.facebook.net https://static.cloudflareinsights.com https://*.clarity.ms https://widget.trustpilot.com https://cdn-cookieyes.com; " +
-  "connect-src 'self' https://api.open-meteo.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://connect.facebook.net https://www.facebook.com https://cloudflareinsights.com https://*.clarity.ms https://widget.trustpilot.com https://cdn-cookieyes.com; " +
-  "frame-src https://widget.trustpilot.com https://www.youtube-nocookie.com; " +
+  "script-src 'self' https://www.googletagmanager.com https://connect.facebook.net https://static.cloudflareinsights.com https://*.clarity.ms https://widget.trustpilot.com https://cdn-cookieyes.com https://challenges.cloudflare.com; " +
+  "connect-src 'self' https://api.open-meteo.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://connect.facebook.net https://www.facebook.com https://cloudflareinsights.com https://*.clarity.ms https://widget.trustpilot.com https://cdn-cookieyes.com https://challenges.cloudflare.com; " +
+  "frame-src https://widget.trustpilot.com https://www.youtube-nocookie.com https://challenges.cloudflare.com; " +
   "img-src 'self' data: https:; " +
   "font-src 'self'; " +
   "style-src 'self' 'unsafe-inline'; " +
@@ -1502,6 +1572,7 @@ function badRequest(error: string, corsHeaders: Record<string, string>): Respons
 // size of what gets stored/emailed per request.
 const MAX_FIELD_LENGTH = 300;
 const MAX_FREEFORM_LENGTH = 5000;
+const MAX_VENTURE_FORM_JSON_LENGTH = 20_000;
 
 function capLength(value: string, max: number): string {
   return value.length > max ? value.slice(0, max) : value;
@@ -1520,6 +1591,7 @@ async function handleChat(request: Request, env: Env, corsHeaders: Record<string
     message: string;
     history?: AnthropicMessage[];
     csrf_token?: string;
+    turnstile_token?: string;
   }>(request);
 
   if (!parsed.ok) {
@@ -1554,6 +1626,10 @@ async function handleChat(request: Request, env: Env, corsHeaders: Record<string
       headers: { ...corsHeaders, 'Content-Type': 'application/json', 'X-CSRF-Token': csrfResult.newToken },
     });
   }
+
+  // Each message is a paid model call, so it needs a fresh bot-check token.
+  const botCheck = await rejectIfBot(request, env, body.turnstile_token, { ...corsHeaders, 'X-CSRF-Token': csrfResult.newToken });
+  if (botCheck) return botCheck;
 
   const messages: AnthropicMessage[] = [...history,
     { role: 'user', content: message },
@@ -1593,7 +1669,7 @@ async function handleChat(request: Request, env: Env, corsHeaders: Record<string
 }
 
 async function handleGenerate(request: Request, env: Env, corsHeaders: Record<string, string>): Promise<Response> {
-  const parsed = await parseJsonBody<{ prompt: string; model?: string }>(request);
+  const parsed = await parseJsonBody<{ prompt: string; turnstile_token?: string }>(request);
   if (!parsed.ok) {
     return new Response(JSON.stringify({ error: parsed.error }), {
       status: 400,
@@ -1604,12 +1680,17 @@ async function handleGenerate(request: Request, env: Env, corsHeaders: Record<st
   const body = parsed.data;
 
   const prompt = typeof body.prompt === 'string' ? body.prompt : '';
-  const model =
-    typeof body.model === 'string' && body.model ? body.model : ANTHROPIC_DEFAULT_MODEL;
+  // The model is fixed server-side: letting a visitor pick one would let them
+  // run the most expensive model on TrivianEdge's API key.
+  const model = ANTHROPIC_DEFAULT_MODEL;
 
+  if (!prompt.trim()) return badRequest('Enter a prompt.', corsHeaders);
   if (prompt.length > MAX_GENERATE_PROMPT_LENGTH) {
     return badRequest(`Prompt too long (max ${MAX_GENERATE_PROMPT_LENGTH} characters).`, corsHeaders);
   }
+
+  const botCheck = await rejectIfBot(request, env, body.turnstile_token, corsHeaders);
+  if (botCheck) return botCheck;
 
   const anthropicRes = await fetch(ANTHROPIC_API_BASE, {
     method: 'POST',
@@ -1640,7 +1721,7 @@ async function handleGenerate(request: Request, env: Env, corsHeaders: Record<st
   });
 }
 async function handleEarlyAccess(request: Request, env: Env, corsHeaders: Record<string, string>): Promise<Response> {
-  const parsed = await parseJsonBody<{ company?: string; email?: string; size?: string; csrf_token?: string }>(request);
+  const parsed = await parseJsonBody<{ company?: string; email?: string; size?: string; csrf_token?: string; turnstile_token?: string }>(request);
   if (!parsed.ok) {
     return new Response(JSON.stringify({ success: false, error: parsed.error }), {
       status: 400,
@@ -1649,6 +1730,7 @@ async function handleEarlyAccess(request: Request, env: Env, corsHeaders: Record
   }
 
   const body = parsed.data;
+  if (isHoneypotTripped(body)) return honeypotResponse('early-access', corsHeaders);
 
   // Validate and rotate CSRF token
   const csrfResult = await validateAndRotateCsrfToken(body.csrf_token as string | null, env);
@@ -1658,6 +1740,9 @@ async function handleEarlyAccess(request: Request, env: Env, corsHeaders: Record
       headers: { ...corsHeaders, 'Content-Type': 'application/json', 'X-CSRF-Token': csrfResult.newToken },
     });
   }
+
+  const botCheck = await rejectIfBot(request, env, body.turnstile_token, { ...corsHeaders, 'X-CSRF-Token': csrfResult.newToken });
+  if (botCheck) return botCheck;
 
   const company = capLength(typeof body.company === 'string' ? body.company.trim() : '', MAX_FIELD_LENGTH);
   const email = capLength(typeof body.email === 'string' ? body.email.trim() : '', MAX_FIELD_LENGTH);
@@ -1680,10 +1765,11 @@ async function handleEarlyAccess(request: Request, env: Env, corsHeaders: Record
 
   // Send notification email via Resend API
   if (env.RESEND_API_KEY) {
-    // HTML-escape all user-supplied values before interpolating into the email body.
-    const safeCompany = escapeHtml(company);
+    // Defang links and HTML-escape all user-supplied values before they go into the email.
+    const assessment = assessSubmission([company, size]);
+    const safeCompany = safeCell(company);
     const safeEmail = escapeHtml(email);
-    const safeSize = escapeHtml(size);
+    const safeSize = safeCell(size);
 
     const resendRes = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -1694,8 +1780,9 @@ async function handleEarlyAccess(request: Request, env: Env, corsHeaders: Record
       body: JSON.stringify({
         from: 'Trivian Aria <aria@trivianedge.com>',
         to: ['kevin.v@trivianedge.com'],
-        subject: `New Early Access Request | ${safeCompany}`,
+        subject: submissionSubject(assessment, 'New Early Access Request', email, company),
         html: `
+          ${submissionWarningHtml(assessment)}
           <h2>New Early Access Request</h2>
           <table cellpadding="8" style="border-collapse:collapse">
             <tr><td><strong>Company</strong></td><td>${safeCompany}</td></tr>
@@ -1736,6 +1823,7 @@ async function handleInquiry(request: Request, env: Env, corsHeaders: Record<str
     budget?: string;
     message?: string;
     csrf_token?: string;
+    turnstile_token?: string;
     meta_event_id?: string;
   }>(request);
   if (!parsed.ok) {
@@ -1746,6 +1834,7 @@ async function handleInquiry(request: Request, env: Env, corsHeaders: Record<str
   }
 
   const body = parsed.data;
+  if (isHoneypotTripped(body)) return honeypotResponse('inquiry', corsHeaders, { inquiryId: crypto.randomUUID() });
 
   // Validate and rotate CSRF token
   const csrfResult = await validateAndRotateCsrfToken(body.csrf_token as string | null, env);
@@ -1755,6 +1844,9 @@ async function handleInquiry(request: Request, env: Env, corsHeaders: Record<str
       headers: { ...corsHeaders, 'Content-Type': 'application/json', 'X-CSRF-Token': csrfResult.newToken },
     });
   }
+
+  const botCheck = await rejectIfBot(request, env, body.turnstile_token, { ...corsHeaders, 'X-CSRF-Token': csrfResult.newToken });
+  if (botCheck) return botCheck;
 
   const name = capLength(typeof body.name === 'string' ? body.name.trim() : '', MAX_FIELD_LENGTH);
   const company = capLength(typeof body.company === 'string' ? body.company.trim() : '', MAX_FIELD_LENGTH);
@@ -1795,16 +1887,20 @@ async function handleInquiry(request: Request, env: Env, corsHeaders: Record<str
     : crypto.randomUUID();
 
   try {
-    const safeName = escapeHtml(name);
-    const safeCompany = escapeHtml(company);
+    // Everything here was typed by a visitor (today's phishing came in with
+    // company "Microsoft 365" and a short link), so links are made
+    // unclickable, every value is HTML-escaped, and the subject is flagged.
+    const assessment = assessSubmission([name, company, need, source, timeline, companySize, headcount, market, budget, message]);
+    const safeName = safeCell(name);
+    const safeCompany = safeCell(company);
     const safeEmail = escapeHtml(email);
-    const safeNeed = escapeHtml(need);
-    const safeTimeline = escapeHtml(timeline);
-    const safeCompanySize = escapeHtml(companySize);
-    const safeHeadcount = escapeHtml(headcount);
-    const safeMarket = escapeHtml(market);
-    const safeBudget = escapeHtml(budget);
-    const safeMessage = escapeHtml(message);
+    const safeNeed = safeCell(need);
+    const safeTimeline = safeCell(timeline);
+    const safeCompanySize = safeCell(companySize);
+    const safeHeadcount = safeCell(headcount);
+    const safeMarket = safeCell(market);
+    const safeBudget = safeCell(budget);
+    const safeMessage = safeCell(message);
 
     const resendRes = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -1817,21 +1913,22 @@ async function handleInquiry(request: Request, env: Env, corsHeaders: Record<str
         from: 'TrivianEdge <inquiry@trivianedge.com>',
         to: ['kevin.v@trivianedge.com'],
         reply_to: email,
-        subject: `New inquiry | ${safeCompany}`,
+        subject: submissionSubject(assessment, 'New inquiry', email, company),
         html: `
+          ${submissionWarningHtml(assessment)}
           <h2>New inquiry request</h2>
           <table cellpadding="8" style="border-collapse:collapse">
             <tr><td><strong>Name</strong></td><td>${safeName}</td></tr>
             <tr><td><strong>Company</strong></td><td>${safeCompany}</td></tr>
             <tr><td><strong>Email</strong></td><td>${safeEmail}</td></tr>
             <tr><td><strong>Need</strong></td><td>${safeNeed || 'Not specified'}</td></tr>
-            <tr><td><strong>Inquiry source</strong></td><td>${escapeHtml(source) || 'Not specified'}</td></tr>
+            <tr><td><strong>Inquiry source</strong></td><td>${safeCell(source) || 'Not specified'}</td></tr>
             <tr><td><strong>Timeline</strong></td><td>${safeTimeline || 'Not specified'}</td></tr>
             <tr><td><strong>Company size</strong></td><td>${safeCompanySize || 'Not specified'}</td></tr>
             <tr><td><strong>Headcount needed</strong></td><td>${safeHeadcount || 'Not specified'}</td></tr>
             <tr><td><strong>Country / market</strong></td><td>${safeMarket || 'Not specified'}</td></tr>
             <tr><td><strong>Estimated monthly budget</strong></td><td>${safeBudget || 'Not specified'}</td></tr>
-            <tr><td><strong>Message</strong></td><td>${safeMessage || 'No message provided'}</td></tr>
+            <tr><td><strong>Message</strong></td><td style="white-space:pre-wrap">${safeMessage || 'No message provided'}</td></tr>
           </table>
         `,
       }),
@@ -2092,6 +2189,9 @@ async function handleVentureSubmit(request: Request, env: Env, corsHeaders: Reco
   }
 
   const body = parsed.data;
+  if (isHoneypotTripped(body) || isHoneypotTripped(body.form)) {
+    return honeypotResponse('venture-submit', corsHeaders, { qualified: false });
+  }
 
   // Validate and rotate CSRF token
   const csrfResult = await validateAndRotateCsrfToken(body.csrf_token as string | null, env);
@@ -2102,11 +2202,18 @@ async function handleVentureSubmit(request: Request, env: Env, corsHeaders: Reco
     });
   }
 
+  const botCheck = await rejectIfBot(request, env, body.turnstile_token, { ...corsHeaders, 'X-CSRF-Token': csrfResult.newToken });
+  if (botCheck) return botCheck;
+
   const form = body.form && typeof body.form === 'object' ? body.form : {};
+  // The whole form is stored and emailed, so bound its size like the other lead forms.
+  if (JSON.stringify(form).length > MAX_VENTURE_FORM_JSON_LENGTH) {
+    return badRequest('The submission is too long. Please shorten your answers.', corsHeaders);
+  }
   const score = typeof body.score === 'number' ? body.score : 0;
-  const tier = typeof body.tier === 'string' ? body.tier : 'Unknown';
-  const locale = typeof body.locale === 'string' ? body.locale : 'en-CA';
-  const timezone = typeof body.timezone === 'string' ? body.timezone : 'UTC';
+  const tier = capLength(typeof body.tier === 'string' ? body.tier : 'Unknown', MAX_FIELD_LENGTH);
+  const locale = capLength(typeof body.locale === 'string' ? body.locale : 'en-CA', MAX_FIELD_LENGTH);
+  const timezone = capLength(typeof body.timezone === 'string' ? body.timezone : 'UTC', MAX_FIELD_LENGTH);
 
   const name = capLength(typeof form.fullName === 'string' ? form.fullName.trim() : '', MAX_FIELD_LENGTH);
   const email = capLength(typeof form.email === 'string' ? form.email.trim() : '', MAX_FIELD_LENGTH);

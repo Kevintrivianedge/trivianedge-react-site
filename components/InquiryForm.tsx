@@ -4,6 +4,8 @@ import { API_ENDPOINTS } from '../constants/api';
 import { BOOKING_URL } from '../constants';
 import { extractRotatedCsrfToken, addCsrfTokenToFormData } from '../utils/csrf';
 import { metaLeadFields, trackMetaLead } from '../utils/metaPixel';
+import { useTurnstile } from '../hooks/useTurnstile';
+import HoneypotField, { HONEYPOT_NAME } from './HoneypotField';
 
 type InquiryFormState = {
   name: string;
@@ -64,6 +66,10 @@ const InquiryForm: React.FC<{ service?: string; source?: string }> = ({ service,
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [trap, setTrap] = useState('');
+  // Cloudflare's script loads once the visitor starts on the form.
+  const [engaged, setEngaged] = useState(false);
+  const turnstile = useTurnstile('inquiry', engaged);
 
   const submission = useRef<{ payload: string; id: string; meta: ReturnType<typeof metaLeadFields> } | null>(null);
 
@@ -78,10 +84,15 @@ const InquiryForm: React.FC<{ service?: string; source?: string }> = ({ service,
         submission.current = { payload, id: crypto.randomUUID(), meta: metaLeadFields() };
       }
       const { id, meta } = submission.current;
+      const turnstileToken = await turnstile.getToken();
       const send = () => fetch(API_ENDPOINTS.INQUIRY, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(addCsrfTokenToFormData({ ...form, source, inquiry_id: id, ...meta })),
+        body: JSON.stringify(addCsrfTokenToFormData({
+          ...form, source, inquiry_id: id, ...meta,
+          turnstile_token: turnstileToken,
+          [HONEYPOT_NAME]: trap,
+        })),
       });
 
       let response = await send();
@@ -103,6 +114,8 @@ const InquiryForm: React.FC<{ service?: string; source?: string }> = ({ service,
       console.error('[InquiryForm] submission error:', err);
       setError('We could not confirm receipt. Please try again or email kevin.v@trivianedge.com.');
     } finally {
+      // Bot-check tokens work once; get a fresh one ready for any retry.
+      turnstile.reset();
       setSubmitting(false);
     }
   };
@@ -136,7 +149,7 @@ const InquiryForm: React.FC<{ service?: string; source?: string }> = ({ service,
   }
 
   return (
-    <form onSubmit={handleSubmit} className="glass p-5 sm:p-7 md:p-8 rounded-[2rem] border-border space-y-5">
+    <form onSubmit={handleSubmit} onFocus={() => setEngaged(true)} className="glass p-5 sm:p-7 md:p-8 rounded-[2rem] border-border space-y-5">
       <div>
         <label htmlFor="inquiry-brief" className="mb-2 block text-sm font-semibold text-text">
           {briefPrompt.label} <span className="font-normal text-muted">(optional)</span>
@@ -306,6 +319,9 @@ const InquiryForm: React.FC<{ service?: string; source?: string }> = ({ service,
         </div>
         </div>
       </details>
+
+      <HoneypotField id="inquiry-company-website" value={trap} onChange={setTrap} />
+      {turnstile.enabled && <div ref={turnstile.containerRef} className="empty:hidden" />}
 
       {error && (
         <p

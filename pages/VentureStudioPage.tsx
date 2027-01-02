@@ -5,6 +5,8 @@ import SEOHead from '../components/SEOHead';
 import PlainFaqs from '../components/PlainFaqs';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../utils/seo';
 import { getCsrfToken, addCsrfTokenToFormData } from '../utils/csrf';
+import { useTurnstile } from '../hooks/useTurnstile';
+import HoneypotField, { HONEYPOT_NAME } from '../components/HoneypotField';
 
 const VENTURE_FAQS = [
   {
@@ -244,6 +246,10 @@ const VentureStudioPage: React.FC = () => {
   const [stepError, setStepError] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [trap, setTrap] = useState('');
+  // Cloudflare's bot check loads once the founder starts on the form.
+  const [engaged, setEngaged] = useState(false);
+  const turnstile = useTurnstile('venture_submit', engaged);
   const [bookingLinks, setBookingLinks] = useState<{
     primaryProvider: string;
     primaryUrl: string;
@@ -295,6 +301,7 @@ const VentureStudioPage: React.FC = () => {
     try {
       const locale = typeof navigator !== 'undefined' ? navigator.language : 'en-CA';
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+      const turnstileToken = await turnstile.getToken();
       const response = await fetch('/api/venture/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -308,6 +315,8 @@ const VentureStudioPage: React.FC = () => {
           locale,
           timezone,
           csrf_token: getCsrfToken(),
+          turnstile_token: turnstileToken,
+          [HONEYPOT_NAME]: trap,
         }),
       });
 
@@ -353,6 +362,7 @@ const VentureStudioPage: React.FC = () => {
         status: 'network_error',
       });
     } finally {
+      turnstile.reset();
       setSubmitting(false);
     }
   };
@@ -496,7 +506,7 @@ const VentureStudioPage: React.FC = () => {
         </motion.div>
 
         <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-6 reveal" style={{ transitionDelay: '80ms' }}>
-          <form onSubmit={onSubmit} className="glass rounded-[2rem] p-7 md:p-9 border border-border space-y-5">
+          <form onSubmit={onSubmit} onFocus={() => setEngaged(true)} className="glass rounded-[2rem] p-7 md:p-9 border border-border space-y-5">
             <h2 className="display-section text-3xl font-bold text-text">Founder Intake</h2>
 
             {!submitted && (
@@ -694,6 +704,9 @@ const VentureStudioPage: React.FC = () => {
                 )}
               </div>
             )}
+
+            <HoneypotField id="venture-company-website" value={trap} onChange={setTrap} />
+            {turnstile.enabled && !submitted && <div ref={turnstile.containerRef} className="empty:hidden" />}
 
             {submitError && (
               <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300 px-4 py-3 text-sm" role="alert">

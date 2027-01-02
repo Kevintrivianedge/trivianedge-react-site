@@ -6,6 +6,7 @@ import { API_ENDPOINTS } from '../constants/api';
 import { getCsrfToken, addCsrfTokenToFormData, extractRotatedCsrfToken } from '../utils/csrf';
 import { metaLeadFields, trackMetaLead } from '../utils/metaPixel';
 import { storeFailedSubmission } from '../utils/serviceWorkerRegistry';
+import { useTurnstile } from '../hooks/useTurnstile';
 
 interface Message {
   role: 'user' | 'model';
@@ -273,6 +274,12 @@ export const ChatSidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = (
   const inputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const sidebarRef = useRef<HTMLDivElement>(null);
+  // Bot checks load the first time the chat is opened, not on every page view.
+  // Chat messages and the lead hand-off each get their own single-use token.
+  const [hasOpened, setHasOpened] = useState(false);
+  useEffect(() => { if (isOpen) setHasOpened(true); }, [isOpen]);
+  const chatCheck = useTurnstile('chat', hasOpened);
+  const leadCheck = useTurnstile('chat_lead', hasOpened);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -345,6 +352,7 @@ export const ChatSidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = (
     }));
 
     try {
+        const turnstileToken = await chatCheck.getToken();
         const response = await fetch(API_ENDPOINTS.CHAT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -352,13 +360,20 @@ export const ChatSidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = (
                 message: userMsg,
                 history,
                 csrf_token: getCsrfToken(),
+                turnstile_token: turnstileToken,
             }),
         });
+        // The token was spent on this request; start fetching the next one.
+        chatCheck.reset();
 
         extractRotatedCsrfToken(response);
         if (!response.ok || !response.body) {
-            const apiError = new Error(`API error: ${response.status}`) as Error & { status?: number };
+            const apiError = new Error(`API error: ${response.status}`) as Error & { status?: number; code?: string };
             apiError.status = response.status;
+            try {
+                const errBody = await response.clone().json() as { code?: string };
+                apiError.code = errBody.code;
+            } catch { /* streaming or empty body */ }
             throw apiError;
         }
 
@@ -430,29 +445,33 @@ export const ChatSidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = (
             if (lead?.email && !leadSentRef.current) {
                 leadSentRef.current = true;
                 const metaFields = metaLeadFields();
-                const leadData = {
-                    name: lead.name || 'Aria chat visitor',
-                    company: lead.company || 'Not provided',
-                    email: lead.email,
-                    need: lead.need || 'Aria chat inquiry',
-                    timeline: lead.timeline || 'Not specified',
-                    message: lead.notes || 'Captured via the Aria chat assistant.',
-                    csrf_token: getCsrfToken(),
-                    ...metaFields,
-                };
-                fetch(API_ENDPOINTS.INQUIRY, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(leadData),
-                }).then((res) => {
-                    if (res.ok) trackMetaLead(metaFields);
-                }).catch(async (err) => {
-                    console.error('[Aria] lead capture failed', err);
-                    try {
-                        await storeFailedSubmission(API_ENDPOINTS.INQUIRY, leadData);
-                    } catch (storageErr) {
-                        console.error('[Aria] failed to store lead', storageErr);
-                    }
+                // Runs in the background so the chat never waits on the lead hand-off.
+                void leadCheck.getToken().then((leadToken) => {
+                    const leadData = {
+                        name: lead.name || 'Aria chat visitor',
+                        company: lead.company || 'Not provided',
+                        email: lead.email,
+                        need: lead.need || 'Aria chat inquiry',
+                        timeline: lead.timeline || 'Not specified',
+                        message: lead.notes || 'Captured via the Aria chat assistant.',
+                        csrf_token: getCsrfToken(),
+                        turnstile_token: leadToken,
+                        ...metaFields,
+                    };
+                    return fetch(API_ENDPOINTS.INQUIRY, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(leadData),
+                    }).then((res) => {
+                        if (res.ok) trackMetaLead(metaFields);
+                    }).catch(async (err) => {
+                        console.error('[Aria] lead capture failed', err);
+                        try {
+                            await storeFailedSubmission(API_ENDPOINTS.INQUIRY, leadData);
+                        } catch (storageErr) {
+                            console.error('[Aria] failed to store lead', storageErr);
+                        }
+                    }).finally(() => leadCheck.reset());
                 });
             }
         }
@@ -462,8 +481,10 @@ export const ChatSidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = (
         // invalid server-side (a config problem), not a transient network failure —
         // surface that distinctly so it's diagnosable from the UI instead of reading
         // as a generic "try again" that will never actually succeed.
-        const status = (error as { status?: number })?.status;
-        const text = status === 400 || status === 401 || status === 403
+        const { status, code } = (error as { status?: number; code?: string }) ?? {};
+        const text = code === 'bot_check_failed'
+            ? "Please complete the quick security check below the message box, then send your message again."
+            : status === 400 || status === 401 || status === 403
             ? "Aria is temporarily unavailable while we finish setting her up. Please use the contact form below, or email kevin.v@trivianedge.com directly."
             : "Connection interrupted. Please try again.";
         setMessages(prev => [...prev, { role: 'model', text }]);
@@ -604,6 +625,8 @@ export const ChatSidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = (
                     {isTyping ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                 </button>
             </div>
+            {chatCheck.enabled && <div ref={chatCheck.containerRef} className="mt-3 flex justify-center empty:hidden" />}
+            {leadCheck.enabled && <div ref={leadCheck.containerRef} className="mt-3 flex justify-center empty:hidden" />}
             <div className="mt-4 flex items-center justify-center gap-2 opacity-50">
                 <Sparkles className="w-3 h-3 text-cyan-500" />
                 <span className="text-[10px] text-gray-500 uppercase tracking-widest font-mono">Powered by Aria AI · TrivianEdge</span>
