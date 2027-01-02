@@ -139,6 +139,7 @@ describe('homepage inquiry attribution', () => {
 });
 
 describe('public form bot and phishing protection', () => {
+  const isTurnstileVerify = (url: string) => new URL(url).hostname === 'challenges.cloudflare.com';
   const mailEnv = { ...env, RESEND_API_KEY: 'test-mail-key' };
 
   function inquiry(body: Record<string, unknown>, ip: string, extraEnv: Record<string, string> = {}) {
@@ -187,7 +188,7 @@ describe('public form bot and phishing protection', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     vi.spyOn(console, 'log').mockImplementation(() => {});
     const fetchMock = vi.fn(async (url: string) => (
-      url.includes('challenges.cloudflare.com')
+      isTurnstileVerify(url)
         ? Response.json({ success: false, 'error-codes': ['invalid-input-response'] })
         : new Response(null, { status: 202 })
     ));
@@ -201,13 +202,13 @@ describe('public form bot and phishing protection', () => {
     const invalid = await inquiry({ ...lead, turnstile_token: 'bad' }, '198.51.100.3', { TURNSTILE_SECRET_KEY: 'test-secret' });
     expect(invalid.status).toBe(403);
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(fetchMock.mock.calls.some(([url]) => String(url).includes('resend'))).toBe(false);
+    expect(fetchMock.mock.calls.some(([url]) => new URL(String(url)).hostname === 'api.resend.com')).toBe(false);
   });
 
   it('accepts a submission that passes Turnstile', async () => {
     vi.spyOn(console, 'log').mockImplementation(() => {});
     const fetchMock = vi.fn(async (url: string) => (
-      url.includes('challenges.cloudflare.com') ? Response.json({ success: true }) : new Response(null, { status: 202 })
+      isTurnstileVerify(url) ? Response.json({ success: true }) : new Response(null, { status: 202 })
     ));
     vi.stubGlobal('fetch', fetchMock);
     const response = await inquiry(
